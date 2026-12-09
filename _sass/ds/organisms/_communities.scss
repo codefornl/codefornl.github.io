@@ -1,0 +1,140 @@
+/*
+ * Communities: een telefoon met de chat, licht ingedraaid zoals een productfoto, die breed een
+ * stukje over het groene "reclameblok" ernaast valt; smal staat het blok erboven, zonder overlap. Daaronder een kleine aside voor Slack.
+ */
+.ds-communities :where(p) { margin: 0; }
+
+.ds-communities__intro {
+    max-width: 36em;
+    margin: var(--cfnl-space-3) auto 0;
+}
+
+.ds-communities__mastodon {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    align-items: center;
+    max-width: 860px;
+    margin: var(--cfnl-space-5) auto;
+    text-align: left;
+
+    @media (max-width: 760px) {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+}
+
+.ds-communities__promo {
+    margin-right: -100px;  /* de telefoon valt over de rechterrand; de tekst blijft vrij */
+    padding: var(--cfnl-space-5) calc(var(--cfnl-space-4) + 100px) var(--cfnl-space-5) var(--cfnl-space-4);
+    background: var(--cfnl-color-green-dark);
+    color: var(--cfnl-color-white);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+
+    a { color: inherit; }
+
+    @media (max-width: 760px) {
+        width: 100%;
+        max-width: 380px;
+        margin: 0 0 var(--cfnl-space-4);
+        padding: var(--cfnl-space-4);
+        box-sizing: border-box;
+    }
+}
+
+.ds-communities__eyebrow {
+    font-family: var(--cfnl-font-heading);
+    font-size: var(--cfnl-font-size-base);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ds-communities__tag {
+    margin-top: var(--cfnl-space-2);
+    font: clamp(40px, 6vw, 60px)/1 var(--cfnl-font-heading);
+    overflow-wrap: anywhere;
+}
+
+.ds-communities__text { margin-top: var(--cfnl-space-3); }
+
+.ds-communities__more {
+    margin-top: var(--cfnl-space-4);
+    font-size: var(--cfnl-font-size-s);
+}
+
+/* Het toestel: zwart, haaks, met statusbalk en home-balk */
+.ds-communities__phone {
+    width: 100%;
+    max-width: 380px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    background: var(--cfnl-color-black);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+
+    @media (min-width: 761px) {
+        z-index: 1;
+        transform: perspective(1400px) rotateY(-12deg) rotateZ(2deg);
+        box-shadow: -24px 28px 50px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.ds-communities__statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 36px;
+    padding: 0 var(--cfnl-space-3);
+    color: var(--cfnl-color-white);
+    font: 700 var(--cfnl-font-size-s) var(--cfnl-font-body);
+}
+
+.ds-communities__notch {
+    width: 90px;
+    height: 20px;
+    background: #1c1c1c;
+}
+
+.ds-communities__battery {
+    width: 22px;
+    height: 11px;
+    box-sizing: border-box;
+    padding: 1px 4px 1px 1px;
+    border: 2px solid var(--cfnl-color-white);
+    background: var(--cfnl-color-white) content-box;
+}
+
+.ds-communities__chat { --ds-chat-height: 460px; }
+
+.ds-communities__homebar {
+    display: grid;
+    place-items: center;
+    height: 28px;
+
+    span { width: 110px; height: 4px; background: var(--cfnl-color-white); }
+}
+
+/* Slack: breed tekst en knop naast elkaar, smal onder elkaar */
+.ds-communities__slack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "eyebrow action" "text action";
+    align-items: center;
+    column-gap: var(--cfnl-space-4);
+    max-width: 860px;
+    margin: 0 auto;
+    padding: var(--cfnl-space-4);
+    box-sizing: border-box;
+    background: var(--cfnl-color-surface-muted);
+    color: var(--cfnl-color-text);
+    font-size: var(--cfnl-font-size-s);
+    text-align: left;
+
+    .ds-communities__eyebrow { grid-area: eyebrow; color: var(--cfnl-color-grey); }
+    .ds-communities__text { grid-area: text; margin-top: var(--cfnl-space-2); }
+    .ds-communities__action { grid-area: action; }
+
+    @media (max-width: 600px) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "eyebrow" "text" "action";
+        .ds-communities__action { margin-top: var(--cfnl-space-3); }
+    }
+}

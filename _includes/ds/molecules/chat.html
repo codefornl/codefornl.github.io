@@ -1,0 +1,36 @@
+{% comment %}
+  Molecule: chat = vriendelijk chatvenster met de openbare berichten van een Mastodon-hashtag:
+  per bericht een vierkante avatar (de profielfoto door het portretfilter van het design system, in
+  een vaste merkkleur per persoon; zonder foto de eerste letter), naam, tijd ("2 dagen geleden")
+  en de tekst in een ballon, met hashtags en @namen in groen. Geen hover-effecten. Alleen tekst (geen plaatjes of opmaak); klik op een bericht opent het op
+  Mastodon. Vaste hoogte, niet scrollbaar: de nieuwste berichten onderaan, wat niet past valt
+  bovenaan weg (zoals op een telefoon). Eén keer opgehaald, bij het laden van de pagina.
+
+    {% include ds/molecules/chat.html server="social.codefor.nl" tag="CodeForNL" %}
+
+  server        Mastodon-server waarvan we de hashtag ophalen (openbare API, geen login)
+  tag           hashtag zonder #
+  limit         aantal berichten dat we ophalen (standaard 10, max 40)
+
+  Alle code staat in /js/ds/chat.js (één keer per pagina geladen); stijl in _sass/ds/molecules/_chat.scss.
+  Zonder JavaScript: een link naar de hashtag.
+{% endcomment %}
+{%- assign ds_server = include.server | default: "social.codefor.nl" -%}
+{%- assign ds_tag = include.tag | default: "CodeForNL" -%}
+<div class="ds-chat" data-ds-chat data-server="{{ ds_server }}" data-tag="{{ ds_tag }}" data-limit="{{ include.limit | default: 10 }}">
+  <div class="ds-chat__bar">
+    <span><span class="ds-chat__dot" aria-hidden="true"></span>Live op Mastodon</span>
+    <a href="https://{{ ds_server }}/tags/{{ ds_tag }}" target="_blank" rel="noopener">Alles bekijken →</a>
+  </div>
+  <ol class="ds-chat__log" aria-label="Berichten met #{{ ds_tag }}"></ol>
+  <p class="ds-chat__status">Berichten laden…</p>
+  <noscript><p class="ds-chat__status"><a href="https://{{ ds_server }}/tags/{{ ds_tag }}">Bekijk #{{ ds_tag }} op {{ ds_server }}</a></p></noscript>
+</div>
+{%- unless ds_portrait_filters_done %}
+{%- assign ds_portrait_filters_done = true %}
+{% include ds/atoms/portrait-filters.html %}
+{%- endunless %}
+{%- unless ds_chat_script_done %}
+{%- assign ds_chat_script_done = true %}
+<script src="{{ '/js/ds/chat.js' | relative_url }}" defer></script>
+{%- endunless %}

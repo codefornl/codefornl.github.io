@@ -5,6 +5,8 @@
   Werking: eerst op wit leggen (lege/transparante delen worden zo transparant in plaats van grijs),
   dan vervagen (gladde vlakken), dan helderheid → vaste kleuren:
     portrait       (leden, één kleur):    helderheid < light → accent, anders transparant
+    avatar         (chat, klein): als portrait, maar met meer vervaging, zodat er op 44px rustige
+                   vlakken ontstaan in plaats van korrels
     hero-portrait  (eregalerij): live alleen de accentkleur; welke losse vlakken grijs worden is een
                    ontwerpkeuze per portret; zo'n portret maak je met de hand (zie img/heroins/)
 
@@ -16,7 +18,7 @@
 {% endcomment %}
 {%- assign ds_light = 50 -%}
 {%- assign ds_grey_rgb = "0.467 0.471 0.463" | split: " " -%}
-{%- assign ds_sets = "portrait:0:0.0034 0.0034:primary,highlight,secondary,grey|hero-portrait:0:0.0034 0.0034:primary,highlight,secondary" | split: "|" -%}
+{%- assign ds_sets = "portrait:0:0.0034 0.0034:primary,highlight,secondary,grey|hero-portrait:0:0.0034 0.0034:primary,highlight,secondary|avatar:0:0.025 0.025:primary,highlight,secondary,grey" | split: "|" -%}
 {%- assign ds_rgbs = "primary:0.875 0.333 0.192|highlight:0.922 0.549 0.227|secondary:0.443 0.749 0.616|grey:0.467 0.471 0.463" | split: "|" -%}
 <svg class="ds-portrait-filters" width="0" height="0" aria-hidden="true" focusable="false">
   {%- for set in ds_sets %}

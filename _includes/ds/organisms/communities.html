@@ -1,0 +1,48 @@
+{% comment %}
+  Organism: communities = waar praat je mee? Een telefoon (zwart toestel, haaks, statusbalk) met de
+  chat-molecule (alle code daarvan zit in de molecule en /js/ds/chat.js), en ernaast als
+  "reclameblok" (breed: de telefoon licht ingedraaid en een stukje eroverheen): donkergroen met #CodeForNL en links voor een
+  invite of een account op een open server (op een smal scherm erboven, zonder overlap); als aside,
+  kleiner: "Of praat mee op Slack". Alles uit _data/communities.yml.
+    {% include ds/organisms/communities.html %}
+  title, intro  optioneel
+{% endcomment %}
+{%- assign ds_c = site.data.communities -%}
+{%- assign ds_m = ds_c.mastodon -%}
+<section class="ds-communities ds-section--center">
+  <div class="ds-container">
+    <h2>{{ include.title | default: "Communities" }}</h2>
+    <p class="ds-communities__intro">{{ include.intro | default: "Code for NL is een netwerk van communities. Praat mee, deel wat je doet en vind mensen die aan hetzelfde werken." }}</p>
+
+    <div class="ds-communities__mastodon">
+      <div class="ds-communities__promo">
+        <p class="ds-communities__eyebrow">Praat mee op Mastodon</p>
+        <p class="ds-communities__tag">#{{ ds_m.hashtag }}</p>
+        <p class="ds-communities__text">Wat er speelt, van iedereen die <strong>#{{ ds_m.hashtag }}</strong> gebruikt. Tik op een bericht om het te lezen en te reageren.</p>
+        <p class="ds-communities__more">
+          Nog geen Mastodon? Ben je lid van de Code for NL-community, dan kun je terecht op {{ ds_m.server }}: <a href="mailto:{{ ds_m.invite_email }}?subject=Invite%20voor%20{{ ds_m.server }}">vraag een invite</a>.
+          Iedereen kan ook direct <a href="https://{{ ds_m.open_server }}/auth/sign_up">een account maken op {{ ds_m.open_server }}</a>.
+        </p>
+      </div>
+      <div class="ds-communities__phone">
+        <div class="ds-communities__statusbar" aria-hidden="true">
+          <span>9:41</span>
+          <span class="ds-communities__notch"></span>
+          <span class="ds-communities__battery"></span>
+        </div>
+        <div class="ds-communities__chat">
+          {% include ds/molecules/chat.html server=ds_m.server tag=ds_m.hashtag %}
+        </div>
+        <div class="ds-communities__homebar" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+
+    {%- if ds_c.slack %}
+    <aside class="ds-communities__slack" aria-label="Slack">
+      <p class="ds-communities__eyebrow">Of praat mee op Slack</p>
+      <p class="ds-communities__text">{{ ds_c.slack.text }}</p>
+      <p class="ds-communities__action">{% include ds/atoms/button.html label=ds_c.slack.cta href=ds_c.slack.href variant="secondary" small="true" %}</p>
+    </aside>
+    {%- endif %}
+  </div>
+</section>

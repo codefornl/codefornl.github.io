@@ -1,0 +1,19 @@
+# Communities: waar praten we mee? Gebruikt door _includes/ds/organisms/communities.html
+# Twee blokken naast elkaar: Mastodon (de route waar we mensen heen willen) en Slack.
+#
+# mastodon: iedereen kan meepraten met de hashtag, vanaf elke Mastodon-server.
+#   server        onze eigen server, voor leden van de Code for NL-community (invite via invite_email)
+#   hashtag       zonder #
+#   open_server   een open server waar iedereen direct een account maakt
+# slack: de Slack van Code for NL (o.a. NL Design System), aanmelden via een formulier
+
+mastodon:
+  server: social.codefor.nl
+  hashtag: CodeForNL
+  invite_email: social@codefor.nl
+  open_server: mastodon.nl
+
+slack:
+  href: https://praatmee.codefor.nl
+  text: Sinds de oprichting maken we gebruik van Slack. Om die reden zijn er ook nog een aantal subcommunities actief op Slack. Op de Slack van Code for NL praat onder andere de NL Design System-community. Je meldt je aan via een formulier.
+  cta: Naar Slack

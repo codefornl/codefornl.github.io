@@ -104,8 +104,8 @@ demo_cards:
   <div class="ds-doc-levels">
     <div class="ds-doc-level"><strong>Tokens</strong><p>Kleur, type, ruimte als <code>--cfnl-*</code><br><code>_sass/_tokens.scss</code></p></div>
     <div class="ds-doc-level"><strong>Atoms</strong><p>Logo, knop, badge, eyebrow, portret (lid), portret (hero)<br><code>_includes/ds/atoms/</code></p></div>
-    <div class="ds-doc-level"><strong>Molecules</strong><p>Kaart, callout, hero-kaart, stat, principe, logo-tegel, persoon<br><code>_includes/ds/molecules/</code></p></div>
-    <div class="ds-doc-level"><strong>Organisms</strong><p>Banner, kaartenraster, eregalerij, nummers, manifest, logowand, mensen, nieuwsbrief, footer<br><code>_includes/ds/organisms/</code></p></div>
+    <div class="ds-doc-level"><strong>Molecules</strong><p>Kaart, callout, hero-kaart, stat, principe, logo-tegel, persoon, chat<br><code>_includes/ds/molecules/</code></p></div>
+    <div class="ds-doc-level"><strong>Organisms</strong><p>Banner, kaartenraster, eregalerij, nummers, manifest, logowand, mensen, communities, nieuwsbrief, footer<br><code>_includes/ds/organisms/</code></p></div>
     <div class="ds-doc-level"><strong>Templates</strong><p>Layouts + layoutklassen<br><code>_layouts/</code></p></div>
     <div class="ds-doc-level"><strong>Pages</strong><p>Pagina's in <code>pages/</code> en de root</p></div>
   </div>
@@ -402,6 +402,13 @@ demo_cards:
     <pre><code>{{ code | escape }}</code></pre>
   </div>
 
+  <h3 id="chat">Chat</h3>
+  <p>Een vriendelijk chatvenster met de openbare berichten van een Mastodon-hashtag, om zin te geven om mee te praten. Bovenin "Live op Mastodon" en "Alles bekijken →". Per bericht een vierkante avatar: de profielfoto door het <a href="#portret">portretfilter</a> (variant <code>#ds-avatar-*</code>, met meer vervaging voor klein formaat), in een vaste merkkleur per persoon; zonder foto de eerste letter. Daarnaast de naam, de tijd ("1 uur geleden", "gisteren", "20 aug") en de tekst in een witte ballon, met hashtags en @namen in groen. Alleen tekst: de HTML van een bericht wordt alleen als tekst gelezen, nooit in de pagina gezet; lange berichten worden na 280 tekens afgekapt. Klik op een bericht en je gaat ernaartoe op Mastodon. Geen hover-effecten (rustig). Vaste hoogte (<code>--ds-chat-height</code>), niet scrollbaar: de nieuwste berichten onderaan, wat niet past valt bovenaan weg, zoals op een telefoon. De berichten worden één keer opgehaald, bij het laden van de pagina. Haalt op via de openbare API van de server (<code>/api/v1/timelines/tag/…</code>), zonder login. Code: <code>/js/ds/chat.js</code>.</p>
+  {% capture code %}{% raw %}{% include ds/molecules/chat.html server="social.codefor.nl" tag="CodeForNL" limit=20 %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
   <!-- ============ ORGANISMS ============ -->
   <h2 id="organisms">Organisms</h2>
 
@@ -490,6 +497,14 @@ demo_cards:
 {% include ds/organisms/people.html group="ibestuur" title="iBestuur" %}{% endraw %}{% endcapture %}
   <div class="ds-doc-example">
     <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/people.html group="board" %}</div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Communities</h3>
+  <p>Waar praat je mee? Een <strong>telefoon</strong> (zwart toestel, haaks, met statusbalk en home-balk) met daarin de <a href="#chat">chat</a> met #CodeForNL, zodat het een app lijkt. Op een breed scherm licht ingedraaid, zoals een productfoto, en een stukje over het <strong>reclameblok</strong> ernaast, in donkergroen: "Praat mee op Mastodon", de hashtag groot, en links om een invite te vragen (voor communityleden) of een account te maken op mastodon.nl. Op een smal scherm staat het blok boven de telefoon, zonder overlap. Daaronder, als aside en kleiner: <strong>"Of praat mee op Slack"</strong>. Alles uit <code>_data/communities.yml</code>.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/communities.html %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/communities.html %}</div>
     <pre><code>{{ code | escape }}</code></pre>
   </div>
 

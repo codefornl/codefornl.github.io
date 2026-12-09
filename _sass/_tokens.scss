@@ -28,6 +28,7 @@
     /* Typografie */
     --cfnl-font-body: #{$font};
     --cfnl-font-heading: #{$header-font};
+    --cfnl-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; /* code, chat */
     --cfnl-font-size-base: 16px;
     --cfnl-font-size-s: 14px;
     --cfnl-font-size-m: #{$font-size-medium};

@@ -1,0 +1,147 @@
+/*
+ * Chat: berichten van een Mastodon-hashtag. Per bericht naam + tijd, een avatar (foto door het
+ * portretfilter, of de eerste letter) en de tekst in een witte ballon. Haaks, geen hover-effecten.
+ * Vaste hoogte (--ds-chat-height), niet scrollbaar. Code: /js/ds/chat.js
+ */
+.ds-chat {
+    background: var(--cfnl-color-surface-muted);
+    color: var(--cfnl-color-text);
+    font-family: var(--cfnl-font-body);
+    font-size: var(--cfnl-font-size-base);
+    line-height: 1.45;
+    text-align: left;
+
+    a { color: var(--cfnl-color-green-dark); }
+}
+
+.ds-chat__bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--cfnl-space-1) var(--cfnl-space-3);
+    padding: var(--cfnl-space-3) var(--cfnl-space-4);
+    white-space: nowrap;
+    background: var(--cfnl-color-white);
+    border-bottom: 1px solid var(--cfnl-color-border);
+    font-size: var(--cfnl-font-size-s);
+    font-weight: 700;
+
+    a { text-decoration: none; }
+}
+
+.ds-chat__dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: var(--cfnl-space-2);
+    background: var(--cfnl-color-secondary);
+}
+
+/* Nieuwste onderaan; wat niet past valt bovenaan weg, met een zachte rand */
+.ds-chat__log {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: var(--cfnl-space-3);
+    height: var(--ds-chat-height, 420px);
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--cfnl-space-4);
+    overflow: hidden;
+    list-style: none;
+    mask-image: linear-gradient(transparent, #000 56px);
+
+    @media (max-width: 480px) { padding: var(--cfnl-space-3); }
+}
+
+.ds-chat__item { flex: none; }
+
+/* Raster: naam + tijd boven de ballon, avatar ernaast (gelijk met de bovenkant) */
+.ds-chat .ds-chat__message {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: ". head" "avatar bubble";
+    align-items: start;
+    gap: var(--cfnl-space-1) var(--cfnl-space-3);
+    color: inherit;
+    text-decoration: none;
+    white-space: normal;  /* _blog.scss: "li a" op één regel */
+
+    &:focus-visible { outline: 3px solid var(--cfnl-color-highlight); outline-offset: 4px; }
+}
+
+.ds-chat__head { grid-area: head; }
+
+.ds-chat__name { font-weight: 700; margin-right: var(--cfnl-space-2); }
+
+.ds-chat__time,
+.ds-chat__cw,
+.ds-chat__status {
+    color: var(--cfnl-color-text-muted);
+}
+
+.ds-chat__time { font-size: var(--cfnl-font-size-s); }
+
+.ds-chat__avatar {
+    grid-area: avatar;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--cfnl-color-white);
+    border-bottom: 4px solid var(--ds-chat-accent);
+    color: var(--cfnl-color-white);
+    font: 22px/1 var(--cfnl-font-heading);
+
+    img { width: 100%; height: 100%; object-fit: cover; }
+
+    @media (max-width: 480px) { width: 36px; height: 36px; font-size: 18px; }
+}
+
+.ds-chat__avatar--letter { background: var(--ds-chat-accent); }
+
+/* Kleur per persoon; de foto door het portretfilter in die kleur (#ds-avatar-*, portrait-filters.html) */
+@each $c in ("primary", "highlight", "secondary", "grey") {
+    .ds-chat__avatar--#{$c} {
+        --ds-chat-accent: var(--cfnl-color-#{$c});
+        img { filter: url(#ds-avatar-#{$c}); }
+    }
+}
+
+/* Ballon met een puntje naar de avatar */
+.ds-chat__bubble {
+    grid-area: bubble;
+    position: relative;
+    padding: var(--cfnl-space-3);
+    background: var(--cfnl-color-white);
+    border: 1px solid var(--cfnl-color-border);
+    overflow-wrap: anywhere;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: -8px;
+        width: 14px;
+        height: 14px;
+        background: inherit;
+        border: solid var(--cfnl-color-border);
+        border-width: 0 0 1px 1px;
+        transform: rotate(45deg);
+    }
+}
+
+.ds-chat__tag,
+.ds-chat__mention {
+    color: var(--cfnl-color-green-dark);
+    font-weight: 700;
+}
+
+.ds-chat__cw { font-style: italic; }
+
+.ds-chat__status {
+    margin: 0;
+    padding: var(--cfnl-space-4);
+}
