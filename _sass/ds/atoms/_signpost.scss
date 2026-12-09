@@ -1,0 +1,29 @@
+/*
+ * Signpost: wegwijzer als illustratie (SVG), bordjes in de merkkleuren met witte koptekstletters.
+ */
+.ds-signpost {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.ds-signpost__post,
+.ds-signpost__cap,
+.ds-signpost__ground { fill: var(--cfnl-color-text); }
+
+.ds-signpost__sign {
+    polygon { fill: var(--ds-sign-color); }
+
+    text {
+        fill: var(--cfnl-color-white);
+        font-family: var(--cfnl-font-heading);
+        font-size: 26px;
+        letter-spacing: 0.04em;
+        text-anchor: middle;
+    }
+}
+
+@each $c in ("primary", "highlight", "secondary", "green-dark", "grey", "text") {
+    .ds-signpost__sign--#{$c} { --ds-sign-color: var(--cfnl-color-#{$c}); }
+}

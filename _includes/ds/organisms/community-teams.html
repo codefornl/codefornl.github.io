@@ -1,0 +1,80 @@
+{% comment %}
+  Organism: community-teams = waar hangen de development teams en communities uit?
+  Bovenaan titel en intro met de wegwijzer ernaast (smal: eronder). Daaronder een overzicht: per
+  team het logo en de naam (link naar de website), een korte tekst en per plek een icoon (atom platform-icon)
+  met het account of de organisatie. Daaronder per platform hoe je meedoet, en (met outro) een
+  afsluitend blok met tekst en de netwerk-illustratie ernaast.
+  Onder de intro een aanmeldblok (aanmelden: kop, tekst, knop naar het e-mailadres).
+  Alles uit _data/communities.yml (teams, platforms, aanmelden).
+
+    {% capture intro %}<p>…</p>{% endcapture %}
+    {% include ds/organisms/community-teams.html title="Specifieke communities" intro=intro %}
+
+  title, intro  kop en HTML voor de intro (optioneel)
+  outro_title, outro  kop en HTML voor het afsluitende blok met de netwerk-illustratie (optioneel)
+{% endcomment %}
+{%- assign ds_c = site.data.communities -%}
+<section class="ds-community-teams">
+  <div class="ds-container">
+    <div class="ds-community-teams__head">
+      <div class="ds-community-teams__intro">
+        <h1>{{ include.title | default: "Specifieke communities" }}</h1>
+        {{ include.intro }}
+        {%- if ds_c.aanmelden %}
+        <div class="ds-community-teams__join">
+          <p class="ds-community-teams__join-title">{{ ds_c.aanmelden.title }}</p>
+          <p>{{ ds_c.aanmelden.text }}</p>
+          {%- capture ds_join_href %}mailto:{{ ds_c.aanmelden.email }}?subject=Community%20aanmelden{% endcapture %}
+          <p class="ds-community-teams__join-action">{% include ds/atoms/button.html label=ds_c.aanmelden.cta href=ds_join_href %} <a href="mailto:{{ ds_c.aanmelden.email }}">{{ ds_c.aanmelden.email }}</a></p>
+        </div>
+        {%- endif %}
+      </div>
+      <div class="ds-community-teams__signpost">{% include ds/atoms/signpost.html items=ds_c.platforms %}</div>
+    </div>
+
+    <ul class="ds-community-teams__list">
+      {%- for t in ds_c.teams %}
+      <li class="ds-community-teams__team">
+        <div class="ds-community-teams__title">
+          {%- if t.logo == "codefornl" %}<span class="ds-community-teams__logo">{% include ds/atoms/logo.html part="mark" label="" %}</span>
+          {%- elsif t.logo %}<span class="ds-community-teams__logo"><img src="{{ t.logo | relative_url }}" alt="" loading="lazy"></span>{% endif %}
+          <h2 class="ds-community-teams__name">{% if t.href %}<a href="{{ t.href }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h2>
+        </div>
+        {%- if t.text %}<p class="ds-community-teams__text">{{ t.text }}</p>{% endif %}
+        <ul class="ds-community-teams__links">
+          {%- for l in t.links %}
+          {%- assign ds_pf = ds_c.platforms[l.platform] %}
+          <li>{% if l.href %}<a href="{{ l.href }}">{% else %}<span class="ds-community-teams__nolink">{% endif %}{% include ds/atoms/platform-icon.html platform=l.platform %}<span class="ds-community-teams__label"><small>{{ ds_pf.name }}</small>{{ l.label }}</span>{% if l.href %}</a>{% else %}</span>{% endif %}</li>
+          {%- endfor %}
+        </ul>
+      </li>
+      {%- endfor %}
+    </ul>
+
+    <h2 class="ds-community-teams__subtitle">Waar praten we?</h2>
+    <ul class="ds-community-teams__platforms">
+      {%- for pair in ds_c.platforms %}
+      {%- assign p = pair[1] %}{% assign ds_key = pair[0] %}
+      {%- if p.sign %}
+      <li>
+        {% include ds/atoms/platform-icon.html platform=ds_key px=40 %}
+        <div>
+          <h3>{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+          <p>{{ p.text }}</p>
+        </div>
+      </li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+
+    {%- if include.outro %}
+    <div class="ds-community-teams__outro">
+      <div class="ds-community-teams__outro-text">
+        {%- if include.outro_title %}<h2>{{ include.outro_title }}</h2>{% endif %}
+        {{ include.outro }}
+      </div>
+      <div class="ds-community-teams__network">{% include ds/atoms/network.html %}</div>
+    </div>
+    {%- endif %}
+  </div>
+</section>

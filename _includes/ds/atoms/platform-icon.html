@@ -1,0 +1,85 @@
+{% comment %}
+  Atom: platform-icon = icoon voor een omgeving waar teams uithangen: een vierkant vlak in de kleur
+  van het platform (zie platforms in _data/communities.yml) met een wit, eigen getekend pictogram
+  (geen merklogo's), haaks. Decoratief: zet de naam er altijd in tekst bij.
+
+    {% include ds/atoms/platform-icon.html platform="mastodon" %}
+
+  platform  mastodon (@), slack (#), mattermost (twee ballonnen), signal (ballon met puntjes), pleio (mensen),
+            matrix ([•••]), codeberg (commits op een lijn), gitlab (samenvoegen),
+            nextcloud (wolk), irc (prompt >_), linkedin (visitekaartje), email (envelop),
+            forum (lijst met ballon), video (camera), newsletter (krant), calendar (kalender), rss (golven),
+            github (vertakking), codeoverheid (</>), website (wereldbol)
+  px        grootte in px, standaard 32
+{% endcomment %}
+{%- assign ds_p = include.platform | default: "website" -%}
+{%- assign ds_pc = site.data.communities.platforms[ds_p].color | default: "text" -%}
+<svg class="ds-platform-icon ds-platform-icon--{{ ds_pc }}" width="{{ include.px | default: 32 }}" height="{{ include.px | default: 32 }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <rect width="24" height="24"/>
+  <g fill="none" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+  {%- case ds_p -%}
+  {%- when "mastodon" %}
+    <circle cx="12" cy="12" r="3"/>
+    <path d="M15 9v4.5a2 2 0 0 0 4 0V12a7 7 0 1 0-2.8 5.6"/>
+  {%- when "slack" %}
+    <path d="M9.5 5l-1.5 14M16 5l-1.5 14M5 9.5h14M5 15h14"/>
+  {%- when "mattermost" %}
+    <path d="M4 5h11v8H9l-3 2.5V13H4z"/>
+    <path d="M17 9h3v8h-2v2.5L15 17h-4v-2"/>
+  {%- when "signal" %}
+    <path d="M4 5h16v11h-9l-4.5 3.5V16H4z"/>
+    <path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.6"/>
+  {%- when "pleio" %}
+    <circle cx="9" cy="8.5" r="2.5"/>
+    <circle cx="16" cy="9.5" r="2"/>
+    <path d="M4 18.5v-1a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v1M15 14h1.5a3.5 3.5 0 0 1 3.5 3.5v1"/>
+  {%- when "matrix" %}
+    <path d="M7 5H4v14h3M17 5h3v14h-3"/>
+    <path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/>
+  {%- when "codeberg" %}
+    <path d="M3 12h3.5M11.5 12h1M17.5 12H21"/>
+    <circle cx="9" cy="12" r="2.5"/>
+    <circle cx="15" cy="12" r="2.5"/>
+  {%- when "gitlab" %}
+    <circle cx="7" cy="6" r="2"/>
+    <circle cx="7" cy="18" r="2"/>
+    <circle cx="17" cy="18" r="2"/>
+    <path d="M7 8v8M17 16v-6a3 3 0 0 0-3-3h-3.5M12.5 4.5L10.5 7l2 2.5"/>
+  {%- when "nextcloud" %}
+    <path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 6.6 10 4 4 0 0 0 7 18z"/>
+  {%- when "irc" %}
+    <path d="M5 7l5 5-5 5M12 17h7"/>
+  {%- when "linkedin" %}
+    <path d="M3.5 6h17v12h-17z"/>
+    <circle cx="8.5" cy="10.5" r="1.8"/>
+    <path d="M5.8 15.5a2.8 2.8 0 0 1 5.4 0M13.5 10h4M13.5 14h4"/>
+  {%- when "email" %}
+    <path d="M3.5 6h17v12h-17z"/>
+    <path d="M3.5 6l8.5 7 8.5-7"/>
+  {%- when "forum" %}
+    <path d="M4 5h16v10h-8l-4 3.5V15H4z"/>
+    <path d="M7.5 8.5h9M7.5 11.5h6"/>
+  {%- when "video" %}
+    <path d="M3.5 7h11v10h-11zM14.5 10.5l6-3.5v10l-6-3.5"/>
+  {%- when "newsletter" %}
+    <path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1"/>
+    <path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/>
+  {%- when "calendar" %}
+    <path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4"/>
+  {%- when "rss" %}
+    <path d="M5 11a8 8 0 0 1 8 8M5 5.5A13.5 13.5 0 0 1 18.5 19"/>
+    <path d="M6 18h.01" stroke-width="3.2"/>
+  {%- when "github" %}
+    <circle cx="7.5" cy="6" r="2"/>
+    <circle cx="16.5" cy="6" r="2"/>
+    <circle cx="12" cy="18" r="2"/>
+    <path d="M7.5 8v1.5a2.5 2.5 0 0 0 2.5 2.5h4a2.5 2.5 0 0 0 2.5-2.5V8M12 12v4"/>
+  {%- when "codeoverheid" %}
+    <path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5l-3 14"/>
+  {%- else %}
+    <circle cx="12" cy="12" r="8"/>
+    <ellipse cx="12" cy="12" rx="3.5" ry="8"/>
+    <path d="M4 12h16"/>
+  {%- endcase %}
+  </g>
+</svg>

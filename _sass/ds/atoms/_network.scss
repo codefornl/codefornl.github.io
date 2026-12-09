@@ -1,0 +1,25 @@
+/*
+ * Network: graaf als illustratie (SVG), bolletjes in de merkkleuren, grijze staafjes ertussen.
+ */
+.ds-network {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.ds-network__edges line {
+    stroke: var(--cfnl-color-grey);
+    stroke-width: 5;
+    stroke-linecap: square;
+}
+
+.ds-network__node {
+    fill: var(--ds-node-color);
+    stroke: var(--cfnl-color-white);
+    stroke-width: 4;
+}
+
+@each $c in ("primary", "highlight", "secondary", "green-dark", "grey", "text") {
+    .ds-network__node--#{$c} { --ds-node-color: var(--cfnl-color-#{$c}); }
+}

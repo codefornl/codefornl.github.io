@@ -1,0 +1,19 @@
+---
+layout: ds
+permalink: /communities/
+lang: nl
+title: Specifieke communities
+---
+{% comment %}
+  Waar hangen de development teams en communities rond de digitale overheid uit? Inhoud uit
+  _data/communities.yml (teams, platforms); op de homepage verwijst "Specifieke communities" hierheen.
+{% endcomment %}
+{% capture intro %}
+<p>Development teams en communities rond de digitale overheid praten op verschillende plekken: op Slack, Mattermost, Mastodon, Signal en meer. Hier vind je per team waar het uithangt.</p>
+<p>De repositories zelf vind je in het <a href="https://oss.developer.overheid.nl/">Open Source Register</a>. Het algemene gesprek van Code for NL voeren we op Mastodon, met <a href="/#communities">#CodeForNL</a>.</p>
+{% endcapture %}
+{% capture outro %}
+<p>Deze communities staan niet los van elkaar. Er is veel contact tussen de teams: we werken samen aan dezelfde standaarden en voorzieningen, spreken elkaar op events en wijzen elkaar de weg.</p>
+<p>Veel van ons zitten ook in meerdere communities tegelijk: op de Slack van Code for NL, op Mattermost, op Mastodon en in Signal-groepen. Zo zijn we samen één netwerk, en kom je via de ene community al snel bij de andere.</p>
+{% endcapture %}
+{% include ds/organisms/community-teams.html title="Specifieke communities" intro=intro outro_title="Eén netwerk" outro=outro %}

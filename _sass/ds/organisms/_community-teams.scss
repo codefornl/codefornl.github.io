@@ -1,0 +1,168 @@
+/*
+ * Community-teams: kop met intro en wegwijzer, een raster van teams met iconen naar hun plekken,
+ * en per platform hoe je meedoet. Haaks, geen hover-effecten behalve onderstreping.
+ */
+.ds-community-teams {
+    margin: 0;
+    padding: var(--cfnl-space-6) 0;
+    text-align: left;
+
+    :where(h1, h2, h3, p, ul) { margin: 0; }
+    :where(ul) { padding: 0; list-style: none; }
+}
+
+.ds-community-teams__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    align-items: center;
+    gap: var(--cfnl-space-5);
+
+    @media (max-width: 760px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ds-community-teams__intro {
+    h1 { text-align: left; text-transform: uppercase; }
+    p { margin-top: var(--cfnl-space-3); max-width: 36em; }
+}
+
+/* Aanmelden: groen blok met grote kop en knop */
+.ds-community-teams__join {
+    max-width: 36em;
+    margin-top: var(--cfnl-space-5);
+    padding: var(--cfnl-space-4) var(--cfnl-space-5);
+    border-left: 8px solid var(--cfnl-color-highlight);
+    background: var(--cfnl-color-green-dark);
+    color: var(--cfnl-color-text-inverse);
+
+    p { margin-top: var(--cfnl-space-2); }
+    a:not(.ds-button) { color: inherit; }
+}
+
+.ds-community-teams__join-title {
+    margin: 0 !important;
+    font: clamp(24px, 3vw, 32px)/1.1 var(--cfnl-font-heading);
+    text-transform: uppercase;
+}
+
+.ds-community-teams__join-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cfnl-space-3);
+    margin-top: var(--cfnl-space-4) !important;
+    overflow-wrap: anywhere;
+}
+
+.ds-community-teams__signpost {
+    @media (max-width: 760px) { max-width: 280px; margin: 0 auto; }
+}
+
+/* Teams: kaarten in een raster */
+.ds-community-teams__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: var(--cfnl-space-4);
+    margin-top: var(--cfnl-space-6) !important;
+}
+
+.ds-community-teams__team {
+    margin: 0;
+    padding: var(--cfnl-space-4);
+    background: var(--cfnl-color-surface-muted);
+    border-top: 6px solid var(--cfnl-color-primary);
+}
+
+/* Logo en naam: logo in een vierkant van 40px, naam ernaast */
+.ds-community-teams__title {
+    display: flex;
+    align-items: center;
+    gap: var(--cfnl-space-3);
+}
+
+.ds-community-teams__logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+
+    img, .ds-logo { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .ds-logo { width: 100%; }
+}
+
+.ds-community-teams .ds-community-teams__name {
+    font-size: var(--cfnl-font-size-m);
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    a { color: inherit; text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+}
+
+.ds-community-teams__text {
+    margin-top: var(--cfnl-space-2) !important;
+    color: var(--cfnl-color-text-muted);
+    font-size: var(--cfnl-font-size-s);
+}
+
+/* Plekken van een team: icoon + platform (klein) + account/organisatie */
+.ds-community-teams__links {
+    display: grid;
+    gap: var(--cfnl-space-2);
+    margin-top: var(--cfnl-space-4) !important;
+
+    li { margin: 0; }
+
+    a, .ds-community-teams__nolink {
+        display: flex;
+        align-items: center;
+        gap: var(--cfnl-space-3);
+        color: var(--cfnl-color-text);
+        text-decoration: none;
+        white-space: normal;  /* _blog.scss: "li a" op één regel */
+        overflow-wrap: anywhere;
+    }
+
+    a:hover .ds-community-teams__label, a:focus-visible .ds-community-teams__label { text-decoration: underline; }
+
+    .ds-community-teams__label { display: flex; flex-direction: column; line-height: 1.25; font-weight: 700; }
+    small { color: var(--cfnl-color-text-muted); font-size: 12px; font-weight: 400; }
+}
+
+/* Platforms: hoe je meedoet */
+.ds-community-teams__subtitle {
+    margin-top: var(--cfnl-space-6) !important;
+    text-align: left;
+}
+
+.ds-community-teams__platforms {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: var(--cfnl-space-4) var(--cfnl-space-5);
+    margin-top: var(--cfnl-space-4) !important;
+
+    li { display: flex; gap: var(--cfnl-space-3); align-items: flex-start; margin: 0; }
+    h3 { font-size: var(--cfnl-font-size-m); text-align: left; }
+    h3 a { color: inherit; }
+    p { margin-top: var(--cfnl-space-1); font-size: var(--cfnl-font-size-s); }
+}
+
+/* Afsluitend blok: tekst met de netwerk-illustratie ernaast (smal: eronder) */
+.ds-community-teams__outro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    align-items: center;
+    gap: var(--cfnl-space-5);
+    margin-top: var(--cfnl-space-6);
+    padding-top: var(--cfnl-space-6);
+    border-top: 1px solid var(--cfnl-color-border);
+
+    h2 { text-align: left; }
+    p { margin-top: var(--cfnl-space-3); max-width: 36em; }
+
+    @media (max-width: 760px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ds-community-teams__network {
+    @media (max-width: 760px) { max-width: 360px; margin: 0 auto; }
+}

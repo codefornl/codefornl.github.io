@@ -103,9 +103,9 @@ demo_cards:
   <h2>Opbouw</h2>
   <div class="ds-doc-levels">
     <div class="ds-doc-level"><strong>Tokens</strong><p>Kleur, type, ruimte als <code>--cfnl-*</code><br><code>_sass/_tokens.scss</code></p></div>
-    <div class="ds-doc-level"><strong>Atoms</strong><p>Logo, knop, badge, eyebrow, portret (lid), portret (hero)<br><code>_includes/ds/atoms/</code></p></div>
+    <div class="ds-doc-level"><strong>Atoms</strong><p>Logo, knop, badge, eyebrow, portret (lid), portret (hero), wegwijzer, netwerk, platform-icoon<br><code>_includes/ds/atoms/</code></p></div>
     <div class="ds-doc-level"><strong>Molecules</strong><p>Kaart, callout, hero-kaart, hero-kaart voor en achter, stat, principe, logo-tegel, persoon, chat<br><code>_includes/ds/molecules/</code></p></div>
-    <div class="ds-doc-level"><strong>Organisms</strong><p>Banner, kaartenraster, eregalerij, nummers, manifest, logowand, mensen, communities, nieuwsbrief, footer<br><code>_includes/ds/organisms/</code></p></div>
+    <div class="ds-doc-level"><strong>Organisms</strong><p>Banner, kaartenraster, eregalerij, nummers, manifest, logowand, mensen, communities, communityteams, nieuwsbrief, footer<br><code>_includes/ds/organisms/</code></p></div>
     <div class="ds-doc-level"><strong>Templates</strong><p>Layouts + layoutklassen<br><code>_layouts/</code></p></div>
     <div class="ds-doc-level"><strong>Pages</strong><p>Pagina's in <code>pages/</code> en de root</p></div>
   </div>
@@ -299,6 +299,35 @@ demo_cards:
         <figure>{% include ds/atoms/hero-portrait.html src="/img/heroins/jp.png" alt="Voorbeeld" combo=c.name %}<figcaption><code>{{ c.name }}</code></figcaption></figure>
         {%- endfor %}
       </div>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3 id="wegwijzer">Wegwijzer</h3>
+  <p>Een illustratie: een paal met bordjes in de merkkleuren, om en om naar links en rechts, elk een tikje scheef, zoals een zelfgemaakte wegwijzer. Platte kleuren, haaks, witte koptekstletters. Per bordje <code>sign</code> (de tekst; <code>false</code> = geen bordje) en <code>color</code> (<code>primary</code>, <code>highlight</code>, <code>secondary</code>, <code>green-dark</code>, <code>grey</code> of <code>text</code>). Neemt een lijst of de <code>platforms</code> uit <code>_data/communities.yml</code>. Decoratief: de links staan er altijd in gewone tekst naast. Wordt gebruikt bij de communities.</p>
+  {% capture code %}{% raw %}{% include ds/atoms/signpost.html items=site.data.communities.platforms %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo"><div style="max-width: 320px">{% include ds/atoms/signpost.html items=site.data.communities.platforms %}</div></div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3 id="netwerk">Netwerk</h3>
+  <p>Een illustratie: een graaf van bolletjes in de merkkleuren (dezelfde als de bordjes van de <a href="#wegwijzer">wegwijzer</a>), verbonden met grijze staafjes, als beeld voor een netwerk van communities. Platte kleuren, vaste vorm, decoratief.</p>
+  {% capture code %}{% raw %}{% include ds/atoms/network.html %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo"><div style="max-width: 400px">{% include ds/atoms/network.html %}</div></div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3 id="platform-icoon">Platform-icoon</h3>
+  <p>Een icoon voor een omgeving waar teams uithangen: een vierkant vlak in de kleur van het platform met een wit, zelf getekend pictogram (geen merklogo's), haaks. Decoratief: zet de naam er altijd in tekst bij. Kleuren uit <code>platforms</code> in <code>_data/communities.yml</code>; <code>px</code> is de grootte (standaard 32).</p>
+  {% capture code %}{% raw %}{% include ds/atoms/platform-icon.html platform="mastodon" %}
+{% include ds/atoms/platform-icon.html platform="slack" px=40 %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-row" style="gap: 24px; flex-wrap: wrap">
+      {%- for pair in site.data.communities.platforms %}{% assign ds_key = pair[0] %}
+      <span style="display: inline-flex; align-items: center; gap: 8px">{% include ds/atoms/platform-icon.html platform=ds_key px=40 %}<code>{{ ds_key }}</code></span>
+      {%- endfor %}
     </div>
     <pre><code>{{ code | escape }}</code></pre>
   </div>
@@ -512,10 +541,19 @@ demo_cards:
   </div>
 
   <h3>Communities</h3>
-  <p>Waar praat je mee? Een <strong>telefoon</strong> (zwart toestel, haaks, met statusbalk en home-balk) met daarin de <a href="#chat">chat</a> met #CodeForNL, zodat het een app lijkt. Op een breed scherm licht ingedraaid, zoals een productfoto, en een stukje over het <strong>reclameblok</strong> ernaast, in donkergroen: "Praat mee op Mastodon", de hashtag groot, en links om een invite te vragen (voor communityleden) of een account te maken op mastodon.nl. Op een smal scherm staat het blok boven de telefoon, zonder overlap. Daaronder, als aside en kleiner: <strong>"Of praat mee op Slack"</strong>. Alles uit <code>_data/communities.yml</code>.</p>
+  <p>Waar praat je mee? Een <strong>telefoon</strong> (zwart toestel, haaks, met statusbalk en home-balk) met daarin de <a href="#chat">chat</a> met #CodeForNL, zodat het een app lijkt. Op een breed scherm licht ingedraaid, zoals een productfoto, en een stukje over het <strong>reclameblok</strong> ernaast, in donkergroen: "Praat mee op Mastodon", de hashtag groot, en links om een invite te vragen (voor communityleden) of een account te maken op mastodon.nl. Op een smal scherm staat het blok boven de telefoon, zonder overlap. Daaronder, als aside: <strong>"Specifieke communities"</strong>, met de <a href="#wegwijzer">wegwijzer</a> en een knop naar de pagina <a href="/communities/">/communities/</a>. Alles uit <code>_data/communities.yml</code>.</p>
   {% capture code %}{% raw %}{% include ds/organisms/communities.html %}{% endraw %}{% endcapture %}
   <div class="ds-doc-example">
     <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/communities.html %}</div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3 id="communityteams">Communityteams</h3>
+  <p>Waar hangen de development teams en communities uit? Voor de pagina <a href="/communities/">/communities/</a>. Bovenaan de titel en intro met de <a href="#wegwijzer">wegwijzer</a> ernaast (smal: eronder). Daaronder een raster van teams: de naam (link naar de website), een korte tekst en per plek een <a href="#platform-icoon">platform-icoon</a> met het account of de organisatie. Daaronder per platform hoe je meedoet, en met <code>outro</code> (en <code>outro_title</code>) een afsluitend blok met tekst en de <a href="#netwerk">netwerk-illustratie</a> ernaast. Alles uit <code>_data/communities.yml</code> (<code>teams</code>, <code>platforms</code>).</p>
+  {% capture code %}{% raw %}{% capture intro %}<p>…</p>{% endcapture %}
+{% include ds/organisms/community-teams.html title="Specifieke communities" intro=intro %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/community-teams.html intro="<p>Een korte intro.</p>" %}</div>
     <pre><code>{{ code | escape }}</code></pre>
   </div>
 

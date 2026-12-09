@@ -1,11 +1,25 @@
-# Communities: waar praten we mee? Gebruikt door _includes/ds/organisms/communities.html
-# Twee blokken naast elkaar: Mastodon (de route waar we mensen heen willen) en Slack.
+# Communities: waar praten we mee?
+# Gebruikt door _includes/ds/organisms/communities.html (homepage) en de pagina /communities/
+# (ds/organisms/community-teams.html, met ds/atoms/platform-icon.html en ds/atoms/signpost.html).
 #
 # mastodon: iedereen kan meepraten met de hashtag, vanaf elke Mastodon-server.
 #   server        onze eigen server, voor leden van de Code for NL-community (invite via invite_email)
 #   hashtag       zonder #
 #   open_server   een open server waar iedereen direct een account maakt
-# slack: de Slack van Code for NL (o.a. NL Design System), aanmelden via een formulier
+# specifiek: het blok onder de chat op de homepage, met de wegwijzer, naar de pagina /communities/
+#
+# platforms: de omgevingen waar teams uithangen. Elk krijgt een icoon (ds/atoms/platform-icon.html)
+# en een bordje op de wegwijzer (sign: false = geen bordje).
+#   name   naam
+#   sign   tekst op het bordje (kort, wordt hoofdletters)
+#   color  primary, highlight, secondary, green-dark, grey of text
+#   text   hoe je meedoet (met een # erin: tussen aanhalingstekens)
+#   href   algemene link, optioneel
+#
+# teams: development teams en communities, met per plek een link.
+#   name, href (website), text, logo (vierkant: pad naar een afbeelding, bv. /img/communities/naam.svg;
+#   codefornl = de </ uit ons eigen logo)
+#   links: platform (sleutel uit platforms), href (optioneel: zonder href geen link), label (bv. het account of de organisatie)
 
 mastodon:
   server: social.codefor.nl
@@ -13,7 +27,282 @@ mastodon:
   invite_email: social@codefor.nl
   open_server: mastodon.nl
 
-slack:
-  href: https://praatmee.codefor.nl
-  text: Sinds de oprichting maken we gebruik van Slack. Om die reden zijn er ook nog een aantal subcommunities actief op Slack. Op de Slack van Code for NL praat onder andere de NL Design System-community. Je meldt je aan via een formulier.
-  cta: Naar Slack
+specifiek:
+  title: Specifieke communities
+  text: Development teams en communities rond de digitale overheid hebben elk hun eigen plekken om te praten. We zetten ze voor je op een rij.
+  cta: Naar de communities
+  href: /communities/
+
+aanmelden:
+  title: Staat jouw community er nog niet tussen?
+  text: Zet jullie op de kaart. Mail ons waar jullie praten en hoe je meedoet, dan zetten wij jullie erbij.
+  cta: Meld je community aan
+  email: communities@codefor.nl
+
+platforms:
+  mastodon:
+    name: Mastodon
+    sign: Mastodon
+    color: green-dark
+    text: "Volg een account of hashtag vanaf elke Mastodon-server. Het algemene gesprek van Code for NL is #CodeForNL."
+    href: https://social.codefor.nl/tags/CodeForNL
+  slack:
+    name: Code for NL Slack
+    sign: Slack
+    color: primary
+    text: De Slack van Code for NL, waar ook een aantal subcommunities actief zijn. Je meldt je aan via een formulier.
+    href: https://praatmee.codefor.nl
+  mattermost:
+    name: Digilab Mattermost
+    sign: Mattermost
+    color: secondary
+    text: De chat van Digilab. Je logt in met een Pleio-account.
+    href: https://digilab.overheid.nl/chat/
+  signal:
+    name: Signal
+    sign: Signal
+    color: highlight
+    text: Open Signal-groepen.
+  pleio:
+    name: Pleio
+    sign: Pleio
+    color: primary
+    text: Samenwerkingsomgevingen voor de overheid, zoals opensourcewerken.nl.
+  matrix:
+    name: Matrix
+    sign: Matrix
+    color: green-dark
+    text: Open, gefedereerd chatnetwerk; je kiest zelf een server en app.
+  codeberg:
+    name: Codeberg
+    sign: Codeberg
+    color: secondary
+    text: Organisaties op Codeberg, een open forge zonder winstoogmerk.
+  nextcloud:
+    name: Nextcloud
+    sign: Nextcloud
+    color: primary
+    text: Online samenwerkingsomgevingen voor bestanden, agenda en overleg.
+  gitlab:
+    name: GitLab
+    sign: GitLab
+    color: highlight
+    text: Groepen op GitLab.
+  github:
+    name: GitHub
+    sign: GitHub
+    color: text
+    text: Organisaties op GitHub.
+  codeoverheid:
+    name: code.overheid.nl
+    sign: code.overheid.nl
+    color: grey
+    text: Organisaties op het overheidsbrede codeplatform.
+    href: https://code.overheid.nl
+  irc:
+    name: IRC
+    sign: IRC
+    color: text
+    text: Klassieke, open chatkanalen, bijvoorbeeld op Libera.Chat. Meedoen kan via een IRC-app of in de browser.
+  linkedin:
+    name: LinkedIn
+    sign: LinkedIn
+    color: secondary
+    text: Groepen op LinkedIn.
+  forum:
+    name: Forum
+    sign: Forum
+    color: green-dark
+    text: Fora waar je vragen stelt en meepraat; meelezen kan meestal zonder account.
+  video:
+    name: Videobellen
+    sign: false
+    color: secondary
+  newsletter:
+    name: Nieuwsbrief
+    sign: false
+    color: highlight
+  calendar:
+    name: Agenda
+    sign: false
+    color: primary
+  rss:
+    name: RSS
+    sign: false
+    color: highlight
+  email:
+    name: E-mail
+    sign: false
+    color: grey
+  website:
+    name: Website
+    sign: false
+    color: text
+
+teams:
+  - name: developer.overheid.nl
+    href: https://developer.overheid.nl
+    text: Het ontwikkelaarsportaal van de Nederlandse overheid, met onder andere het Open Source Register, een overzicht van open source repositories van de overheid.
+    logo: /img/communities/developer-overheid.svg
+    links:
+      - { platform: website, href: "https://developer.overheid.nl", label: developer.overheid.nl }
+      - { platform: website, href: "https://oss.developer.overheid.nl", label: oss.developer.overheid.nl }
+      - { platform: website, href: "https://developer.overheid.nl/kennisbank/api-ontwikkeling/communities/kennisplatform-apis", label: "Kennisplatform API's" }
+      - { platform: slack, href: "https://codefornl.slack.com/archives/CFV4B3XE2", label: Kanaal op de Code for NL Slack }
+      - { platform: mattermost, href: "https://digilab.overheid.nl/chat/", label: Digilab Mattermost }
+      - { platform: mastodon, href: "https://social.overheid.nl/@developer", label: "@developer@social.overheid.nl" }
+      - { platform: github, href: "https://github.com/orgs/developer-overheid-nl/discussions", label: Discussies }
+      - { platform: github, href: "https://github.com/developer-overheid-nl", label: developer-overheid-nl }
+      - { platform: codeoverheid, href: "https://code.overheid.nl/developer-overheid-nl", label: developer-overheid-nl }
+      - { platform: linkedin, href: "https://nl.linkedin.com/company/developer-overheid-nl", label: developer.overheid.nl }
+      - { platform: newsletter, href: "https://laposta.nl/f/sszgbp9vquln", label: "Nieuwsbrief Kennisplatform API's" }
+      - { platform: rss, href: "https://developer.overheid.nl/blog/rss.xml", label: Blog }
+      - { platform: email, href: "mailto:developer.overheid@geonovum.nl", label: developer.overheid@geonovum.nl }
+
+  - name: code.overheid.nl
+    href: https://code.overheid.nl
+    text: Het overheidsbrede codeplatform, met de broncode van de Nederlandse overheid. Overheden krijgen kosteloos een account.
+    logo: /img/communities/code-overheid.svg
+    links:
+      - { platform: website, href: "https://code.overheid.nl", label: code.overheid.nl }
+      - { platform: mattermost, href: "https://digilab.overheid.nl/chat/code/", label: Kanaal op Digilab Mattermost }
+      - { platform: mastodon, href: "https://social.overheid.nl/@codeplatform", label: "@codeplatform@social.overheid.nl" }
+      - { platform: slack, href: "https://praatmee.codefor.nl", label: Code for NL Slack }
+      # Signal: nog aanvullen met de (uitnodigings)link van de groep
+      - { platform: signal, label: Signal-groep }
+      - { platform: codeoverheid, href: "https://code.overheid.nl/code/docs", label: Documentatie en roadmap }
+      - { platform: codeoverheid, href: "https://code.overheid.nl/code", label: code }
+      - { platform: email, href: "mailto:codeplatform@rijksoverheid.nl", label: codeplatform@rijksoverheid.nl }
+
+  - name: NL Design System
+    href: https://nldesignsystem.nl
+    text: Een design system dat overheidsorganisaties samen bouwen.
+    logo: /img/communities/nl-design-system.svg
+    links:
+      - { platform: website, href: "https://nldesignsystem.nl", label: nldesignsystem.nl }
+      - { platform: website, href: "https://nldesignsystem.nl/community/", label: Community }
+      - { platform: website, href: "https://nldesignsystem.nl/slack/", label: Slack-kanalen en aanmelden }
+      - { platform: slack, href: "https://codefornl.slack.com/archives/C7KDQRXMZ", label: "#nl-design-system" }
+      - { platform: slack, href: "https://codefornl.slack.com/archives/C01DAT4TRPF", label: "#nl-design-system-developers" }
+      - { platform: slack, href: "https://codefornl.slack.com/archives/C01D78C2E4E", label: "#nl-design-system-designers" }
+      - { platform: slack, href: "https://codefornl.slack.com/archives/C01E0C94QG4", label: "#nl-design-system-content" }
+      - { platform: slack, href: "https://codefornl.slack.com/archives/C05AQK9R41G", label: "#rijkshuisstijl-community" }
+      - { platform: github, href: "https://github.com/nl-design-system", label: nl-design-system }
+      - { platform: codeoverheid, href: "https://code.overheid.nl/nl-design-system", label: nl-design-system }
+      - { platform: linkedin, href: "https://www.linkedin.com/company/nl-design-system/", label: NL Design System }
+      - { platform: calendar, href: "https://nldesignsystem.nl/calendar/", label: Agenda }
+      - { platform: newsletter, href: "https://nldesignsystem.nl/introductie/blijf-op-de-hoogte/#nieuwsbrief", label: Nieuwsbrief }
+      - { platform: email, href: "mailto:info@nldesignsystem.nl", label: info@nldesignsystem.nl }
+
+  - name: Standaard voor Publieke Code
+    href: https://www.standaardvoorpubliekecode.nl
+    text: "De Nederlandse community rond de Standaard voor Publieke Code: criteria voor publieke organisaties die samen software en beleid ontwikkelen en onderhouden."
+    logo: /img/communities/standaard-publieke-code.png
+    links:
+      - { platform: website, href: "https://www.standaardvoorpubliekecode.nl", label: standaardvoorpubliekecode.nl }
+      - { platform: website, href: "https://codefor.nl/standaardvoorpubliekecode/nl/", label: Nederlandse vertaling }
+      - { platform: calendar, href: "https://opensourcewerken.nl/events", label: Meetups Werken aan Publieke Code }
+      - { platform: signal, href: "https://signal.group/#CjQKIGB2VqmxPJt_BmytCosdcJtntbb-V5np1-GlLGvC0aq3EhAZ_DP4MRb8IIgf3PPXbO_p", label: Signalgroep }
+      - { platform: newsletter, href: "https://laposta.nl/f/ssrvoxylwznt", label: Mailinglist }
+      - { platform: mastodon, href: "https://social.codefor.nl/tags/StandardforPublicCode", label: "#StandardforPublicCode" }
+      - { platform: slack, href: "https://praatmee.codefor.nl", label: "#standard-for-public-code" }
+      - { platform: website, href: "https://www.standardforpubliccode.org", label: standardforpubliccode.org (internationaal) }
+      - { platform: video, href: "https://meet.jit.si/standard-for-public-code", label: Internationale community calls (Engels) }
+      - { platform: github, href: "https://github.com/standard-for-public-code/standard-for-public-code/discussions/categories/community-calls", label: Community calls (Discussies) }
+      - { platform: github, href: "https://github.com/standard-for-public-code", label: standard-for-public-code }
+      - { platform: email, href: "mailto:info@publiccode.net", label: info@publiccode.net }
+
+  - name: DAWO
+    href: https://dawo.community
+    text: De Digitaal Autonome Werkomgeving Overheid. Een open community waarin overheid, markt en maatschappij samen bouwen aan een digitaal autonome werkomgeving voor de Nederlandse overheid.
+    logo: /img/communities/dawo.svg
+    links:
+      - { platform: website, href: "https://dawo.community", label: dawo.community }
+      - { platform: website, href: "https://members.dawo.community/interesse", label: Meedoen via het ledenportaal }
+      - { platform: website, href: "https://hub.cloud.dawo.community/login", label: Online werkomgeving (Mosa Hub) }
+      - { platform: signal, href: "https://signal.group/#CjQKID0aLLykjiQF6BsnHzcZtsqMIh4yhD7vTr9Ye6HXOSy0EhB6P7Tn6qGfrPB7pmnv2nph", label: DAWO Algemeen }
+      - { platform: matrix, href: "https://chat.icbr.prd1.gn2.quattro.rijksapps.nl/#/room/#DAWO:matrix.icbr.prd1.gn2.quattro.rijksapps.nl", label: "#DAWO op Mijn Bureau" }
+      - { platform: forum, href: "https://members.dawo.community/forum", label: Forum }
+      - { platform: calendar, href: "https://members.dawo.community/event", label: Evenementen }
+      - { platform: website, href: "https://members.dawo.community/blog/news-2", label: Nieuws }
+      - { platform: codeoverheid, href: "https://code.overheid.nl/DAWO", label: DAWO }
+      - { platform: codeoverheid, href: "https://code.overheid.nl/MinBZK?q=dawo&sort=alphabetically", label: DAWO bij MinBZK (officiële bron) }
+      - { platform: codeberg, href: "https://codeberg.org/DAWO", label: DAWO (communityontwikkeling) }
+      - { platform: linkedin, href: "https://www.linkedin.com/company/dawo-community/", label: DAWO.community }
+      - { platform: email, href: "mailto:community@dawo.community", label: community@dawo.community }
+      - { platform: email, href: "mailto:info@dawo.community", label: info@dawo.community }
+
+  - name: GovForges
+    href: https://codeberg.org/GovForges
+    text: Internationale community die samen soevereine Git-forges bouwt, met onder andere code.overheid.nl en opencode.swiss.
+    logo: /img/communities/govforges.svg
+    links:
+      - { platform: codeberg, href: "https://codeberg.org/GovForges", label: GovForges }
+      - { platform: codeberg, href: "https://codeberg.org/GovForges/meetings", label: Meetings en notulen }
+      # Matrix: nog aanvullen met de ruimte (bv. https://matrix.to/#/#ruimte:server)
+      - { platform: matrix, label: Matrix-ruimte }
+
+  - name: Voxit
+    href: https://www.voxit.org
+    text: Een Europees open-sourceplatform voor online gesprekken en gezamenlijke meningsvorming, gebouwd door een community.
+    logo: /img/communities/voxit.png
+    links:
+      - { platform: website, href: "https://www.voxit.org", label: voxit.org }
+      - { platform: website, href: "https://www.voxit.org/community/", label: Community-aankondigingen }
+      # Signal en Nextcloud: nog aanvullen met de links
+      - { platform: signal, label: Signal-groep }
+      - { platform: nextcloud, label: Online omgeving }
+      - { platform: gitlab, href: "https://gitlab.com/voxit/voxit", label: voxit }
+      - { platform: email, href: "mailto:community@voxit.org", label: community@voxit.org }
+
+  - name: OpenKAT
+    href: https://openkat.nl
+    text: De Kwetsbaarheden Analyse Tool. OpenKAT scant netwerken, vindt kwetsbaarheden en bundelt alles in overzichtelijke rapportages.
+    logo: /img/communities/openkat.jpg
+    links:
+      - { platform: website, href: "https://openkat.nl", label: openkat.nl }
+      - { platform: website, href: "https://docs.openkat.nl", label: Documentatie }
+      - { platform: signal, href: "https://signal.group/#CjQKIIS4T1mDK1RcTqelkv-vDvnzrsU4b2qGj3xIPPrqWO8HEhDISi92dF_m4g7tXEB_QwN_", label: OpenKAT Community }
+      - { platform: irc, href: "https://web.libera.chat/#openkat", label: "#openkat op irc.libera.chat" }
+      - { platform: github, href: "https://github.com/SSC-ICT-Innovatie/nl-kat-coordination", label: nl-kat-coordination }
+      - { platform: linkedin, href: "https://www.linkedin.com/groups/12594016/", label: OpenKAT }
+      - { platform: email, href: "mailto:meedoen@openkat.nl", label: meedoen@openkat.nl }
+
+  - name: Opensourcewerken
+    href: https://opensourcewerken.nl
+    text: De community voor Nederlandse opensource projecten.
+    logo: /img/communities/opensourcewerken.png
+    links:
+      - { platform: website, href: "https://opensourcewerken.nl", label: opensourcewerken.nl }
+      - { platform: pleio, href: "https://opensourcewerken.nl", label: opensourcewerken.nl }
+      - { platform: calendar, href: "https://opensourcewerken.nl/events", label: Events }
+      # Signal: nog aanvullen met de (uitnodigings)link van de groep
+      - { platform: signal, label: Signal-groep }
+
+  - name: Digilab
+    href: https://digilab.overheid.nl
+    text: Beproeft technisch beleidsrichtingen voor de digitale overheid van de toekomst.
+    logo: /img/communities/digilab.svg
+    links:
+      - { platform: website, href: "https://digilab.overheid.nl", label: digilab.overheid.nl }
+      - { platform: mattermost, href: "https://digilab.overheid.nl/chat/", label: Digilab Mattermost }
+      - { platform: website, href: "https://digilab.overheid.nl/docs/mattermost/", label: Handleiding voor de chat }
+      - { platform: pleio, href: "https://account.pleio.nl/register/", label: Pleio-account aanmaken (voor de chat) }
+      - { platform: mastodon, href: "https://social.overheid.nl/@digilab", label: "@digilab@social.overheid.nl" }
+      - { platform: codeoverheid, href: "https://code.overheid.nl/Digilab", label: Digilab }
+      - { platform: gitlab, href: "https://gitlab.com/digilab.overheid.nl", label: digilab.overheid.nl }
+      - { platform: website, href: "https://digilab.overheid.nl/contact/", label: Contact }
+
+  - name: Code for NL
+    href: https://codefor.nl
+    text: De community van Code for NL zelf.
+    logo: codefornl
+    links:
+      - { platform: website, href: "https://codefor.nl", label: codefor.nl }
+      - { platform: mastodon, href: "https://social.codefor.nl/tags/CodeForNL", label: "#CodeForNL" }
+      - { platform: mastodon, href: "https://mastodon.nl/@codefornl", label: "@codefornl@mastodon.nl" }
+      - { platform: mastodon, href: "https://social.codefor.nl", label: "social.codefor.nl (onze eigen server)" }
+      - { platform: slack, href: "https://praatmee.codefor.nl", label: Code for NL Slack }
+      - { platform: github, href: "https://github.com/codefornl", label: codefornl }
+      - { platform: newsletter, href: "/#updates", label: Updates en events }
+      - { platform: email, href: "mailto:info@codefor.nl", label: info@codefor.nl }

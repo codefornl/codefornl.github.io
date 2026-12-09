@@ -1,0 +1,26 @@
+{% comment %}
+  Atom: network = graaf als illustratie: bolletjes in de merkkleuren (dezelfde als de bordjes van
+  de wegwijzer), verbonden met grijze staafjes. Een netwerk van communities. Platte kleuren, vaste
+  vorm, decoratief (aria-hidden).
+
+    {% include ds/atoms/network.html %}
+{% endcomment %}
+{%- comment -%} knopen: x,y,straal,kleur {%- endcomment -%}
+{%- assign ds_nodes = "200,150,26,green-dark|92,78,16,primary|318,66,18,highlight|336,196,14,secondary|248,262,16,primary|112,232,18,highlight|40,160,12,grey|176,30,12,secondary|284,128,10,text|132,150,11,secondary|380,128,10,grey|196,214,9,green-dark|20,262,10,secondary|372,280,11,green-dark|50,22,10,highlight" | split: "|" -%}
+{%- comment -%} staafjes: van-naar (index in knopen) {%- endcomment -%}
+{%- assign ds_edges = "0-1|0-2|0-3|0-4|0-5|0-8|0-9|0-11|1-6|1-7|1-9|1-14|2-7|2-8|2-10|3-8|3-10|3-13|4-11|4-13|5-6|5-9|5-11|5-12|6-12|7-14" | split: "|" -%}
+<svg class="ds-network" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+  <g class="ds-network__edges">
+    {%- for e in ds_edges %}
+    {%- assign ds_ab = e | split: "-" -%}
+    {%- assign ds_i = ds_ab[0] | plus: 0 -%}{%- assign ds_j = ds_ab[1] | plus: 0 -%}
+    {%- assign ds_a = ds_nodes[ds_i] | split: "," -%}
+    {%- assign ds_b = ds_nodes[ds_j] | split: "," %}
+    <line x1="{{ ds_a[0] }}" y1="{{ ds_a[1] }}" x2="{{ ds_b[0] }}" y2="{{ ds_b[1] }}"/>
+    {%- endfor %}
+  </g>
+  {%- for n in ds_nodes %}
+  {%- assign ds_n = n | split: "," %}
+  <circle class="ds-network__node ds-network__node--{{ ds_n[3] }}" cx="{{ ds_n[0] }}" cy="{{ ds_n[1] }}" r="{{ ds_n[2] }}"/>
+  {%- endfor %}
+</svg>

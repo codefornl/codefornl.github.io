@@ -1,0 +1,43 @@
+{% comment %}
+  Atom: signpost = wegwijzer als illustratie: een paal met bordjes in de merkkleuren, om en om naar
+  links en rechts, elk een tikje scheef (zoals een zelfgemaakte wegwijzer). Haaks, platte kleuren,
+  koptekstletter. Decoratief (aria-hidden): de links staan ernaast in gewone tekst.
+
+    {% include ds/atoms/signpost.html items=site.data.communities.platforms %}
+
+  items  lijst (of sleutel-waarde-lijst, zoals platforms) met sign (tekst op het bordje; false = geen
+         bordje) en color (primary, highlight, secondary, green-dark, grey of text)
+{% endcomment %}
+{%- assign ds_signs = "" | split: "" -%}
+{%- for ds_item in include.items -%}
+  {%- assign ds_sp_item = ds_item[1] | default: ds_item -%}
+  {%- if ds_sp_item.sign -%}{%- assign ds_signs = ds_signs | push: ds_sp_item -%}{%- endif -%}
+{%- endfor -%}
+{%- assign ds_n = ds_signs | size -%}
+{%- assign ds_h = ds_n | times: 64 | plus: 120 -%}
+<svg class="ds-signpost" viewBox="-40 0 600 {{ ds_h }}" aria-hidden="true" focusable="false">
+  <rect class="ds-signpost__post" x="248" y="14" width="24" height="{{ ds_h | minus: 14 }}"/>
+  <rect class="ds-signpost__cap" x="242" y="6" width="36" height="14"/>
+  {%- for s in ds_signs %}
+  {%- assign ds_t = s.sign | upcase -%}
+  {%- assign ds_w = ds_t.size | times: 13 | plus: 56 -%}
+  {%- assign ds_y = forloop.index0 | times: 64 | plus: 34 -%}
+  {%- assign ds_mid = ds_y | plus: 25 -%}
+  {%- assign ds_odd = forloop.index0 | modulo: 2 -%}
+  {%- assign ds_tilt = forloop.index0 | modulo: 3 | minus: 1 | times: 2 -%}
+  {%- if ds_odd == 0 %}
+  {%- assign ds_x0 = 236 -%}{%- assign ds_x1 = ds_x0 | plus: ds_w -%}{%- assign ds_tip = ds_x1 | plus: 26 -%}
+  <g class="ds-signpost__sign ds-signpost__sign--{{ s.color | default: 'primary' }}" transform="rotate({{ ds_tilt }} 260 {{ ds_mid }})">
+    <polygon points="{{ ds_x0 }},{{ ds_y }} {{ ds_x1 }},{{ ds_y }} {{ ds_tip }},{{ ds_mid }} {{ ds_x1 }},{{ ds_y | plus: 50 }} {{ ds_x0 }},{{ ds_y | plus: 50 }}"/>
+    <text x="{{ ds_x0 | plus: ds_x1 | divided_by: 2 | plus: 6 }}" y="{{ ds_mid | plus: 9 }}">{{ ds_t }}</text>
+  </g>
+  {%- else %}
+  {%- assign ds_x1 = 284 -%}{%- assign ds_x0 = ds_x1 | minus: ds_w -%}{%- assign ds_tip = ds_x0 | minus: 26 -%}
+  <g class="ds-signpost__sign ds-signpost__sign--{{ s.color | default: 'primary' }}" transform="rotate({{ ds_tilt }} 260 {{ ds_mid }})">
+    <polygon points="{{ ds_x1 }},{{ ds_y }} {{ ds_x0 }},{{ ds_y }} {{ ds_tip }},{{ ds_mid }} {{ ds_x0 }},{{ ds_y | plus: 50 }} {{ ds_x1 }},{{ ds_y | plus: 50 }}"/>
+    <text x="{{ ds_x0 | plus: ds_x1 | divided_by: 2 | minus: 6 }}" y="{{ ds_mid | plus: 9 }}">{{ ds_t }}</text>
+  </g>
+  {%- endif %}
+  {%- endfor %}
+  <rect class="ds-signpost__ground" x="150" y="{{ ds_h | minus: 8 }}" width="220" height="8"/>
+</svg>

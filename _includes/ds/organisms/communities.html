@@ -2,8 +2,9 @@
   Organism: communities = waar praat je mee? Een telefoon (zwart toestel, haaks, statusbalk) met de
   chat-molecule (alle code daarvan zit in de molecule en /js/ds/chat.js), en ernaast als
   "reclameblok" (breed: de telefoon licht ingedraaid en een stukje eroverheen): donkergroen met #CodeForNL en links voor een
-  invite of een account op een open server (op een smal scherm erboven, zonder overlap); als aside,
-  kleiner: "Of praat mee op Slack". Alles uit _data/communities.yml.
+  invite of een account op een open server (op een smal scherm erboven, zonder overlap); daaronder
+  als aside "Specifieke communities" met een wegwijzer links en tekst en knop rechts, naar de pagina /communities/.
+  Alles uit _data/communities.yml.
     {% include ds/organisms/communities.html %}
   title, intro  optioneel
 {% endcomment %}
@@ -37,11 +38,15 @@
       </div>
     </div>
 
-    {%- if ds_c.slack %}
-    <aside class="ds-communities__slack" aria-label="Slack">
-      <p class="ds-communities__eyebrow">Of praat mee op Slack</p>
-      <p class="ds-communities__text">{{ ds_c.slack.text }}</p>
-      <p class="ds-communities__action">{% include ds/atoms/button.html label=ds_c.slack.cta href=ds_c.slack.href variant="secondary" small="true" %}</p>
+    {%- assign ds_s = ds_c.specifiek %}
+    {%- if ds_s %}
+    <aside class="ds-communities__specific" aria-label="{{ ds_s.title }}">
+      <div class="ds-communities__signpost">{% include ds/atoms/signpost.html items=ds_c.platforms %}</div>
+      <div class="ds-communities__specific-body">
+        <p class="ds-communities__eyebrow">{{ ds_s.title }}</p>
+        <p class="ds-communities__text">{{ ds_s.text }}</p>
+        <p class="ds-communities__action">{% include ds/atoms/button.html label=ds_s.cta href=ds_s.href variant="secondary" small="true" %}</p>
+      </div>
     </aside>
     {%- endif %}
   </div>

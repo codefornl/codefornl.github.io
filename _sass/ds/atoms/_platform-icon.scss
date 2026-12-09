@@ -1,0 +1,15 @@
+/*
+ * Platform-icon: vierkant vlak in de kleur van het platform, wit pictogram (stroke), haaks.
+ */
+.ds-platform-icon {
+    flex: none;
+    display: inline-block;
+    vertical-align: middle;
+
+    rect { fill: var(--ds-platform-color); }
+    g { stroke: var(--cfnl-color-white); }
+}
+
+@each $c in ("primary", "highlight", "secondary", "green-dark", "grey", "text") {
+    .ds-platform-icon--#{$c} { --ds-platform-color: var(--cfnl-color-#{$c}); }
+}

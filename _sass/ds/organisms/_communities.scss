@@ -1,6 +1,7 @@
 /*
  * Communities: een telefoon met de chat, licht ingedraaid zoals een productfoto, die breed een
- * stukje over het groene "reclameblok" ernaast valt; smal staat het blok erboven, zonder overlap. Daaronder een kleine aside voor Slack.
+ * stukje over het groene "reclameblok" ernaast valt; smal staat het blok erboven, zonder overlap.
+ * Daaronder een aside naar de specifieke communities, met de wegwijzer.
  */
 .ds-communities :where(p) { margin: 0; }
 
@@ -112,29 +113,38 @@
     span { width: 110px; height: 4px; background: var(--cfnl-color-white); }
 }
 
-/* Slack: breed tekst en knop naast elkaar, smal onder elkaar */
-.ds-communities__slack {
+/* Specifieke communities: de wegwijzer links, tekst en knop rechts (smal: tekst boven de wegwijzer) */
+.ds-communities__specific {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "eyebrow action" "text action";
+    grid-template-columns: 260px minmax(0, 1fr);
     align-items: center;
-    column-gap: var(--cfnl-space-4);
+    gap: var(--cfnl-space-4);
     max-width: 860px;
     margin: 0 auto;
-    padding: var(--cfnl-space-4);
+    padding: var(--cfnl-space-4) var(--cfnl-space-5) var(--cfnl-space-4) var(--cfnl-space-4);
     box-sizing: border-box;
     background: var(--cfnl-color-surface-muted);
     color: var(--cfnl-color-text);
-    font-size: var(--cfnl-font-size-s);
     text-align: left;
 
-    .ds-communities__eyebrow { grid-area: eyebrow; color: var(--cfnl-color-grey); }
-    .ds-communities__text { grid-area: text; margin-top: var(--cfnl-space-2); }
-    .ds-communities__action { grid-area: action; }
+    .ds-communities__eyebrow { color: var(--cfnl-color-grey); }
+    .ds-communities__action { margin-top: var(--cfnl-space-4); }
 
     @media (max-width: 600px) {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "eyebrow" "text" "action";
-        .ds-communities__action { margin-top: var(--cfnl-space-3); }
+        padding: var(--cfnl-space-4);
     }
+}
+
+/* Tekst en knop compact, in het midden van de ruimte naast de paal */
+.ds-communities__specific-body {
+    justify-self: center;
+    max-width: 22em;
+}
+
+.ds-communities__signpost {
+    max-width: 260px;
+    justify-self: center;
+
+    @media (max-width: 600px) { order: 1; }
 }

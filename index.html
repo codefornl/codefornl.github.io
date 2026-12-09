@@ -6,7 +6,10 @@ lang: nl
 ---
 {% comment %}
   Homepage, helemaal opgebouwd uit design-system-componenten (_includes/ds/, zie /design-system/).
-  De ankers (#community, #cloud, #updates, #organisatie) worden gebruikt door het menu.
+  De ankers (#community, #communities, #updates, #organisatie) worden gebruikt door het menu.
+  Cloud for NL staat er even niet op; terugzetten (bijvoorbeeld na de communities):
+    <div id="cloud"></div>
+    {% include ds/organisms/logo-wall.html title="Cloud for NL" intro="Digitale voorzieningen voor #publictech in Nederland." items=site.data.cloud more_title="Aangeboden door:" more_items=site.data.sponsors more_captions="false" %}
 {% endcomment %}
 
 {% include ds/organisms/banner.html block="building-together" quote="true" %}
@@ -27,9 +30,6 @@ lang: nl
 
 <div id="communities"></div>
 {% include ds/organisms/communities.html %}
-
-<div id="cloud"></div>
-{% include ds/organisms/logo-wall.html title="Cloud for NL" intro="Digitale voorzieningen voor #publictech in Nederland." items=site.data.cloud more_title="Aangeboden door:" more_items=site.data.sponsors more_captions="false" %}
 
 {% include ds/organisms/hall-of-fame.html %}
 
