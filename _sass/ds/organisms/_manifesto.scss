@@ -1,0 +1,35 @@
+/* Manifest: gekleurd vlak met principes */
+.ds-manifesto {
+    --ds-principle-accent: var(--cfnl-color-highlight);
+    margin: 0;
+    padding: var(--cfnl-space-6) 0;
+    background: var(--cfnl-color-highlight);
+    color: var(--cfnl-color-text-inverse);
+}
+
+.ds-manifesto--primary {
+    --ds-principle-accent: var(--cfnl-color-primary);
+    background: var(--cfnl-color-primary);
+}
+
+.ds-manifesto--secondary {
+    --ds-principle-accent: var(--cfnl-color-green-dark);
+    background: var(--cfnl-color-green-dark);
+}
+
+.ds-manifesto__title {
+    margin: 0 0 var(--cfnl-space-5);
+    color: inherit;
+}
+
+.ds-manifesto__list {
+    display: grid;
+    gap: var(--cfnl-space-4);
+    max-width: 44em;
+    margin: 0;
+    padding: 0;
+}
+
+.ds-section--center .ds-manifesto__list {
+    margin: 0 auto;
+}

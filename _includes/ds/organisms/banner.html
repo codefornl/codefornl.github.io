@@ -1,0 +1,38 @@
+{% comment %}
+  Organism: banner = een grote uitspraak op een gekleurd vlak over de volle breedte, met een link
+  rechtsonder (zoals bovenaan de homepage).
+
+  {% include ds/organisms/banner.html title="Samenwerken aan een open, eerlijke en inclusieve digitale overheid." quote="true" cta="Praat mee op Slack!" href="https://praatmee.codefor.nl" %}
+  {% include ds/organisms/banner.html block="building-together" quote="true" %}
+
+  title    de uitspraak
+  quote    "true": tussen aanhalingstekens
+  eyebrow  optioneel, kleine tekst erboven
+  text     optioneel, toelichting eronder
+  cta/href optioneel, de link rechtsonder
+  block    optioneel: haal title, cta (link_title) en href (link) uit _data/blocks.json, in de taal
+           van de pagina (of lang=)
+  variant  (leeg = donkergroen) | primary | highlight | secondary
+{% endcomment %}
+{%- assign ds_lang = include.lang | default: page.lang | default: "nl" -%}
+{%- assign ds_title = include.title -%}{%- assign ds_cta = include.cta -%}{%- assign ds_href = include.href -%}
+{%- if include.block -%}
+{%- assign ds_block = site.data.blocks[include.block][ds_lang] -%}
+{%- assign ds_title = ds_title | default: ds_block.title -%}
+{%- assign ds_cta = ds_cta | default: ds_block.link_title -%}
+{%- assign ds_href = ds_href | default: ds_block.link -%}
+{%- endif -%}
+<section class="ds-banner{% if include.variant %} ds-banner--{{ include.variant }}{% endif %}">
+  <div class="ds-banner__inner">
+    {%- if include.eyebrow %}
+    {% include ds/atoms/eyebrow.html text=include.eyebrow %}
+    {%- endif %}
+    <p class="ds-banner__title{% if include.quote %} ds-banner__title--quote{% endif %}">{{ ds_title }}</p>
+    {%- if include.text %}
+    <p class="ds-banner__text">{{ include.text }}</p>
+    {%- endif %}
+  </div>
+  {%- if ds_cta and ds_href %}
+  <p class="ds-banner__link"><a href="{{ ds_href }}">{{ ds_cta }}</a></p>
+  {%- endif %}
+</section>

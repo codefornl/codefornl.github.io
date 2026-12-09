@@ -1,0 +1,20 @@
+{% comment %}
+  Organism: intro = gecentreerde kop + tekst in een smalle kolom ("Wij zijn Code for NL")
+  {% capture tekst %}<p>Eerste alinea.</p><p>Tweede alinea met <a href="/">link</a>.</p>{% endcapture %}
+  {% include ds/organisms/intro.html title="Wij zijn Code for NL" content=tekst %}
+
+  title    de kop
+  eyebrow  optioneel, kleine tekst erboven
+  content  HTML (meestal een capture met alinea's), of text voor één alinea
+{% endcomment %}
+<section class="ds-intro ds-section--center">
+  <div class="ds-intro__inner">
+    {%- if include.eyebrow %}
+    {% include ds/atoms/eyebrow.html text=include.eyebrow %}
+    {%- endif %}
+    <h2 class="ds-intro__title">{{ include.title }}</h2>
+    <div class="ds-intro__body">
+      {%- if include.content %}{{ include.content }}{% else %}<p>{{ include.text }}</p>{% endif -%}
+    </div>
+  </div>
+</section>

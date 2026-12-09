@@ -1,0 +1,19 @@
+/* Principle: een uitspraak uit het manifest (staat meestal op een gekleurd vlak) */
+.ds-principle {
+    list-style: none;
+}
+
+.ds-principle__title {
+    margin: 0;
+    font-family: var(--cfnl-font-body);
+    font-weight: 700;
+    font-size: var(--cfnl-font-size-m);
+    line-height: 1.5;
+    overflow: visible;
+}
+
+.ds-principle__text {
+    margin: var(--cfnl-space-2) 0 0;
+    line-height: var(--cfnl-line-height);
+    opacity: 0.9;
+}

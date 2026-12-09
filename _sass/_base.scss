@@ -23,7 +23,7 @@ form {
     }
     button {
         margin: 16px;
-        border-radius: 5px;
+        border-radius: $border-radius;
         font-size: $font-size-medium;
         flex: 1;
     }

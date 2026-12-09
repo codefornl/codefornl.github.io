@@ -1,0 +1,19 @@
+{% comment %}
+  Organism: stats = rij met "de nummers" van de community
+  {% include ds/organisms/stats.html %}                       (uit _data/community.json, taal van de pagina)
+  {% include ds/organisms/stats.html items=page.mijn_stats title="In cijfers" %}
+{% endcomment %}
+{%- assign ds_lang = include.lang | default: page.lang | default: "nl" -%}
+{%- assign ds_items = include.items | default: site.data.community[ds_lang] -%}
+<section class="ds-stats ds-section--center">
+  <div class="ds-container">
+    {%- if include.title %}
+    <h2 class="ds-stats__title">{{ include.title }}</h2>
+    {%- endif %}
+    <div class="ds-stats__list">
+      {%- for stat in ds_items %}
+      {% include ds/molecules/stat.html stat=stat %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

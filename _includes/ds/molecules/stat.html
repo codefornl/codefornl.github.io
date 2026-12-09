@@ -1,0 +1,13 @@
+{% comment %}
+  Molecule: stat = groot getal + label (een van "de nummers")
+  {% include ds/molecules/stat.html value="4000+" label="community leden<br>in Nederland" accent="secondary" %}
+  {% include ds/molecules/stat.html stat=site.data.community.nl.first %}
+  accent: primary | highlight | secondary (oude waarden red-text/orange-text/green-text werken ook)
+{% endcomment %}
+{%- assign ds_value = include.value | default: include.stat.value -%}
+{%- assign ds_label = include.label | default: include.stat.label -%}
+{%- assign ds_accent = include.accent | default: include.stat.color | default: "highlight" | replace: "red-text", "primary" | replace: "orange-text", "highlight" | replace: "green-text", "secondary" -%}
+<div class="ds-stat ds-stat--{{ ds_accent }}">
+  <div class="ds-stat__value">{{ ds_value }}</div>
+  <div class="ds-stat__label">{{ ds_label }}</div>
+</div>

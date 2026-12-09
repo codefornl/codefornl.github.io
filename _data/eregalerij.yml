@@ -1,0 +1,119 @@
+# Eregalerij: mensen die belangrijk waren (en zijn) voor public tech.
+# Gebruikt door _includes/ds/organisms/hall-of-fame.html
+#
+# Velden:
+#   name      naam
+#   years     optioneel, bijv. "1986–2013"
+#   image     optioneel portret (tweekleurige posterstijl, transparante achtergrond, 340×400).
+#             Zonder image tonen we de initialen.
+#             Ook een volledige URL (bijv. upload.wikimedia.org) met generate: true: dan maakt het
+#             script er live een portret van.
+#   generate  optioneel, true: image is een gewone foto
+#   light     optioneel, drempel voor generate: 0–100 of auto (per foto de beste scheiding)
+#   credit    optioneel, naamsvermelding bij de foto (verplicht bij CC BY): text + link
+#   initials  optioneel, anders de eerste letters van name
+#   combo     kleurcombinatie van kaart en portret, uit _data/portretcombinaties.yml (elke hero een
+#             andere): rand = accent, fotovak = background, accentvlakken = second (of background)
+#   accent    primary | highlight | secondary | green-dark | grey: hoofdkleur als de combinatie er
+#             geen geeft (bij "standaard")
+#   second    optioneel, de kleur van de losse vlakken in het portret (standaard grey)
+#   position  korte "positie" op de verzamelkaart, zoals bij een voetbalplaatje
+#   since     optioneel jaartal op de kaart (anders years)
+#   quote     citaat in de oorspronkelijke taal
+#   source    optioneel, waar het citaat vandaan komt
+#   role/why  per taal (nl/en): wie het is en waarom het belangrijk is voor public tech
+#   link      optioneel, meer lezen
+#
+# Volgorde = volgorde op de site en nummer op de kaart (#01–#05).
+
+# 1. Marleen Stikker: we zijn voortgekomen uit Waag
+- name: Marleen Stikker
+  position: De Digitale Stad
+  since: "1994"
+  image: /img/heroins/ms.png
+  accent: grey
+  combo: standaard
+  quote: "Het internet is stuk, maar we kunnen het repareren."
+  role:
+    nl: Oprichter van De Digitale Stad en Waag
+    en: Founder of De Digitale Stad and Waag
+  why:
+    nl: Opende in 1994 De Digitale Stad, een van de eerste publieke online gemeenschappen, en richtte Waag op, waar Code for NL is ontstaan.
+    en: Opened De Digitale Stad in 1994, one of the first public online communities, and founded Waag, where Code for NL began.
+  link: https://nl.wikipedia.org/wiki/Marleen_Stikker
+
+# 2. Jennifer Pahlka: Code for NL is ontstaan naar voorbeeld van Code for America en hoort bij Code for All
+- name: Jennifer Pahlka
+  position: Code for America
+  since: "2009"
+  image: /img/heroins/jp.png
+  accent: highlight
+  combo: rood-oranje
+  quote: "We push government to be different every day."
+  role:
+    nl: Oprichter van Code for America
+    en: Founder of Code for America
+  why:
+    nl: Richtte in 2009 Code for America op, het voorbeeld voor Code for NL en het Code for All-netwerk.
+    en: Founded Code for America in 2009, the model for Code for NL and the Code for All network.
+  link: https://en.wikipedia.org/wiki/Jennifer_Pahlka
+
+# 3. Audrey Tang: civic tech
+- name: Audrey Tang
+  position: Digitale democratie
+  since: "2016"
+  image: /img/heroins/at.png
+  accent: primary
+  combo: oranje-wit
+  quote: "Civil society should have an equal place as government."
+  role:
+    nl: Civic hacker, eerste digitaal minister van Taiwan
+    en: Civic hacker, Taiwan's first Digital Minister
+  why:
+    nl: Bracht de open source civic tech-community g0v naar het hart van de overheid en liet zien hoe radicale transparantie en digitale participatie samengaan.
+    en: Brought the open source civic tech community g0v into the heart of government, showing how radical transparency and digital participation go together.
+  link: https://en.wikipedia.org/wiki/Audrey_Tang
+
+# 4. Tim Berners-Lee: het World Wide Web
+- name: Tim Berners-Lee
+  position: World Wide Web
+  since: "1989"
+  image: https://upload.wikimedia.org/wikipedia/commons/f/f8/Tim_Berners-Lee.jpg
+  generate: true
+  light: auto
+  credit:
+    text: "Foto: Uldis Bojārs, CC BY-SA 2.0"
+    link: https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee.jpg
+  accent: secondary
+  combo: groen
+  quote: "This is for everyone."
+  source: Openingsceremonie Olympische Spelen, Londen 2012
+  role:
+    nl: Uitvinder van het World Wide Web
+    en: Inventor of the World Wide Web
+  why:
+    nl: Vond in 1989 bij CERN het web uit en gaf het zonder patenten of licentiekosten aan de wereld. Daarmee werd het een gedeelde, open infrastructuur in plaats van een product.
+    en: Invented the web at CERN in 1989 and gave it to the world without patents or royalties, making it shared, open infrastructure rather than a product.
+  link: https://en.wikipedia.org/wiki/Tim_Berners-Lee
+
+# 5. Aaron Swartz: open hacker
+- name: Aaron Swartz
+  position: Open access
+  years: "1986–2013"
+  image: https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Aaron_Swartz_at_Boston_Wikipedia_Meetup%2C_2009-08-18.jpg/960px-Aaron_Swartz_at_Boston_Wikipedia_Meetup%2C_2009-08-18.jpg
+  generate: true
+  light: auto
+  credit:
+    text: "Foto: Sage Ross, CC BY-SA 2.0"
+    link: https://commons.wikimedia.org/wiki/File:Aaron_Swartz_at_Boston_Wikipedia_Meetup,_2009-08-18.jpg
+  accent: green-dark
+  combo: groen-wit
+  quote: "Information is power. But like all power, there are those who want to keep it for themselves."
+  source: Guerilla Open Access Manifesto, 2008
+  role:
+    nl: Programmeur en activist voor open kennis
+    en: Programmer and open knowledge activist
+  why:
+    nl: Werkte mee aan RSS en de techniek achter Creative Commons, en vocht voor vrije toegang tot publiek gefinancierde kennis.
+    en: Helped build RSS and the technology behind Creative Commons, and fought for open access to publicly funded knowledge.
+  link: https://en.wikipedia.org/wiki/Aaron_Swartz

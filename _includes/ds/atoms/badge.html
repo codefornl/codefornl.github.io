@@ -1,0 +1,6 @@
+{% comment %}
+  Atom: badge
+  {% include ds/atoms/badge.html label="Meetup" variant="highlight" %}
+  variant: (leeg = groen) | primary | highlight | neutral
+{% endcomment %}
+<span class="ds-badge{% if include.variant %} ds-badge--{{ include.variant }}{% endif %}">{{ include.label }}</span>

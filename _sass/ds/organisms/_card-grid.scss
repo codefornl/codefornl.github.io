@@ -1,0 +1,11 @@
+.ds-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--cfnl-space-4);
+}
+
+.ds-card-grid__header {
+    margin-bottom: var(--cfnl-space-4);
+
+    h2 { margin: 0; }
+}

@@ -1,0 +1,16 @@
+{% comment %}
+  Organism: showcase = kop + één grote afbeelding als link, over de breedte van de inhoud
+  (zoals "Kom naar onze meetups" op de homepage)
+  {% include ds/organisms/showcase.html title="Kom naar onze meetups" image="/img/meetups.png" alt="Meetups" href="https://www.meetup.com/Code-For-NL" %}
+
+  title, image, alt, href; text optioneel onder de kop; align="center" (standaard) of "left"
+{% endcomment %}
+<section class="ds-showcase{% unless include.align == "left" %} ds-section--center{% endunless %}">
+  <div class="ds-container">
+    {%- if include.title %}<h2 class="ds-showcase__title">{{ include.title }}</h2>{% endif %}
+    {%- if include.text %}<p class="ds-showcase__text">{{ include.text }}</p>{% endif %}
+    {%- if include.href %}<a class="ds-showcase__media" href="{{ include.href }}" target="_blank" rel="noopener">{% else %}<span class="ds-showcase__media">{% endif %}
+      <img src="{{ include.image }}" alt="{{ include.alt | default: include.title }}" loading="lazy">
+    {%- if include.href %}</a>{% else %}</span>{% endif %}
+  </div>
+</section>

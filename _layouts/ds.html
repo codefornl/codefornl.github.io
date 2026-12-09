@@ -1,0 +1,22 @@
+---
+---
+{% comment %}
+  Template: ds = een pagina die helemaal uit design-system-componenten wordt opgebouwd.
+  Alleen head, navigatie en footer; de rest komt uit de pagina zelf (organisms).
+  De navigatie is (nog) de bestaande van de site; de footer is het organism ds/organisms/footer.html.
+  Gebruikt door de homepage (index.html) en /bedankt/.
+{% endcomment %}
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+
+{% include head.html %}
+
+<body class="ds-page">
+  {% include nav.html %}
+  <main class="ds-page__main">
+{{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+
+</html>

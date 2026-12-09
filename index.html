@@ -1,23 +1,37 @@
 ---
-layout: default
+layout: ds
 title: Samenwerken aan de Digitale Overheid
 tagline: Samenwerken aan de Digitale Overheid.
 lang: nl
-width: 960
 ---
-<a id="community"></a>
-{% include community.html %}
+{% comment %}
+  Homepage, helemaal opgebouwd uit design-system-componenten (_includes/ds/, zie /design-system/).
+  De ankers (#community, #cloud, #updates, #organisatie) worden gebruikt door het menu.
+{% endcomment %}
 
-<section class="text-center" style="max-width: 32em">
-  <h2>Wij zijn Code for NL</h2>
-  <p class="banner-text">Code for NL is de Nederlandse community van designers, developers en andere mensen die samenwerken aan een open, eerlijke en inclusieve digitale overheid en samenleving.</p>
-  <p class="banner-text">Code for NL brengt burgers en tech-experts samen rondom publieke digitalisering, om constructief kritisch mee te kijken naar, mee te praten over en mee te werken aan publieke digitale infrastructuur; technisch, ethisch én maatschappelijk.</p>
-  <p class="banner-text"><a target="_blank" href="https://codefor.nl/doel-van-de-stichting/">Ons doel</a> is de succesvolle digitale transformatie van de overheid en de samenleving als geheel.</p>
-  <p class="banner-text">Code for NL is ontstaan uit <a href="https://waag.org/nl/project/code-nl/">waag</a> naar voorbeeld van <a href="https://codeforamerica.org/">Code for America</a>, en governing partner van het internationale <a href="https://www.codeforall.org/">Code for All netwerk</a>.</p>
-  <p class="banner-text">Bekijk ook <a href="https://www.digitaleoverheid.nl/community/code-for-nl/">onze vermelding op Digitale Overheid</a>.</p>
-</section>
+{% include ds/organisms/banner.html block="building-together" quote="true" %}
 
-{% include principles.html %}
+<div id="community"></div>
+{% include ds/organisms/stats.html %}
 
-<a id="cloud"></a>
-{% include cloud-for-nl.html %}
+{% capture intro %}
+<p>Code for NL is de Nederlandse community van designers, developers en andere mensen die samenwerken aan een open, eerlijke en inclusieve digitale overheid en samenleving.</p>
+<p>Code for NL brengt burgers en tech-experts samen rondom publieke digitalisering, om constructief kritisch mee te kijken naar, mee te praten over en mee te werken aan publieke digitale infrastructuur; technisch, ethisch én maatschappelijk.</p>
+<p><a target="_blank" href="https://codefor.nl/doel-van-de-stichting/">Ons doel</a> is de succesvolle digitale transformatie van de overheid en de samenleving als geheel.</p>
+<p>Code for NL is ontstaan uit <a href="https://waag.org/nl/project/code-nl/">waag</a> naar voorbeeld van <a href="https://codeforamerica.org/">Code for America</a>, en governing partner van het internationale <a href="https://www.codeforall.org/">Code for All netwerk</a>.</p>
+<p>Bekijk ook <a href="https://www.digitaleoverheid.nl/community/code-for-nl/">onze vermelding op Digitale Overheid</a>.</p>
+{% endcapture %}
+{% include ds/organisms/intro.html title="Wij zijn Code for NL" content=intro %}
+
+{% include ds/organisms/manifesto.html %}
+
+<div id="cloud"></div>
+{% include ds/organisms/logo-wall.html title="Cloud for NL" intro="Digitale voorzieningen voor #publictech in Nederland." items=site.data.cloud more_title="Aangeboden door:" more_items=site.data.sponsors more_captions="false" %}
+
+{% include ds/organisms/hall-of-fame.html %}
+
+<div id="updates"></div>
+{% include ds/organisms/newsletter.html %}
+
+<div id="organisatie"></div>
+{% include ds/organisms/people.html group="board" variant="compact" %}

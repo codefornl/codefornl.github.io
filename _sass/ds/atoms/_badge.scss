@@ -1,0 +1,14 @@
+.ds-badge {
+    display: inline-block;
+    padding: 0.2em 0.7em;
+    border-radius: var(--cfnl-radius);
+    font-size: var(--cfnl-font-size-s);
+    font-weight: 700;
+    line-height: 1.4;
+    background: var(--cfnl-color-secondary);
+    color: var(--cfnl-color-text-inverse);
+}
+
+.ds-badge--primary { background: var(--cfnl-color-primary); }
+.ds-badge--highlight { background: var(--cfnl-color-highlight); }
+.ds-badge--neutral { background: var(--cfnl-color-surface-muted); color: var(--cfnl-color-text); }

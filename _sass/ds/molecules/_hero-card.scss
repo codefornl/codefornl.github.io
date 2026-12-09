@@ -1,0 +1,248 @@
+/*
+ * Hero-card: verzamelkaart (voetbalplaatje), staand 5:7. Haaks, geen animaties.
+ *   .ds-hero-card           kader in de accentkleur (--ds-card-frame), witte binnenrand
+ *   .ds-hero-card__face     de kaart binnen het kader: --front (portret + naambord) of --back (citaat)
+ * Maten in cqw (procent van de kaartbreedte), zodat de kaart als geheel meeschaalt.
+ */
+.ds-hero-card {
+    --ds-card-frame: var(--cfnl-color-primary);  /* rand, vlakken, achterkant */
+    --ds-card-window: var(--cfnl-color-white);   /* fotovak */
+    --ds-card-pop: var(--cfnl-color-white);      /* logoblok en </ op de achterkant */
+    --ds-card-pop-text: var(--cfnl-color-white); /* letters in het logoblok */
+    container-type: inline-size;
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 7;
+    padding: 3.5%;
+    box-sizing: border-box;
+    background: var(--ds-card-frame);
+    font-family: var(--cfnl-font-heading);
+    line-height: 1.15;
+    text-align: center;
+}
+
+.ds-hero-card__face {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    outline: 1.2cqw solid var(--cfnl-color-white);
+    outline-offset: -1.2cqw;
+}
+
+/* ---------- Voorkant ---------- */
+.ds-hero-card__face--front {
+    /* gestreept vlak in de kaartkleur, met een donkere diagonale baan; het witte fotovak en het
+       naambord springen eruit */
+    background:
+        linear-gradient(155deg, transparent 0 40%, color-mix(in srgb, var(--ds-card-frame) 80%, black) 40% 58%, transparent 58%),
+        repeating-linear-gradient(45deg, var(--ds-card-frame) 0 2cqw, color-mix(in srgb, var(--ds-card-frame) 82%, white) 2cqw 4cqw);
+}
+
+.ds-hero-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 4cqw 4cqw 0;
+}
+
+.ds-hero-card__number {
+    padding: 1cqw 2.4cqw;
+    background: var(--cfnl-color-text);
+    color: var(--cfnl-color-white);
+    font-size: 8cqw;
+    line-height: 1;
+
+    small {
+        font-size: 0.55em;
+        opacity: 0.75;
+    }
+}
+
+/* Fotovak: wit venster met het portret; de baan en het patroon lopen eromheen */
+.ds-hero-card__photo {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    margin: 3cqw 7cqw 0;
+    background: var(--ds-card-window);
+    outline: 1.2cqw solid var(--cfnl-color-white);
+
+    .ds-hero-portrait {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+}
+
+.ds-hero-card__plate {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ds-hero-card__plate-name {
+    padding: 2.4cqw 4cqw 1.6cqw;
+    background: var(--cfnl-color-white);
+    color: var(--ds-card-frame);
+    font-size: 10.5cqw;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.ds-hero-card__plate-position {
+    padding: 1.8cqw 4cqw 2.4cqw;
+    background: var(--cfnl-color-text);
+    color: var(--cfnl-color-white);
+    font-family: var(--cfnl-font-body);
+    font-weight: 700;
+    font-size: 4.2cqw;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* "clublogo", rechtsboven: het tekstbeeldmerk (atom logo) */
+/* Logo op de voorkant: witte </ en letters, blok in de accentvlak-kleur */
+.ds-hero-card__brand {
+    font-size: 7cqw;
+    line-height: 1;
+
+    .ds-logo {
+        --ds-logo-mark: var(--cfnl-color-white);
+        --ds-logo-block: var(--ds-card-pop);
+        --ds-logo-text: var(--ds-card-pop-text);
+    }
+}
+
+/* ---------- Achterkant ---------- */
+.ds-hero-card__face--back {
+    align-items: center;
+    justify-content: space-between;
+    padding: 12% 6% 12%;
+    background: var(--ds-card-frame);
+    color: var(--cfnl-color-white);
+}
+
+.ds-hero-card__quote {
+    font-size: 8.4cqw;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--cfnl-color-white);
+    quotes: "\201c" "\201d";
+    &::before { content: open-quote " "; }
+    &::after { content: " " close-quote; }
+}
+
+/* Lang citaat (meer dan 60 tekens): kleiner, zodat het op de kaart past */
+.ds-hero-card__quote--long {
+    font-size: 6.4cqw;
+}
+
+/* Label: het tekstbeeldmerk (atom logo), blok in de accentvlak-kleur, witte letters */
+.ds-hero-card__label {
+    font-size: 15cqw;
+    line-height: 1;
+
+    .ds-logo {
+        --ds-logo-block: var(--ds-card-pop);
+        --ds-logo-text: var(--ds-card-pop-text);
+    }
+}
+
+/* De "</" uit het logo (atom logo), in de accentvlak-kleur, op de plek van het hartje */
+.ds-hero-card__heart {
+    font-size: 34cqw;
+    line-height: 1;
+
+    .ds-logo { --ds-logo-mark: var(--ds-card-pop); }
+}
+
+.ds-hero-card__name {
+    font-size: 11cqw;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cfnl-color-white);
+}
+
+a.ds-hero-card__name:hover,
+a.ds-hero-card__name:focus-visible {
+    color: var(--cfnl-color-white);
+    text-decoration: underline;
+}
+
+$ds-card-colors: ("primary", "highlight", "secondary", "grey", "white", "green-dark");
+@each $name in $ds-card-colors {
+    .ds-hero-card--frame-#{$name} { --ds-card-frame: var(--cfnl-color-#{$name}); }
+    .ds-hero-card--window-#{$name} { --ds-card-window: var(--cfnl-color-#{$name}); }
+    .ds-hero-card--pop-#{$name} { --ds-card-pop: var(--cfnl-color-#{$name}); }
+}
+/* wit logoblok: letters in de randkleur */
+.ds-hero-card--pop-white { --ds-card-pop-text: var(--ds-card-frame); }
+
+/* Foto-credit onderaan de achterkant */
+.ds-hero-card__credit {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2.6cqw;
+    font-family: var(--cfnl-font-body);
+    font-size: 3.2cqw;
+    line-height: 1.2;
+    color: var(--cfnl-color-white);
+    text-decoration: underline;
+
+    &:hover,
+    &:focus-visible { color: var(--cfnl-color-white); text-decoration: none; }
+}
+
+/* ---------- Omdraaien (side="both") ----------
+   Eén kaart met twee kanten, elk met het eigen kader: de achterkant zit 180° gedraaid achter de
+   voorkant. Bij hover/focus draait de hele kaart (inclusief rand) in 3D om de verticale as.
+   UITZONDERING op "geen animaties": dit is de enige transitie in het design system, omdat het
+   omdraaien de kaart een fysiek ding maakt. Met prefers-reduced-motion: direct, zonder draai. */
+.ds-hero-card-flip {
+    display: block;
+    perspective: 1500px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+        outline: 4px solid var(--cfnl-color-text);
+        outline-offset: 4px;
+    }
+}
+
+.ds-hero-card-flip__inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ds-hero-card-flip__inner { transition: none; }
+}
+
+.ds-hero-card-flip__side {
+    grid-area: 1 / 1;
+    display: block;
+    backface-visibility: hidden;
+}
+
+.ds-hero-card-flip__side--back {
+    transform: rotateY(180deg);
+}
+
+/* Omdraaien: hover alleen met een muis (op touch blijft hover "plakken"); tik of Enter/spatie
+   wisselt .is-flipped (script in de include). Zonder JavaScript: draaien bij focus. */
+@media (hover: hover) {
+    .ds-hero-card-flip:hover .ds-hero-card-flip__inner { transform: rotateY(180deg); }
+}
+
+.ds-hero-card-flip.is-flipped .ds-hero-card-flip__inner,
+.ds-hero-card-flip:not([data-ds-flip]):focus-within .ds-hero-card-flip__inner {
+    transform: rotateY(180deg);
+}

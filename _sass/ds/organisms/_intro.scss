@@ -1,0 +1,22 @@
+/* Intro: gecentreerde kop + tekst in een smalle kolom. margin/padding expliciet (globale section-regels) */
+.ds-intro {
+    margin: 0;
+    padding: var(--cfnl-space-6) var(--cfnl-space-3);
+    text-align: center;
+}
+
+.ds-intro__inner {
+    max-width: 32em;
+    margin: 0 auto;
+}
+
+.ds-intro__title {
+    margin: 0 0 var(--cfnl-space-4);
+    text-align: center;
+}
+
+.ds-intro__body p {
+    margin: 1em 0;
+    line-height: 1.4em;
+    color: var(--cfnl-color-text-muted);
+}

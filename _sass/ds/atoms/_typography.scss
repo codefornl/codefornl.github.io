@@ -1,0 +1,18 @@
+.ds-eyebrow {
+    font-family: var(--cfnl-font-heading);
+    font-size: var(--cfnl-font-size-s);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cfnl-color-secondary);
+    margin: 0 0 var(--cfnl-space-2);
+}
+
+.ds-lead {
+    font-size: 1.25em;
+    line-height: var(--cfnl-line-height);
+    color: var(--cfnl-color-text-muted);
+}
+
+.ds-muted {
+    color: var(--cfnl-color-text-muted);
+}

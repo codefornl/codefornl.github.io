@@ -1,0 +1,10 @@
+{% comment %}
+  Molecule: principle = een uitspraak (een regel uit het manifest), met optionele toelichting
+  {% include ds/molecules/principle.html title="We werken open en transparant." text="Optionele toelichting" %}
+{% endcomment %}
+<li class="ds-principle">
+  <p class="ds-principle__title">{{ include.title }}</p>
+  {%- if include.text and include.text != "" %}
+  <p class="ds-principle__text">{{ include.text }}</p>
+  {%- endif %}
+</li>

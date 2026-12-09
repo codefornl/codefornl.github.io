@@ -1,0 +1,19 @@
+---
+layout: ds
+permalink: /bedankt/
+lang: nl
+title: Bedankt voor je aanmelding
+sitemap: false
+---
+{% comment %}
+  Bedankpagina: hierheen stuurt de mailprovider na aanmelden via ds/organisms/newsletter.html
+  (veld "next", zie _data/nieuwsbrief.yml).
+{% endcomment %}
+{% include ds/organisms/banner.html title="Bedankt voor je aanmelding!" cta="Terug naar de homepage" href="/" %}
+
+{% capture tekst %}
+<p>Je ontvangt voortaan updates en uitnodigingen voor events van Code for NL.</p>
+<p>Krijg je een e-mail om je aanmelding te bevestigen? Klik dan op de link daarin, anders komt je aanmelding niet door. Zie je niets? Kijk dan even in je spammap.</p>
+<p>Tot snel!</p>
+{% endcapture %}
+{% include ds/organisms/intro.html title="Je bent aangemeld" content=tekst %}

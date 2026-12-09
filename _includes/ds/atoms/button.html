@@ -1,0 +1,12 @@
+{% comment %}
+  Atom: knop
+  {% include ds/atoms/button.html label="Doe mee" href="/vrijwilligers/" variant="secondary" small="true" %}
+  variant: (leeg) | secondary | outline     small="true" voor een kleine knop
+  Zonder href wordt het een <button>; external="true" opent in een nieuw tabblad.
+{% endcomment %}
+{%- capture ds_class -%}ds-button{% if include.variant %} ds-button--{{ include.variant }}{% endif %}{% if include.small %} ds-button--small{% endif %}{% if include.class %} {{ include.class }}{% endif %}{%- endcapture -%}
+{%- if include.href -%}
+<a class="{{ ds_class }}" href="{{ include.href }}"{% if include.external %} target="_blank" rel="noopener"{% endif %}>{{ include.label }}</a>
+{%- else -%}
+<button class="{{ ds_class }}" type="{{ include.type | default: 'button' }}">{{ include.label }}</button>
+{%- endif -%}

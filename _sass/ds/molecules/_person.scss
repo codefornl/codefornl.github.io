@@ -1,0 +1,77 @@
+/* Person: avatar + naam + functie + contact */
+.ds-person {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--cfnl-space-1);
+}
+
+.ds-person .ds-portrait {
+    margin-bottom: var(--cfnl-space-2);
+}
+
+.ds-person__name {
+    font-family: var(--cfnl-font-heading);
+    font-size: 22px;
+    line-height: 1.2;
+    color: var(--cfnl-color-grey);
+    margin: 0;
+}
+
+.ds-person__function {
+    margin: 0;
+    color: var(--cfnl-color-text-muted);
+}
+
+.ds-person__email {
+    font-size: var(--cfnl-font-size-s);
+    color: var(--cfnl-color-text);
+    word-break: break-all;
+}
+
+.ds-person__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cfnl-space-1) var(--cfnl-space-3);
+    margin: var(--cfnl-space-1) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--cfnl-font-size-s);
+
+    a {
+        color: var(--cfnl-color-text);
+        font-weight: 700;
+        text-decoration: none;
+        border-bottom: 2px solid var(--cfnl-color-secondary);
+
+        &:hover,
+        &:focus-visible { color: var(--cfnl-color-secondary); }
+    }
+}
+
+/* Compact: gecentreerd, klein portret, naam in gewone tekst */
+.ds-person--compact {
+    align-items: center;
+    text-align: center;
+
+    .ds-portrait {
+        width: 50%;
+    }
+
+    .ds-person__name {
+        font-family: var(--cfnl-font-body);
+        font-size: var(--cfnl-font-size-base);
+        font-weight: 400;
+        color: var(--cfnl-color-text);
+    }
+
+    .ds-person__links { justify-content: center; }
+}
+
+/* In een gecentreerde sectie: persoon gecentreerd */
+.ds-section--center .ds-person {
+    align-items: center;
+    text-align: center;
+
+    .ds-person__links { justify-content: center; }
+}

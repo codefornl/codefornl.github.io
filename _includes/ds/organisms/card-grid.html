@@ -1,0 +1,22 @@
+{% comment %}
+  Organism: kaartenraster = kop + lijst kaarten (molecules), gevuld vanuit _data of front matter
+  {% include ds/organisms/card-grid.html title="Projecten" items=site.data.projecten %}
+  Elk item mag dezelfde velden hebben als ds/molecules/card.html:
+  title, text, image, image_alt, href, badge, badge_variant, cta
+  align="left": links uitgelijnd (standaard gecentreerd, zoals de homepage)
+{% endcomment %}
+<section class="ds-card-grid-section{% unless include.align == "left" %} ds-section--center{% endunless %}">
+  <div class="ds-container">
+  {%- if include.title or include.eyebrow %}
+  <div class="ds-card-grid__header">
+    {%- if include.eyebrow %}{% include ds/atoms/eyebrow.html text=include.eyebrow %}{% endif %}
+    {%- if include.title %}<h2>{{ include.title }}</h2>{% endif %}
+  </div>
+  {%- endif %}
+  <div class="ds-card-grid">
+    {%- for item in include.items %}
+    {% include ds/molecules/card.html title=item.title text=item.text image=item.image image_alt=item.image_alt href=item.href badge=item.badge badge_variant=item.badge_variant cta=item.cta %}
+    {%- endfor %}
+  </div>
+  </div>
+</section>

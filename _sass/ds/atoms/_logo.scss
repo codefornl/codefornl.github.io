@@ -1,0 +1,33 @@
+/*
+ * Logo: het originele beeldmerk (</ + tekstbeeldmerk "CODE for NL"), uit img/logo/codefornl.svg.
+ * De paden in dat bestand lezen hun kleur uit --ds-logo-mark, --ds-logo-block en --ds-logo-text;
+ * grootte via width/height.
+ */
+.ds-logo {
+    --ds-logo-mark: var(--cfnl-color-grey);
+    --ds-logo-block: var(--cfnl-color-highlight);
+    --ds-logo-text: var(--cfnl-color-white);
+    display: inline-block;
+    height: 1em;
+    width: auto;
+    vertical-align: middle;
+    overflow: visible;
+}
+
+.ds-logo--full { aspect-ratio: 2088 / 343; }
+.ds-logo--mark { aspect-ratio: 498 / 322; }
+.ds-logo--wordmark { aspect-ratio: 1564 / 343; }
+
+$ds-logo-colors: ("primary", "highlight", "secondary", "green-dark", "grey", "white", "black");
+@each $c in $ds-logo-colors {
+    .ds-logo--mark-#{$c} { --ds-logo-mark: var(--cfnl-color-#{$c}); }
+    .ds-logo--block-#{$c} { --ds-logo-block: var(--cfnl-color-#{$c}); }
+    .ds-logo--text-#{$c} { --ds-logo-text: var(--cfnl-color-#{$c}); }
+}
+
+/* Wit op zwart: </ en letters wit, zonder blok. Voor zwarte (of donkere) achtergronden. */
+.ds-logo--inverse {
+    --ds-logo-mark: var(--cfnl-color-white);
+    --ds-logo-block: transparent;
+    --ds-logo-text: var(--cfnl-color-white);
+}

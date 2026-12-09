@@ -21,6 +21,9 @@
 
   {% include heroins.html %}
 
+  <a id="updates"></a>
+  {% include ds/organisms/newsletter.html %}
+
   {% comment %}
   <div class="action-box">
     {% assign corona = site.data.blocks.corona[page.lang] %}
@@ -34,11 +37,8 @@
   {% include tfnt.html %}
   {% endcomment %}
 
-  <a id="meetups"></a>
-  {% include meetups.html %}
-
   <a id="organisatie"></a>
-  {% assign people = site.data.mensen | where_exp: "mens", "mens.groups contains 'board'" %}
+  {% assign people = site.data.mensen | where_exp: "mens", "mens.groups contains 'board'" | sort: 'board_sort', 'last' %}
   {% include people.html %}
 
   <!-- {% include sponsors.html %} -->

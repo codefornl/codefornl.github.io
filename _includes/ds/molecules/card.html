@@ -1,0 +1,27 @@
+{% comment %}
+  Molecule: kaart = afbeelding + titel + tekst + badge/knop (atoms)
+  {% include ds/molecules/card.html title="Titel" text="Korte tekst" image="/img/x.png" href="/pagina/" badge="Nieuw" cta="Lees meer" %}
+  Alles behalve title is optioneel. Met href (en zonder cta) is de hele kaart klikbaar;
+  met cta wordt de link een knop onderin de kaart.
+{% endcomment %}
+{%- assign ds_card_link = include.href -%}
+{%- if include.cta -%}{%- assign ds_card_link = nil -%}{%- endif -%}
+{%- if ds_card_link -%}<a class="ds-card" href="{{ ds_card_link }}">{%- else -%}<article class="ds-card">{%- endif -%}
+  {%- if include.image %}
+  <img class="ds-card__image" src="{{ include.image }}" alt="{{ include.image_alt }}" loading="lazy">
+  {%- endif %}
+  <div class="ds-card__body">
+    {%- if include.badge %}
+    {% include ds/atoms/badge.html label=include.badge variant=include.badge_variant %}
+    {%- endif %}
+    <h3 class="ds-card__title">{{ include.title }}</h3>
+    {%- if include.text %}
+    <p>{{ include.text }}</p>
+    {%- endif %}
+  </div>
+  {%- if include.cta and include.href %}
+  <div class="ds-card__footer">
+    {% include ds/atoms/button.html label=include.cta href=include.href small="true" variant="secondary" %}
+  </div>
+  {%- endif %}
+{% if ds_card_link %}</a>{% else %}</article>{% endif %}

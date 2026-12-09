@@ -1,0 +1,55 @@
+.ds-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--cfnl-space-2);
+    padding: 0.7em 1.4em;
+    border: 2px solid transparent;
+    border-radius: var(--cfnl-radius);
+    font-family: var(--cfnl-font-heading);
+    font-size: 18px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    cursor: pointer;
+    background: var(--cfnl-color-highlight);
+    color: var(--cfnl-color-text-inverse);
+    box-shadow: var(--cfnl-shadow);
+
+    &:hover,
+    &:focus-visible {
+        background: var(--cfnl-color-primary);
+        color: var(--cfnl-color-text-inverse);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--cfnl-color-secondary);
+        outline-offset: 2px;
+    }
+
+    &:active {
+        box-shadow: none;
+        transform: translateY(1px);
+    }
+}
+
+.ds-button--secondary {
+    background: var(--cfnl-color-secondary);
+
+    &:hover,
+    &:focus-visible {
+        background: var(--cfnl-color-green-dark);
+    }
+}
+
+.ds-button--outline {
+    background: transparent;
+    color: var(--cfnl-color-primary);
+    border-color: var(--cfnl-color-primary);
+    box-shadow: none;
+}
+
+.ds-button--small {
+    padding: 0.4em 0.9em;
+    font-size: 15px;
+}

@@ -1,0 +1,138 @@
+/*
+ * Portretten in posterstijl, op een gedempt vlak met een accentbalk eronder. Altijd haaks.
+ *   .ds-portrait       (bestuurs)leden: één kleur, vierkant
+ *   .ds-hero-portrait  eregalerij: twee kleuren, staand 340:400
+ * De SVG-filters voor generate="true" staan in _includes/ds/atoms/portrait-filters.html.
+ */
+.ds-portrait,
+.ds-hero-portrait {
+    --ds-portrait-accent: var(--cfnl-color-secondary);
+    --ds-portrait-bg: var(--cfnl-color-surface-muted);
+    --ds-portrait-second: var(--cfnl-color-grey);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--ds-portrait-bg);
+    border-bottom: 8px solid var(--ds-portrait-accent);
+    border-radius: var(--cfnl-radius);
+    box-sizing: border-box;
+    overflow: hidden;
+    isolation: isolate;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: bottom;
+    }
+
+    /* Sommige handgemaakte portretten (anna, frank, ivonne, johan) hebben een witte in plaats van een
+       transparante achtergrond. Zolang het script ze niet heeft omgekleurd (dat maakt de achtergrond
+       transparant), of met recolor="false": "darken" laat wit wegvallen tegen het vlak. */
+    img:not([data-ds-generated]) {
+        mix-blend-mode: darken;
+    }
+}
+
+.ds-hero-portrait {
+    --ds-portrait-accent: var(--cfnl-color-highlight);
+    --ds-portrait-second: var(--cfnl-color-grey);
+    aspect-ratio: 340 / 400;
+}
+
+.ds-portrait--primary,
+.ds-hero-portrait--primary { --ds-portrait-accent: var(--cfnl-color-primary); }
+.ds-portrait--highlight,
+.ds-hero-portrait--highlight { --ds-portrait-accent: var(--cfnl-color-highlight); }
+.ds-portrait--secondary,
+.ds-hero-portrait--secondary { --ds-portrait-accent: var(--cfnl-color-secondary); }
+.ds-portrait--grey,
+.ds-hero-portrait--grey { --ds-portrait-accent: var(--cfnl-color-grey); }
+
+.ds-portrait--white,
+.ds-hero-portrait--white { --ds-portrait-accent: var(--cfnl-color-white); }
+.ds-portrait--green-dark,
+.ds-hero-portrait--green-dark { --ds-portrait-accent: var(--cfnl-color-green-dark); }
+
+/* Achtergrond van het vak (standaard gedempt) */
+.ds-portrait--bg-primary,
+.ds-hero-portrait--bg-primary { --ds-portrait-bg: var(--cfnl-color-primary); }
+.ds-portrait--bg-highlight,
+.ds-hero-portrait--bg-highlight { --ds-portrait-bg: var(--cfnl-color-highlight); }
+.ds-portrait--bg-secondary,
+.ds-hero-portrait--bg-secondary { --ds-portrait-bg: var(--cfnl-color-secondary); }
+.ds-portrait--bg-green-dark,
+.ds-hero-portrait--bg-green-dark { --ds-portrait-bg: var(--cfnl-color-green-dark); }
+.ds-portrait--bg-grey,
+.ds-hero-portrait--bg-grey { --ds-portrait-bg: var(--cfnl-color-grey); }
+.ds-portrait--bg-white,
+.ds-hero-portrait--bg-white { --ds-portrait-bg: var(--cfnl-color-white); }
+
+/* De tweede kleur: losse vlakken (hero), of de donkerste tint bij tones="2" */
+.ds-portrait--second-primary,
+.ds-hero-portrait--second-primary { --ds-portrait-second: var(--cfnl-color-primary); }
+.ds-portrait--second-highlight,
+.ds-hero-portrait--second-highlight { --ds-portrait-second: var(--cfnl-color-highlight); }
+.ds-portrait--second-secondary,
+.ds-hero-portrait--second-secondary { --ds-portrait-second: var(--cfnl-color-secondary); }
+.ds-portrait--second-grey,
+.ds-hero-portrait--second-grey { --ds-portrait-second: var(--cfnl-color-grey); }
+.ds-portrait--second-white,
+.ds-hero-portrait--second-white { --ds-portrait-second: var(--cfnl-color-white); }
+.ds-portrait--second-green-dark,
+.ds-hero-portrait--second-green-dark { --ds-portrait-second: var(--cfnl-color-green-dark); }
+
+/* Live gegenereerd uit een gewone foto */
+.ds-portrait--generated.ds-portrait--primary img { filter: url(#ds-portrait-primary); }
+.ds-portrait--generated.ds-portrait--highlight img { filter: url(#ds-portrait-highlight); }
+.ds-portrait--generated.ds-portrait--secondary img { filter: url(#ds-portrait-secondary); }
+.ds-portrait--generated.ds-portrait--grey img { filter: url(#ds-portrait-grey); }
+.ds-hero-portrait--generated.ds-hero-portrait--primary img { filter: url(#ds-hero-portrait-primary); }
+.ds-hero-portrait--generated.ds-hero-portrait--highlight img { filter: url(#ds-hero-portrait-highlight); }
+.ds-hero-portrait--generated.ds-hero-portrait--secondary img { filter: url(#ds-hero-portrait-secondary); }
+/* Door het script al als canvas omgezet (gewone sRGB-afbeelding): geen filter meer */
+.ds-portrait--generated img[data-ds-generated],
+.ds-hero-portrait--generated img[data-ds-generated] { filter: none; }
+
+/* Live gegenereerd: vierkant (het script snijdt het midden uit de foto), gecentreerd in het vak,
+   met ruimte eromheen. Geldt voor leden en hero. */
+.ds-portrait--generated,
+.ds-hero-portrait--generated {
+    align-items: center;
+    padding: 10%;
+}
+/* Leden: boven geen marge, onder een beetje (het hoofd tegen de bovenrand, net als de handgemaakte) */
+.ds-portrait--generated {
+    padding: 0 0 6%;
+}
+.ds-portrait--generated img,
+.ds-hero-portrait--generated img {
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Alleen het portret: geen vak, geen balk */
+.ds-portrait--plain,
+.ds-hero-portrait--plain {
+    background: transparent;
+    border-bottom: 0;
+}
+
+.ds-portrait__initials,
+.ds-hero-portrait__initials {
+    align-self: center;
+    font-family: var(--cfnl-font-heading);
+    font-size: 96px;
+    line-height: 1;
+    color: var(--ds-portrait-accent);
+}
+
+.ds-portrait-filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}

@@ -1,0 +1,574 @@
+---
+layout: page
+permalink: /design-system/
+lang: nl
+title: Design system
+description: "Het atomic design system van Code for NL: tokens, atoms, molecules en organisms als herbruikbare Jekyll-includes."
+gen_photos: ["/img/johan.jpg", "/img/ivonne.jpg", "/img/milo.jpg", "/img/tamas.jpg", "/img/gerhard.jpg", "/img/chris.jpg", "/img/hilbrand.jpg"]
+colors:
+  - { token: "--cfnl-color-primary", name: "Primary (rood)" }
+  - { token: "--cfnl-color-highlight", name: "Highlight (oranje)" }
+  - { token: "--cfnl-color-secondary", name: "Secondary (groen)" }
+  - { token: "--cfnl-color-green-dark", name: "Groen donker" }
+  - { token: "--cfnl-color-grey", name: "Grijs" }
+  - { token: "--cfnl-color-text", name: "Tekst" }
+  - { token: "--cfnl-color-border", name: "Rand" }
+  - { token: "--cfnl-color-surface-muted", name: "Vlak gedempt" }
+spaces: [1, 2, 3, 4, 5, 6]
+demo_cards:
+  - title: Meetups
+    text: Elke maand komen we samen om te werken aan open source voor de overheid.
+    image: /img/posts/3028.jpg
+    image_alt: Deelnemers aan een meetup
+    badge: Community
+    href: /#meetups
+  - title: Vrijwilligers
+    text: Help mee met projecten, events of de organisatie van de stichting.
+    badge: Doe mee
+    badge_variant: highlight
+    href: /vrijwilligers/
+    cta: Meer weten
+  - title: Code for All
+    text: We zijn governing partner van het internationale Code for All-netwerk.
+    badge: Internationaal
+    badge_variant: neutral
+---
+
+<style>
+  .ds-doc { max-width: 960px; margin: 0 auto; padding: 0 16px 64px; box-sizing: border-box; }
+  .ds-doc > h2 { margin: 64px 0 8px; }
+  .ds-doc > h3 { margin: 40px 0 8px; color: var(--cfnl-color-grey); }
+  .ds-doc-toc { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+  .ds-doc-toc a { text-decoration: none; }
+  .ds-doc-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .ds-doc-level { border: 1px solid var(--cfnl-color-border); border-radius: var(--cfnl-radius); padding: 16px; }
+  .ds-doc-level strong { font-family: var(--cfnl-font-heading); font-weight: normal; font-size: 20px; color: var(--cfnl-color-primary); }
+  .ds-doc-level p { margin: 4px 0 0; font-size: 14px; }
+  .ds-doc-example { border: 1px solid var(--cfnl-color-border); border-radius: var(--cfnl-radius); overflow: hidden; margin: 16px 0; }
+  .ds-doc-example__demo { padding: 24px; background: var(--cfnl-color-surface); }
+  .ds-doc-example__demo--flush { padding: 0; }
+  .ds-doc-example pre { margin: 0; padding: 16px; background: #2b2b2b; color: #eee; font-size: 13px; line-height: 1.5; overflow-x: auto; white-space: pre; }
+  .ds-doc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .ds-doc-swatch { border: 1px solid var(--cfnl-color-border); border-radius: var(--cfnl-radius); overflow: hidden; font-size: 14px; }
+  .ds-doc-swatch__color { height: 72px; }
+  .ds-doc-swatch__meta { padding: 8px 12px; }
+  .ds-doc-swatch code { display: block; font-size: 12px; color: var(--cfnl-color-text-muted); }
+  .ds-doc-space { display: flex; align-items: center; gap: 16px; margin: 8px 0; font-size: 14px; }
+  .ds-doc-space__bar { height: 16px; background: var(--cfnl-color-highlight); }
+  .ds-doc table { width: 100%; font-size: 14px; }
+  .ds-doc td, .ds-doc th { text-align: left; padding: 8px; border-bottom: 1px solid var(--cfnl-color-border); vertical-align: top; }
+  .ds-doc code { font-size: 0.9em; }
+  .ds-doc-portraits { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+  .ds-doc-portraits figure { margin: 0; }
+  .ds-doc-hero-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 24px; }
+  .ds-doc-hero-pair { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ds-doc-hero-pair figcaption { grid-column: 1 / -1; font-size: 13px; color: var(--cfnl-color-text-muted); }
+  .ds-doc-portraits figcaption { margin-top: 8px; font-size: 13px; color: var(--cfnl-color-text-muted); }
+</style>
+
+<main class="ds-doc">
+
+  <p class="ds-eyebrow">Code for NL</p>
+  <h1>Design system</h1>
+  <p class="ds-lead">Herbruikbare bouwstenen voor codefor.nl, opgezet volgens <em>atomic design</em>. Elk onderdeel is een Jekyll-include met een eigen Sass-bestand, en gebruikt alleen design tokens.</p>
+
+  <ul class="ds-doc-toc">
+    <li>{% include ds/atoms/button.html label="Brand" href="#brand" variant="outline" small="true" %}</li>
+    <li>{% include ds/atoms/button.html label="Tokens" href="#tokens" variant="outline" small="true" %}</li>
+    <li>{% include ds/atoms/button.html label="Atoms" href="#atoms" variant="outline" small="true" %}</li>
+    <li>{% include ds/atoms/button.html label="Molecules" href="#molecules" variant="outline" small="true" %}</li>
+    <li>{% include ds/atoms/button.html label="Organisms" href="#organisms" variant="outline" small="true" %}</li>
+    <li>{% include ds/atoms/button.html label="Templates" href="#templates" variant="outline" small="true" %}</li>
+    <li>{% include ds/atoms/button.html label="Gebruik" href="#gebruik" variant="outline" small="true" %}</li>
+  </ul>
+
+  <h2 id="brand">Brand</h2>
+  <p>Alles in dit design system vertrekt vanuit onze waarden: <strong>open, eerlijk, inclusief</strong>. Het merk heeft daarnaast een uitgesproken karakter: <strong>frictie en activisme</strong>. We kijken constructief kritisch mee, vanuit een open en diverse achterban met brede kennis en expertise. Dat zie je in de vormgeving terug: rechte hoeken, harde kleurvlakken, de rommelige codetekens in de <code>&lt;/</code> naast het strakke tekstbeeldmerk, en citaten van mensen die vochten voor een open internet.</p>
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      <div class="ds-row" style="gap: 40px; justify-content: center;">
+        <span style="font-family: var(--cfnl-font-heading); font-size: 48px; color: var(--cfnl-color-primary);">OPEN</span>
+        <span style="font-family: var(--cfnl-font-heading); font-size: 48px; color: var(--cfnl-color-highlight);">EERLIJK</span>
+        <span style="font-family: var(--cfnl-font-heading); font-size: 48px; color: var(--cfnl-color-secondary);">INCLUSIEF</span>
+      </div>
+    </div>
+  </div>
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo" style="font-size: 96px; line-height: 1.2; text-align: center;">
+      {% include ds/atoms/logo.html %}
+    </div>
+  </div>
+  <p>Het logo staat bij de <a href="#logo">atoms</a>.</p>
+
+  <h2>Opbouw</h2>
+  <div class="ds-doc-levels">
+    <div class="ds-doc-level"><strong>Tokens</strong><p>Kleur, type, ruimte als <code>--cfnl-*</code><br><code>_sass/_tokens.scss</code></p></div>
+    <div class="ds-doc-level"><strong>Atoms</strong><p>Logo, knop, badge, eyebrow, portret (lid), portret (hero)<br><code>_includes/ds/atoms/</code></p></div>
+    <div class="ds-doc-level"><strong>Molecules</strong><p>Kaart, callout, hero-kaart, stat, principe, logo-tegel, persoon<br><code>_includes/ds/molecules/</code></p></div>
+    <div class="ds-doc-level"><strong>Organisms</strong><p>Banner, kaartenraster, eregalerij, nummers, manifest, logowand, mensen, nieuwsbrief, footer<br><code>_includes/ds/organisms/</code></p></div>
+    <div class="ds-doc-level"><strong>Templates</strong><p>Layouts + layoutklassen<br><code>_layouts/</code></p></div>
+    <div class="ds-doc-level"><strong>Pages</strong><p>Pagina's in <code>pages/</code> en de root</p></div>
+  </div>
+
+  <!-- ============ TOKENS ============ -->
+  <h2 id="tokens">Tokens</h2>
+  <p>Tokens zijn CSS custom properties, afgeleid van <code>_sass/_variables.scss</code>. Gebruik ze in plaats van losse hexwaarden, ook in inline styles: <code>style="color: var(--cfnl-color-primary)"</code>.</p>
+
+  <h3>Kleur</h3>
+  <div class="ds-doc-swatches">
+    {%- for c in page.colors %}
+    <div class="ds-doc-swatch">
+      <div class="ds-doc-swatch__color" style="background: var({{ c.token }})"></div>
+      <div class="ds-doc-swatch__meta">
+        {{ c.name }}
+        <code>{{ c.token }}</code>
+        <code data-ds-token-value="{{ c.token }}"></code>
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+
+  <h3>Typografie</h3>
+  <table>
+    <tr><th>Token</th><th>Voorbeeld</th></tr>
+    <tr><td><code>--cfnl-font-heading</code> + <code>--cfnl-font-size-xl</code></td><td><span style="font-family: var(--cfnl-font-heading); font-size: var(--cfnl-font-size-xl); color: var(--cfnl-color-primary); line-height: 1">H1 Anton</span></td></tr>
+    <tr><td><code>--cfnl-font-size-l</code></td><td><span style="font-family: var(--cfnl-font-heading); font-size: var(--cfnl-font-size-l); color: var(--cfnl-color-primary); line-height: 1">H2 Anton</span></td></tr>
+    <tr><td><code>--cfnl-font-size-m</code></td><td><span style="font-family: var(--cfnl-font-heading); font-size: var(--cfnl-font-size-m); color: var(--cfnl-color-primary)">H3 Anton</span></td></tr>
+    <tr><td><code>--cfnl-font-body</code></td><td>Broodtekst in Roboto, regelhoogte <code>--cfnl-line-height</code>.</td></tr>
+    <tr><td><code>--cfnl-font-size-s</code></td><td><span style="font-size: var(--cfnl-font-size-s)">Kleine tekst, labels en badges</span></td></tr>
+  </table>
+
+  <h3>Ruimte</h3>
+  {%- for s in page.spaces %}
+  <div class="ds-doc-space">
+    <code style="width: 120px">--cfnl-space-{{ s }}</code>
+    <div class="ds-doc-space__bar" style="width: var(--cfnl-space-{{ s }})"></div>
+    <span class="ds-muted" data-ds-token-value="--cfnl-space-{{ s }}"></span>
+  </div>
+  {%- endfor %}
+
+  <h3>Vorm en interactie</h3>
+  <p>Code for NL gebruikt <strong>geen ronde hoeken</strong>: knoppen, badges, kaarten en vlakken zijn altijd haaks (<code>--cfnl-radius: 0</code>). Ook portretten zijn vierkant of staand. Er zijn <strong>geen CSS-animaties of transities</strong>: <code>:hover</code>, <code>:focus-visible</code> en <code>:active</code> wisselen direct van state. Eén uitzondering: de hero-kaart draait in 3D om, als een fysiek kaartje (niet bij "minder beweging" in het systeem). Verder: <code>--cfnl-shadow</code>, <code>--cfnl-content-width</code>.</p>
+
+  <!-- ============ ATOMS ============ -->
+  <h2 id="atoms">Atoms</h2>
+
+  <h3 id="logo">Logo</h3>
+  <p>Het beeldmerk bestaat uit twee delen, die samen het logo vormen: de <code>&lt;/</code> (<code>part="mark"</code>) en het tekstbeeldmerk "CODE for NL" (<code>part="wordmark"</code>). Vector (SVG), dus scherp op elke grootte; de grootte zet je met CSS (standaard <code>height: 1em</code>). Kleuren: <code>mark</code> (standaard grijs), <code>block</code> (standaard oranje) en <code>text</code> (standaard wit). Wit op zwart: <code>variant="inverse"</code> (de <code>&lt;/</code> en de letters wit, zonder blok).</p>
+  <p>Het is het originele logo, gevectoriseerd naar <code>img/logo/codefornl.svg</code>. De <code>&lt;/</code> bestaat uit losse codetekens: de frictie, naast het strakke tekstbeeldmerk. Het atoom haalt de delen uit dat bestand (<code>&lt;use&gt;</code>), dus het logo staat maar op één plek.</p>
+  {% capture code %}{% raw %}{% include ds/atoms/logo.html %}
+{% include ds/atoms/logo.html part="mark" mark="secondary" %}
+{% include ds/atoms/logo.html part="wordmark" block="primary" %}
+{% include ds/atoms/logo.html variant="inverse" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      <div style="font-size: 96px; line-height: 1.2;">
+        <div>{% include ds/atoms/logo.html %}</div>
+        <div>{% include ds/atoms/logo.html part="mark" mark="secondary" %} {% include ds/atoms/logo.html part="mark" mark="primary" %} {% include ds/atoms/logo.html part="wordmark" block="primary" %} {% include ds/atoms/logo.html part="wordmark" block="secondary" %}</div>
+      </div>
+    </div>
+    <div class="ds-doc-example__demo" style="background: var(--cfnl-color-black);">
+      <div style="font-size: 96px; line-height: 1.2;">
+        <div>{% include ds/atoms/logo.html variant="inverse" %}</div>
+      </div>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Knop</h3>
+  <p>Een link als <code>href</code> is gezet, anders een <code>&lt;button&gt;</code>. Varianten: standaard (oranje), <code>secondary</code>, <code>outline</code>. Klein: <code>small="true"</code>.</p>
+  {% capture code %}{% raw %}{% include ds/atoms/button.html label="Doe mee" href="/vrijwilligers/" %}
+{% include ds/atoms/button.html label="Meetups" href="/#meetups" variant="secondary" %}
+{% include ds/atoms/button.html label="Lees meer" href="https://codefor.nl/" variant="outline" external="true" %}
+{% include ds/atoms/button.html label="Klein" variant="secondary" small="true" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-row">
+      {% include ds/atoms/button.html label="Doe mee" href="/vrijwilligers/" %}
+      {% include ds/atoms/button.html label="Meetups" href="/#meetups" variant="secondary" %}
+      {% include ds/atoms/button.html label="Lees meer" href="https://codefor.nl/" variant="outline" external="true" %}
+      {% include ds/atoms/button.html label="Klein" variant="secondary" small="true" %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Badge</h3>
+  {% capture code %}{% raw %}{% include ds/atoms/badge.html label="Community" %}
+{% include ds/atoms/badge.html label="Nieuw" variant="primary" %}
+{% include ds/atoms/badge.html label="Doe mee" variant="highlight" %}
+{% include ds/atoms/badge.html label="Archief" variant="neutral" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-row">
+      {% include ds/atoms/badge.html label="Community" %}
+      {% include ds/atoms/badge.html label="Nieuw" variant="primary" %}
+      {% include ds/atoms/badge.html label="Doe mee" variant="highlight" %}
+      {% include ds/atoms/badge.html label="Archief" variant="neutral" %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Tekststijlen</h3>
+  {% capture code %}{% raw %}{% include ds/atoms/eyebrow.html text="Community" %}
+<p class="ds-lead">Een inleidende alinea, groter en gedempt.</p>
+<p class="ds-muted">Secundaire tekst.</p>{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      {% include ds/atoms/eyebrow.html text="Community" %}
+      <p class="ds-lead">Een inleidende alinea, groter en gedempt.</p>
+      <p class="ds-muted">Secundaire tekst.</p>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3 id="portret">Portret (lid)</h3>
+  <p>Het portret van een (bestuurs)lid: <strong>één kleur</strong> op een transparante achtergrond, vierkant, zoals in <code>img/bestuur/</code>. Kleur: <code>primary</code>, <code>highlight</code>, <code>secondary</code> of <code>grey</code>. Wordt gebruikt door de molecule <em>persoon</em>.</p>
+  <ul>
+    <li><strong>Kant-en-klaar portret:</strong> een PNG (zoals in <code>img/bestuur/</code>). Een script kleurt het om naar de accentkleur, ongeacht in welke kleur het gemaakt is. Met <code>recolor="false"</code> blijft het origineel.</li>
+    <li><strong>Gewone foto met <code>generate="true"</code>:</strong> een klein script maakt er live een portret in één kleur van, in exact de accentkleur (zonder JavaScript: een SVG-filter). Vierkant, gecentreerd in het vak.</li>
+    <li><strong>Geen foto:</strong> de initialen.</li>
+  </ul>
+  {% capture code %}{% raw %}{% include ds/atoms/portrait.html src="/img/bestuur/johan.png" alt="Johan Groenen" accent="secondary" %}
+{% include ds/atoms/portrait.html src="/img/johan.jpg" alt="Johan Groenen" accent="secondary" generate="true" %}
+{% include ds/atoms/portrait.html alt="Anna Alberts" accent="primary" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      <div class="ds-doc-portraits">
+        <figure>{% include ds/atoms/portrait.html src="/img/bestuur/johan.png" alt="Johan Groenen" accent="secondary" %}<figcaption>Handgemaakt</figcaption></figure>
+        <figure>{% include ds/atoms/portrait.html src="/img/johan.jpg" alt="Johan Groenen" accent="secondary" generate="true" %}<figcaption>Gegenereerd uit <code>/img/johan.jpg</code></figcaption></figure>
+        <figure>{% include ds/atoms/portrait.html src="/img/bestuur/ivonne.png" alt="Ivonne Jansen-Dings" accent="highlight" %}<figcaption>Handgemaakt</figcaption></figure>
+        <figure>{% include ds/atoms/portrait.html src="/img/ivonne.jpg" alt="Ivonne Jansen-Dings" accent="highlight" generate="true" %}<figcaption>Gegenereerd uit <code>/img/ivonne.jpg</code></figcaption></figure>
+        <figure>{% include ds/atoms/portrait.html alt="Anna Alberts" accent="primary" %}<figcaption>Zonder foto: initialen</figcaption></figure>
+      </div>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+
+  <h4>Combinaties</h4>
+  <p>Zeven vaste combinaties, in <code>_data/portretcombinaties.yml</code>. Kies er een met <code>combo</code>: die bepaalt voorgrond, tweede kleur, achtergrond en (bij een gegenereerd portret) het aantal tinten. Bij <code>standaard</code> blijft de eigen accentkleur staan.</p>
+  {% capture code %}{% raw %}{% include ds/atoms/portrait.html src="/img/johan.jpg" alt="Johan Groenen" generate="true" combo="groen-wit" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      <p class="ds-muted">Gegenereerd</p>
+      <div class="ds-doc-portraits">
+        {%- for c in site.data.portretcombinaties %}{% assign ci = forloop.index0 | modulo: page.gen_photos.size %}{% assign src = page.gen_photos[ci] %}
+        <figure>{% include ds/atoms/portrait.html src=src alt="Voorbeeld" generate="true" combo=c.name %}<figcaption><code>{{ c.name }}</code><br>{{ c.label }}</figcaption></figure>
+        {%- endfor %}
+      </div>
+      <p class="ds-muted">Handgemaakt</p>
+      <div class="ds-doc-portraits">
+        {%- for c in site.data.portretcombinaties %}
+        <figure>{% include ds/atoms/portrait.html src="/img/bestuur/johan.png" alt="Voorbeeld" combo=c.name %}<figcaption><code>{{ c.name }}</code></figcaption></figure>
+        {%- endfor %}
+      </div>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3 id="hero-portret">Portret (hero)</h3>
+  <p>Het portret voor de eregalerij: <strong>twee kleuren</strong>. Het is één kleur, net als bij een lid, maar bepaalde losse vlakken (bijvoorbeeld de kleding of de ogen) hebben in hun geheel een tweede kleur, standaard grijs. Welke vlakken dat zijn is een ontwerpkeuze: zo'n portret maak je met de hand, zoals de bestaande in <code>img/heroins/</code> (staand 340:400). Een script kleurt het om: de verzadigde vlakken krijgen <code>accent</code>, de grijze vlakken <code>second</code>. Kleuren: <code>primary</code>, <code>highlight</code>, <code>secondary</code> of <code>grey</code>. Wordt gebruikt door de eregalerij, met de hero-kaart als achterkant. Een gewone foto met <code>generate="true"</code> geeft live alleen de accentkleur.</p>
+  {% capture code %}{% raw %}{% include ds/atoms/hero-portrait.html src="/img/heroins/at.png" alt="Audrey Tang" accent="primary" %}
+{% include ds/atoms/hero-portrait.html src="/img/foto.jpg" alt="Naam" accent="primary" generate="true" %}
+{% include ds/atoms/hero-portrait.html alt="Tim Berners-Lee" accent="secondary" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      <div class="ds-doc-portraits">
+        <figure>{% include ds/atoms/hero-portrait.html src="/img/heroins/at.png" alt="Audrey Tang" accent="primary" %}<figcaption>Handgemaakt</figcaption></figure>
+        <figure>{% include ds/atoms/hero-portrait.html src="/img/heroins/ms.png" alt="Marleen Stikker" accent="primary" %}<figcaption>Handgemaakt</figcaption></figure>
+        <figure>{% include ds/atoms/hero-portrait.html src="/img/johan.jpg" alt="Johan Groenen" accent="primary" generate="true" %}<figcaption>Gegenereerd (demo met <code>/img/johan.jpg</code>)</figcaption></figure>
+        <figure>{% include ds/atoms/hero-portrait.html alt="Tim Berners-Lee" accent="secondary" %}<figcaption>Zonder foto: initialen</figcaption></figure>
+      </div>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+
+  <h4 id="portret-combinaties">Combinaties</h4>
+  <p>Zeven vaste combinaties, in <code>_data/portretcombinaties.yml</code>. Kies er een met <code>combo</code>: die bepaalt voorgrond, tweede kleur, achtergrond en (bij een gegenereerd portret) het aantal tinten. Bij <code>standaard</code> blijft de eigen accentkleur staan.</p>
+  {% capture code %}{% raw %}{% include ds/atoms/hero-portrait.html src="/img/johan.jpg" alt="Johan Groenen" generate="true" combo="groen-wit" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      <p class="ds-muted">Gegenereerd</p>
+      <div class="ds-doc-portraits">
+        {%- for c in site.data.portretcombinaties %}{% assign ci = forloop.index0 | modulo: page.gen_photos.size %}{% assign src = page.gen_photos[ci] %}
+        <figure>{% include ds/atoms/hero-portrait.html src=src alt="Voorbeeld" generate="true" combo=c.name %}<figcaption><code>{{ c.name }}</code><br>{{ c.label }}</figcaption></figure>
+        {%- endfor %}
+      </div>
+      <p class="ds-muted">Handgemaakt</p>
+      <div class="ds-doc-portraits">
+        {%- for c in site.data.portretcombinaties %}
+        <figure>{% include ds/atoms/hero-portrait.html src="/img/heroins/jp.png" alt="Voorbeeld" combo=c.name %}<figcaption><code>{{ c.name }}</code></figcaption></figure>
+        {%- endfor %}
+      </div>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <!-- ============ MOLECULES ============ -->
+  <h2 id="molecules">Molecules</h2>
+
+  <h3>Kaart</h3>
+  <p>Combineert afbeelding, badge, titel, tekst en knop. Alleen <code>title</code> is verplicht. Met <code>href</code> is de hele kaart klikbaar; met <code>cta</code> erbij wordt de link een knop.</p>
+  {% capture code %}{% raw %}{% include ds/molecules/card.html
+   title="Meetups"
+   text="Elke maand komen we samen."
+   image="/img/posts/3028.jpg" image_alt="Deelnemers aan een meetup"
+   badge="Community"
+   href="/#meetups" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo" style="max-width: 320px">
+      {% include ds/molecules/card.html title="Meetups" text="Elke maand komen we samen." image="/img/posts/3028.jpg" image_alt="Deelnemers aan een meetup" badge="Community" href="/#meetups" %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Callout</h3>
+  <p>Voor mededelingen binnen de tekst: een gedempt vlak zonder rand, met een gekleurd vierkantje voor de titel. Varianten (kleur van het vierkantje): standaard (groen), <code>highlight</code>, <code>primary</code>. De tekst mag HTML bevatten.</p>
+  {% capture code %}{% raw %}{% include ds/molecules/callout.html title="Goed om te weten" text="Alle projecten zijn open source." %}
+{% include ds/molecules/callout.html title="Let op" text="Aanmelden kan tot vrijdag." variant="highlight" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-stack">
+      {% include ds/molecules/callout.html title="Goed om te weten" text="Alle projecten zijn open source." %}
+      {% include ds/molecules/callout.html title="Let op" text="Aanmelden kan tot vrijdag." variant="highlight" %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Hero-kaart</h3>
+  <p>Een verzamelkaart, als een voetbalplaatje: staand 5:7 (63×88 mm), kader in de accentkleur met witte binnenrand. <strong>Voorkant</strong> (<code>side="front"</code>): nummer en het logo, het hero-portret in een wit fotovak op een gestreept vlak met diagonale baan, een naambord met positie en jaartal. <strong>Achterkant</strong> (<code>side="back"</code>): vlak in de randkleur met citaat, het tekstbeeldmerk, de <code>&lt;/</code> uit het logo als hartje, de naam en de foto-credit. <strong>Kleuren</strong> komen uit een <a href="#portret-combinaties">portretcombinatie</a> (<code>combo</code>), zodat elke kaart anders is: de rand en de achterkant krijgen <code>accent</code>, het fotovak <code>background</code>, en het logoblok en de <code>&lt;/</code> de tweede kleur (<code>second</code>, anders <code>background</code>). Combinatie, positie en jaartal staan per hero in <code>_data/eregalerij.yml</code>. Met <code>side="both"</code> is het één kaart met twee kanten, die <strong>in zijn geheel</strong> in 3D om zijn as omdraait, inclusief de rand: bij hover met een muis, of met tikken (of Enter/spatie) heen en weer; tik je een andere kaart, dan draait de vorige terug. Zo gebruikt de eregalerij hem.</p>
+  {% capture code %}{% raw %}{% assign jp = site.data.eregalerij | where: "name", "Jennifer Pahlka" | first %}
+{% include ds/molecules/hero-card.html hero=jp number=2 total=5 %}
+{% include ds/molecules/hero-card.html hero=jp side="back" %}
+{% include ds/molecules/hero-card.html hero=jp side="both" number=2 total=5 %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      <div class="ds-doc-hero-pairs">
+        {%- for h in site.data.eregalerij %}
+        <figure class="ds-doc-hero-pair">
+          <div>{% include ds/molecules/hero-card.html hero=h number=forloop.index total=forloop.length %}</div>
+          <div>{% include ds/molecules/hero-card.html hero=h side="back" %}</div>
+          <figcaption>{{ h.name }}: voorkant en achterkant</figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Stat</h3>
+  <p>Eén van de nummers op de voorpagina: een groot getal in kleur met een label. Het label mag HTML bevatten (<code>&lt;br&gt;</code>).</p>
+  {% capture code %}{% raw %}{% include ds/molecules/stat.html value="4000+" label="community leden<br>in Nederland" accent="secondary" %}
+{% include ds/molecules/stat.html stat=site.data.community.nl.first %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-row" style="gap: 64px">
+      {% include ds/molecules/stat.html value="4000+" label="community leden<br>in Nederland" accent="secondary" %}
+      {% include ds/molecules/stat.html value="250+" label="wekelijks actieve leden<br>in Nederland" accent="primary" %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Principe</h3>
+  <p>Eén regel uit het manifest: de uitspraak, zonder nummer. Hoort binnen het manifest (een <code>&lt;ol&gt;</code>) op een gekleurd vlak.</p>
+  {% capture code %}{% raw %}<ol class="ds-manifesto__list">
+  {% include ds/molecules/principle.html title="We werken open en transparant." %}
+</ol>{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo" style="background: var(--cfnl-color-highlight); color: #fff">
+      <ol class="ds-manifesto__list">{% include ds/molecules/principle.html title="We werken open en transparant." %}</ol>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Logo-tegel</h3>
+  <p>Een logo in een vierkant vlak met een bijschrift, voor sponsoren, partners en tools. Werkt direct met items uit <code>_data/sponsors.yaml</code> en <code>_data/cloud.yaml</code>.</p>
+  {% capture code %}{% raw %}{% include ds/molecules/logo-tile.html item=site.data.cloud.first %}
+{% include ds/molecules/logo-tile.html name="Slack" img="/img/slack-logo.svg" href="https://praatmee.codefor.nl" caption="meedoen" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-row">
+      {% include ds/molecules/logo-tile.html item=site.data.cloud.first %}
+      {% include ds/molecules/logo-tile.html name="Slack" img="/img/slack-logo.svg" href="https://praatmee.codefor.nl" caption="meedoen" %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Persoon</h3>
+  <p>Een bestuurslid of ander lid: portret (atom), naam, functie, e-mail en sociale links. De gegevens komen uit <code>_data/mensen.yaml</code>.</p>
+  {% capture code %}{% raw %}{% assign johan = site.data.mensen | where: "name", "Johan Groenen" | first %}
+{% include ds/molecules/person.html person=johan %}{% endraw %}{% endcapture %}
+  {%- assign ds_demo_person = site.data.mensen | where: "name", "Johan Groenen" | first %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo" style="max-width: 220px">
+      {% include ds/molecules/person.html person=ds_demo_person %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <!-- ============ ORGANISMS ============ -->
+  <h2 id="organisms">Organisms</h2>
+
+  <h3>Banner</h3>
+  <p>Een grote uitspraak op een kleurvlak over de volle breedte, met een link rechtsonder, zoals bovenaan de homepage. Met <code>block</code> komen tekst en link uit <code>_data/blocks.json</code>, in de taal van de pagina. Optioneel: <code>eyebrow</code>, <code>text</code>. Varianten: standaard (donkergroen), <code>primary</code>, <code>highlight</code>, <code>secondary</code>.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/banner.html block="building-together" quote="true" %}
+
+{% include ds/organisms/banner.html
+   eyebrow="Doe mee"
+   title="Word vrijwilliger"
+   text="Help mee aan een open, eerlijke en inclusieve digitale overheid."
+   cta="Aanmelden" href="/vrijwilligers/"
+   variant="primary" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">
+      {% include ds/organisms/banner.html block="building-together" quote="true" %}
+      {% include ds/organisms/banner.html eyebrow="Doe mee" title="Word vrijwilliger" text="Help mee aan een open, eerlijke en inclusieve digitale overheid." cta="Aanmelden" href="/vrijwilligers/" variant="primary" %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Kaartenraster</h3>
+  <p>Een kop met een responsief raster kaarten. De kaarten komen uit een lijst: uit <code>_data/</code> (bijvoorbeeld <code>site.data.projecten</code>) of uit de front matter van de pagina. Elk item heeft dezelfde velden als de kaart.</p>
+  {% capture code %}{% raw %}# front matter (of _data/projecten.yml)
+demo_cards:
+  - title: Meetups
+    text: Elke maand komen we samen...
+    badge: Community
+    href: /#meetups
+  - title: Vrijwilligers
+    badge: Doe mee
+    badge_variant: highlight
+    href: /vrijwilligers/
+    cta: Meer weten
+
+{% include ds/organisms/card-grid.html eyebrow="Ontdek" title="Wat we doen" items=page.demo_cards %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      {% include ds/organisms/card-grid.html eyebrow="Ontdek" title="Wat we doen" items=page.demo_cards %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Eregalerij</h3>
+  <p>De mensen die belangrijk waren voor public tech, zoals "Mensen die ons inspireren" op de homepage: één rij <a href="#molecules">hero-kaarten</a> naast elkaar, van links naar rechts. Past de rij niet, dan scroll of veeg je horizontaal (geen pijlen) en rasten de kaarten in. Op een klein scherm zijn de kaarten groot en steekt de volgende kaart rechts uit. Bij hover of tikken draait een kaart om. Standaard iedereen uit <code>_data/eregalerij.yml</code>; met <code>names</code> kies je wie, in welke volgorde.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/hall-of-fame.html %}
+{% include ds/organisms/hall-of-fame.html names="Jennifer Pahlka,Marleen Stikker,Audrey Tang" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">
+      {% include ds/organisms/hall-of-fame.html %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Nummers</h3>
+  <p>De rij kerncijfers van de voorpagina, uit <code>_data/community.json</code> in de taal van de pagina.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/stats.html %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/stats.html %}</div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Manifest</h3>
+  <p>Het Code Fellow Manifest: een oranje vlak met principes uit <code>_data/principles.json</code>. Varianten: <code>primary</code>, <code>secondary</code>. Met <code>details="true"</code> komt de toelichting erbij, als die in de taal van de pagina bestaat.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/manifesto.html %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/manifesto.html %}</div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Logowand</h3>
+  <p>Een kop, een intro en een rij logo-tegels. Gebruik hem voor sponsoren, partners en Cloud for NL.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/logo-wall.html title="Cloud for NL" intro="Digitale voorzieningen voor #publictech in Nederland." items=site.data.cloud %}
+{% include ds/organisms/logo-wall.html eyebrow="Aangeboden door" title="Sponsoren" items=site.data.sponsors %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">
+      {% include ds/organisms/logo-wall.html title="Cloud for NL" intro="Digitale voorzieningen voor #publictech in Nederland." items=site.data.cloud %}
+      {% include ds/organisms/logo-wall.html eyebrow="Aangeboden door" title="Sponsoren" items=site.data.sponsors %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Mensen</h3>
+  <p>Een raster personen, gefilterd op <code>groups</code> uit <code>_data/mensen.yaml</code>. Met <code>group="board"</code> krijg je het stichtingsbestuur, met de titel uit <code>blocks.json</code>.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/people.html group="board" %}
+{% include ds/organisms/people.html group="ibestuur" title="iBestuur" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/people.html group="board" %}</div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Nieuwsbrief</h3>
+  <p>Aanmelden voor updates: kop, korte tekst en een formulier (e-mailadres verplicht, voor- en achternaam optioneel) dat naar de mailprovider post. Adres, lijst-id's, veldnamen en teksten (nl/en) staan in <code>_data/nieuwsbrief.yml</code>. Het onzichtbare veld <code>email</code> is een honeypot tegen spambots. Let op: dit voorbeeld is echt, wie het invult wordt aangemeld.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/newsletter.html %}
+{% include ds/organisms/newsletter.html title="Nieuwsbrief" intro="Eens per maand in je inbox." variant="plain" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/newsletter.html %}</div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3>Footer</h3>
+  <p>De zwarte voet van elke pagina (zie onderaan deze pagina): het logo in de variant <code>inverse</code> (wit op zwart), de missie in het kopfont, en kolommen zonder kopjes: links, het netwerk (partnerlogo's uit <code>_data/founders.json</code>, met CSS wit gemaakt) en de stichting met adres en KvK-nummer. <code>_includes/footer.html</code> gebruikt dit organism, dus alle layouts hebben hem.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/footer.html %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <!-- ============ TEMPLATES ============ -->
+  <h2 id="templates">Templates</h2>
+  <p>Templates zijn de Jekyll-layouts. Zet <code>layout:</code> in de front matter van een pagina:</p>
+  <table>
+    <tr><th>Layout</th><th>Gebruik</th></tr>
+    <tr><td><code>page</code></td><td>Navigatie + inhoud + footer. Basis voor nieuwe pagina's (zoals deze).</td></tr>
+    <tr><td><code>blog</code></td><td>Groene titelbalk met auteur en leestijd; voor artikelen en informatiepagina's.</td></tr>
+    <tr><td><code>ds</code></td><td>Navigatie + organisms + footer: een pagina die helemaal uit design-system-componenten bestaat, zoals de homepage (<code>index.html</code>) en <code>/bedankt/</code>.</td></tr>
+    <tr><td><code>default</code></td><td>De oude homepage-layout; nu alleen nog voor de Engelse homepage (<code>/en/</code>).</td></tr>
+  </table>
+  <p>Binnen een template regel je de opbouw met layoutklassen:</p>
+  <table>
+    <tr><th>Klasse</th><th>Doet</th></tr>
+    <tr><td><code>.ds-container</code></td><td>Centreert inhoud op <code>--cfnl-content-width</code>, met ruimte aan de zijkant.</td></tr>
+    <tr><td><code>.ds-stack</code></td><td>Verticale ruimte (<code>--cfnl-space-3</code>) tussen de kinderen.</td></tr>
+    <tr><td><code>.ds-row</code></td><td>Horizontale rij die doorloopt naar de volgende regel, bijvoorbeeld voor knoppen.</td></tr>
+  </table>
+
+  <!-- ============ GEBRUIK ============ -->
+  <h2 id="gebruik">Gebruik</h2>
+
+  <h3>Op een pagina van deze site</h3>
+  <p>De stijlen zitten al in <code>/css/style.css</code>. Gebruik de includes in elke <code>.html</code>- of <code>.md</code>-pagina:</p>
+  {% capture code %}{% raw %}---
+layout: page
+permalink: /mijn-pagina/
+lang: nl
+title: Mijn pagina
+---
+<main class="ds-container ds-stack">
+  {% include ds/atoms/eyebrow.html text="Project" %}
+  <h1>Mijn pagina</h1>
+  {% include ds/molecules/callout.html title="Status" text="We zoeken nog vrijwilligers." variant="highlight" %}
+  {% include ds/atoms/button.html label="Doe mee" href="/vrijwilligers/" %}
+</main>{% endraw %}{% endcapture %}
+  <div class="ds-doc-example"><pre><code>{{ code | escape }}</code></pre></div>
+
+  <h3>Op een andere site</h3>
+  <p>Laad de losse stylesheet (alleen tokens en <code>ds-</code>-componenten, zonder de rest van de sitestijl) en gebruik de HTML-klassen:</p>
+  {% capture code %}{% raw %}<link rel="stylesheet" href="https://www.codefor.nl/css/design-system.css">
+
+<a class="ds-button ds-button--secondary" href="https://codefor.nl">Code for NL</a>{% endraw %}{% endcapture %}
+  <div class="ds-doc-example"><pre><code>{{ code | escape }}</code></pre></div>
+
+  <h3>Een onderdeel toevoegen</h3>
+  <ol>
+    <li>Kies het niveau: een atom is ondeelbaar, een molecule combineert atoms, een organism is een zelfstandige sectie.</li>
+    <li>Maak <code>_includes/ds/&lt;niveau&gt;/&lt;naam&gt;.html</code> met bovenin een <code>{% raw %}{% comment %}{% endraw %}</code>-blok dat de parameters beschrijft.</li>
+    <li>Maak <code>_sass/ds/&lt;niveau&gt;/_&lt;naam&gt;.scss</code>, met klassen in BEM-stijl met prefix <code>ds-</code> (<code>.ds-naam</code>, <code>.ds-naam__deel</code>, <code>.ds-naam--variant</code>) en alleen <code>var(--cfnl-*)</code>-tokens.</li>
+    <li>Importeer het in <code>_sass/ds/_index.scss</code> en voeg een voorbeeld toe aan deze pagina.</li>
+  </ol>
+
+</main>
+
+<script>
+  // Toon de werkelijke waarde van elk token, zodat deze pagina niet kan afwijken van de Sass-bron.
+  (function () {
+    var styles = getComputedStyle(document.documentElement);
+    document.querySelectorAll('[data-ds-token-value]').forEach(function (el) {
+      el.textContent = styles.getPropertyValue(el.getAttribute('data-ds-token-value')).trim();
+    });
+  })();
+</script>

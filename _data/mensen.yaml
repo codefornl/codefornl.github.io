@@ -6,6 +6,7 @@
   groups: []
 
 - name: Ivonne Jansen - Dings
+  accent: highlight
   organisation: bestuur
   function:
     nl: algemeen bestuurslid
@@ -15,14 +16,17 @@
   linkedin: https://www.linkedin.com/in/ivonnejansendings/
   groups: [board,ai-met-impact]
   ai_sort: 5
+  board_sort: 3
 
 - name: Anna Alberts
+  accent: primary
   organisation:
   img: /img/bestuur/anna.png
   linkedin: https://www.linkedin.com/in/annaalberts/
   groups: []
 
 - name: Johan Groenen
+  accent: secondary
   organisation: bestuur
   function:
     nl: voorzitter
@@ -36,8 +40,10 @@
   groups: [board,ibestuur,ai-met-impact]
   ai_sort: 6
   ibestuur_sort: 2
+  board_sort: 1
 
 - name: Edo Plantinga
+  accent: primary
   organisation:
   img: /img/bestuur/edo.png
   linkedin: https://www.linkedin.com/in/edoplantinga/
@@ -45,6 +51,7 @@
   ibestuur_sort: 1
 
 - name: Sander van der Waal
+  accent: grey
   organisation: bestuur
   function:
     nl: penningmeester
@@ -53,8 +60,10 @@
   img: /img/bestuur/sander.png
   linkedin: https://www.linkedin.com/in/sandervanderwaal/
   groups: [board]
+  board_sort: 2
   
 - name: Frank Verschoor
+  accent: grey
   organisation: 
   img: /img/bestuur/frank.png
   linkedin: https://www.linkedin.com/in/frankverschoor/

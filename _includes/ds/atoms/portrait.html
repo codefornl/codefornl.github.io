@@ -1,0 +1,49 @@
+{% comment %}
+  Atom: portrait — portret van een (bestuurs)lid in Code for NL-posterstijl:
+  ÉÉN kleur op een transparante achtergrond, vierkant (zoals img/bestuur/, 544×544).
+  Voor de eregalerij (twee kleuren, staand) is er ds/atoms/hero-portrait.html.
+
+  {% include ds/atoms/portrait.html src="/img/bestuur/johan.png" alt="Johan Groenen" accent="secondary" %}
+  {% include ds/atoms/portrait.html src="/img/johan.jpg" alt="Johan Groenen" accent="secondary" generate="true" %}
+  {% include ds/atoms/portrait.html alt="Anna Alberts" accent="primary" %}
+
+  src       afbeelding; zonder src tonen we de initialen uit alt. Ook een volledige URL, bijv. van
+            Wikimedia Commons (die staat CORS toe, dus generate werkt ook dan)
+  alt       naam van de persoon
+  accent    primary | highlight | secondary | grey   (de ene kleur, en de balk eronder).
+            Ook een kant-en-klaar portret krijgt deze kleur: een script kleurt het om, ongeacht
+            in welke kleur het gemaakt is. Elke class of style die --ds-portrait-accent zet, werkt.
+  second    tweede kleur, alleen met tones="2": primary | highlight | secondary | grey | white | green-dark
+  combo     een vaste combinatie uit _data/portretcombinaties.yml (standaard, groen, groen-wit,
+            oranje-wit, rood-wit, rood-oranje, groen-oranje). De combinatie gaat voor losse
+            parameters; bij "standaard" (of zonder combo) gelden accent enz.
+  background  kleur van het vak: primary | highlight | secondary | green-dark | grey | white
+            (standaard gedempt grijs). accent kan daarnaast ook white of green-dark zijn.
+  tones     "2" (alleen met generate): de donkerste delen van de foto krijgen een tweede kleur
+            (second, standaard grey). Welke vlakken dat zijn, bepaalt dan de helderheid.
+  plain     "true": zonder vak en zonder balk eronder (alleen het portret)
+  light     drempel voor generate: 0–100 (standaard 50; lager = minder kleur) of "auto"
+  recolor   "false": laat een kant-en-klaar portret in zijn eigen kleuren.
+  generate  "true": maak van een gewone foto live een portret in één kleur (canvas-script; zonder JavaScript een SVG-filter).
+            Altijd vierkant (midden van de foto), gecentreerd in het vak met ruimte eromheen.
+{% endcomment %}
+{%- assign ds_combo = nil -%}
+{%- if include.combo %}{% assign ds_combo = site.data.portretcombinaties | where: "name", include.combo | first %}{% endif -%}
+{%- assign ds_accent = ds_combo.accent | default: include.accent | default: "secondary" -%}
+{%- assign ds_background = ds_combo.background | default: include.background -%}
+{%- assign ds_tones = ds_combo.tones | default: include.tones | append: "" -%}
+{%- assign ds_second_in = ds_combo.second | default: include.second -%}
+{%- assign ds_parts = include.alt | split: " " -%}
+{%- assign ds_recolor = false -%}
+{%- if include.src and include.generate == nil and include.recolor != "false" %}{% assign ds_recolor = true %}{% endif -%}
+{%- if include.src and ds_portrait_filters_done != true -%}
+{%- assign ds_portrait_filters_done = true -%}
+{% include ds/atoms/portrait-filters.html %}
+{%- endif %}
+<span class="ds-portrait ds-portrait--{{ ds_accent }}{% if include.plain %} ds-portrait--plain{% endif %}{% if ds_background %} ds-portrait--bg-{{ ds_background }}{% endif %}{% if include.generate %} ds-portrait--generated{% endif %}{% if ds_recolor %} ds-portrait--recolor{% endif %}{% if ds_second_in %} ds-portrait--second-{{ ds_second_in }}{% endif %}{% if ds_tones == "2" %} ds-portrait--tones-2{% endif %}"{% if include.light %} data-light="{{ include.light }}"{% endif %}>
+  {%- if include.src -%}
+  <img src="{{ include.src }}" alt="Portret van {{ include.alt }}" loading="lazy"{% if include.src contains "://" %} crossorigin="anonymous"{% endif %}>
+  {%- else -%}
+  <span class="ds-portrait__initials" aria-hidden="true">{{ ds_parts.first | slice: 0 }}{% if ds_parts.size > 1 %}{{ ds_parts.last | slice: 0 }}{% endif %}</span>
+  {%- endif -%}
+</span>

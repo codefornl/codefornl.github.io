@@ -1,0 +1,27 @@
+/* Showcase: kop + grote afbeelding als link */
+.ds-showcase {
+    margin: 0;
+    padding: var(--cfnl-space-6) 0;
+}
+
+.ds-showcase__title { margin: 0 0 var(--cfnl-space-4); }
+
+.ds-showcase__text {
+    margin: 0 0 var(--cfnl-space-4);
+    color: var(--cfnl-color-text-muted);
+}
+
+.ds-showcase__media {
+    display: block;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+a.ds-showcase__media:hover,
+a.ds-showcase__media:focus-visible {
+    outline: 4px solid var(--cfnl-color-highlight);
+}

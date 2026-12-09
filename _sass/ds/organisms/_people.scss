@@ -1,0 +1,16 @@
+.ds-people {
+    margin: 0;
+    padding: var(--cfnl-space-6) 0;
+}
+
+.ds-people__title { margin: 0 0 var(--cfnl-space-4); }
+
+.ds-people__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--cfnl-space-5) var(--cfnl-space-4);
+}
+
+.ds-people--compact .ds-people__list {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}

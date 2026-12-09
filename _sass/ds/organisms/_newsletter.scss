@@ -1,0 +1,90 @@
+/*
+ * Nieuwsbrief: aanmelden voor updates. Gecentreerd blok op een lichtgrijs vlak, haakse velden,
+ * de ds-knop als verzendknop. Overschrijft de globale form-regels van de site (_base.scss).
+ */
+.ds-newsletter {
+    margin: 60px 0;
+    padding: var(--cfnl-space-6) var(--cfnl-space-3);
+    background: var(--cfnl-color-surface-muted);
+    text-align: center;
+}
+
+.ds-newsletter--plain { background: none; }
+
+.ds-newsletter__inner {
+    max-width: 40em;
+    margin: 0 auto;
+}
+
+.ds-newsletter__title { margin: 0; text-align: center; }
+
+.ds-newsletter__intro {
+    margin: var(--cfnl-space-3) 0 0;
+    color: var(--cfnl-color-text);
+}
+
+/* E-mail over de volle breedte, voor- en achternaam naast elkaar, knop eronder */
+.ds-newsletter__form {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--cfnl-space-3);
+    margin-top: var(--cfnl-space-4);
+    text-align: left;
+
+    @media (max-width: 480px) { grid-template-columns: 1fr; }
+}
+
+.ds-newsletter__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cfnl-space-1);
+
+    label {
+        font-family: var(--cfnl-font-body);
+        font-size: var(--cfnl-font-size-s);
+        font-weight: 700;
+        color: var(--cfnl-color-text);
+    }
+
+    abbr { text-decoration: none; color: var(--cfnl-color-primary); }
+}
+
+.ds-newsletter__field--email,
+.ds-newsletter__actions { grid-column: 1 / -1; }
+
+.ds-newsletter__input {
+    flex: none;
+    width: 100%;
+    margin: 0;
+    padding: 0.7em 0.8em;
+    box-sizing: border-box;
+    border: 2px solid var(--cfnl-color-border);
+    border-radius: var(--cfnl-radius);
+    background: var(--cfnl-color-white);
+    font-family: var(--cfnl-font-body);
+    font-size: var(--cfnl-font-size-base);
+    color: var(--cfnl-color-text);
+
+    &:focus-visible {
+        outline: 3px solid var(--cfnl-color-secondary);
+        outline-offset: 0;
+        border-color: var(--cfnl-color-text);
+    }
+
+    /* rood pas als de bezoeker iets fout heeft ingevuld of verstuurd */
+    &:user-invalid { border-color: var(--cfnl-color-primary); }
+}
+
+.ds-newsletter__actions {
+    text-align: center;
+
+    .ds-button { margin: var(--cfnl-space-2) 0 0; flex: none; }
+}
+
+/* Honeypot voor spambots: buiten beeld */
+.ds-newsletter__trap {
+    position: absolute;
+    left: -9999px;
+    top: -9999px;
+}

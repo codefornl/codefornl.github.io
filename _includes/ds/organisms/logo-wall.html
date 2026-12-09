@@ -1,0 +1,29 @@
+{% comment %}
+  Organism: logo-wall = titel + intro + rij logo-tegels (sponsoren, partners, Cloud for NL)
+  {% include ds/organisms/logo-wall.html title="Sponsoren" items=site.data.sponsors %}
+  {% include ds/organisms/logo-wall.html title="Cloud for NL" intro="Digitale voorzieningen voor #publictech in Nederland." items=site.data.cloud %}
+  captions="false": zonder bijschriften
+  more_title/more_items/more_captions: een tweede rij in dezelfde sectie, bijv. "Aangeboden door:"
+  zoals "Aangeboden door:"
+  align="left": links uitgelijnd (standaard gecentreerd, zoals de homepage)
+{% endcomment %}
+<section class="ds-logo-wall{% unless include.align == "left" %} ds-section--center{% endunless %}{% if include.size == "s" %} ds-logo-wall--s{% endif %}">
+  <div class="ds-container">
+    {%- if include.eyebrow %}{% include ds/atoms/eyebrow.html text=include.eyebrow %}{% endif %}
+    {%- if include.title %}{% if include.size == "s" %}<h3 class="ds-logo-wall__title">{{ include.title }}</h3>{% else %}<h2 class="ds-logo-wall__title">{{ include.title }}</h2>{% endif %}{% endif %}
+    {%- if include.intro %}<p class="ds-logo-wall__intro">{{ include.intro }}</p>{% endif %}
+    <div class="ds-logo-wall__list">
+      {%- for item in include.items %}
+      {% include ds/molecules/logo-tile.html item=item captions=include.captions %}
+      {%- endfor %}
+    </div>
+    {%- if include.more_items %}
+    {%- if include.more_title %}<h3 class="ds-logo-wall__more-title">{{ include.more_title }}</h3>{% endif %}
+    <div class="ds-logo-wall__list">
+      {%- for item in include.more_items %}
+      {% include ds/molecules/logo-tile.html item=item captions=include.more_captions %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>

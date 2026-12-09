@@ -1,0 +1,50 @@
+/*
+ * Design tokens — Code for NL
+ * Afgeleid van _variables.scss en beschikbaar als CSS custom properties,
+ * zodat ze in elke pagina (ook inline styles en losse CSS) bruikbaar zijn.
+ * Documentatie: /design-system/
+ */
+:root {
+    /* Kleuren: palet */
+    --cfnl-color-red: #{$color1};
+    --cfnl-color-orange: #{$color2};
+    --cfnl-color-green: #{$color3};
+    --cfnl-color-grey: #{$color4};
+    --cfnl-color-white: #{$color5};
+    --cfnl-color-black: #000;
+
+    /* Kleuren: rollen */
+    --cfnl-color-primary: #{$primary-color};
+    --cfnl-color-secondary: #{$secondary-color};
+    --cfnl-color-highlight: #{$highlight-color};
+    --cfnl-color-green-dark: #3F8B6A; /* = darken($color3, 20%), zoals .action-box */
+    --cfnl-color-text: #{$text-dark};
+    --cfnl-color-text-muted: #{$color4};
+    --cfnl-color-text-inverse: #{$text-light};
+    --cfnl-color-border: #{$border-color};
+    --cfnl-color-surface: #{$color5};
+    --cfnl-color-surface-muted: #f5f5f4;
+
+    /* Typografie */
+    --cfnl-font-body: #{$font};
+    --cfnl-font-heading: #{$header-font};
+    --cfnl-font-size-base: 16px;
+    --cfnl-font-size-s: 14px;
+    --cfnl-font-size-m: #{$font-size-medium};
+    --cfnl-font-size-l: #{$font-size-large};
+    --cfnl-font-size-xl: #{$font-size-huge};
+    --cfnl-line-height: 1.4;
+
+    /* Ruimte */
+    --cfnl-space-1: 4px;
+    --cfnl-space-2: 8px;
+    --cfnl-space-3: 16px;
+    --cfnl-space-4: 24px;
+    --cfnl-space-5: 40px;
+    --cfnl-space-6: 64px;
+
+    /* Vorm */
+    --cfnl-radius: 0; /* bewust: geen ronde hoeken, alles 90 graden */
+    --cfnl-shadow: 0 3px 2px #{$border-color};
+    --cfnl-content-width: 960px;
+}

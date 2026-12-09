@@ -1,0 +1,33 @@
+/* Eregalerij: één rij verzamelkaarten (hero-card), van links naar rechts.
+ * Past de rij niet, dan scroll of veeg je; de kaarten rasten in. Geen pijlen, geen animaties. */
+.ds-hall-of-fame {
+    .ds-lead { margin: var(--cfnl-space-3) auto 0; max-width: 40em; }
+}
+
+/* De rij loopt door tot de rand van het scherm (over de padding van de container heen), maar de
+   eerste en laatste kaart lijnen uit met de inhoud. Past alles, dan staat de rij in het midden.
+   Scrollbalk verborgen. */
+.ds-hall-of-fame__portraits {
+    display: flex;
+    justify-content: safe center;
+    gap: var(--cfnl-space-3);
+    margin: var(--cfnl-space-4) calc(-1 * var(--cfnl-space-3)) 0;
+    padding: var(--cfnl-space-2) var(--cfnl-space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--cfnl-space-3);
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+}
+
+/* Kaartbreedte: op een klein scherm groot (ongeveer driekwart van de breedte, de volgende kaart
+   steekt rechts uit), op een groot scherm 220px */
+.ds-hall-of-fame__item {
+    flex: none;
+    width: 220px;
+    scroll-snap-align: start;
+
+    @media (max-width: 600px) {
+        width: min(72vw, 320px);
+    }
+}

@@ -1,0 +1,11 @@
+{% comment %}
+  Molecule: callout = titel + tekst, voor opvallende mededelingen
+  {% include ds/molecules/callout.html title="Let op" text="Tekst, <a href='#'>met HTML</a>" variant="highlight" %}
+  variant: (leeg = groen) | highlight | primary
+{% endcomment %}
+<aside class="ds-callout{% if include.variant %} ds-callout--{{ include.variant }}{% endif %}">
+  {%- if include.title %}
+  <h4 class="ds-callout__title">{{ include.title }}</h4>
+  {%- endif %}
+  <p>{{ include.text }}</p>
+</aside>

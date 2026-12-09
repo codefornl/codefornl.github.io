@@ -1,0 +1,23 @@
+{% comment %}
+  Organism: manifesto = oranje vlak met titel en principes (Code Fellow Manifest)
+  {% include ds/organisms/manifesto.html %}                         (uit _data/principles.json)
+  {% include ds/organisms/manifesto.html variant="primary" details="true" %}
+  variant: (leeg = highlight/oranje) | primary | secondary
+  details="true": toon ook de toelichting per principe (als die er in de gekozen taal is)
+  align="left": links uitgelijnd (standaard gecentreerd, zoals de homepage)
+{% endcomment %}
+{%- assign ds_lang = include.lang | default: page.lang | default: "nl" -%}
+{%- assign ds_data = include.data | default: site.data.principles -%}
+{%- assign ds_title = include.title | default: ds_data.title[ds_lang] -%}
+<section class="ds-manifesto{% if include.variant %} ds-manifesto--{{ include.variant }}{% endif %}{% unless include.align == "left" %} ds-section--center{% endunless %}">
+  <div class="ds-container">
+    <h2 class="ds-manifesto__title">{{ ds_title }}</h2>
+    <ol class="ds-manifesto__list">
+      {%- for principle in ds_data.principles %}
+      {%- assign ds_p = principle[ds_lang] | default: principle.nl -%}
+      {%- if include.details %}{% assign ds_text = ds_p.description %}{% else %}{% assign ds_text = nil %}{% endif %}
+      {% include ds/molecules/principle.html title=ds_p.title text=ds_text %}
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

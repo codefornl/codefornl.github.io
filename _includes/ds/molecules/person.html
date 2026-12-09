@@ -1,0 +1,31 @@
+{% comment %}
+  Molecule: person = portret (atom) + naam + functie + e-mail + sociale links (bestuurslid, vrijwilliger)
+  {% assign johan = site.data.mensen | where: "name", "Johan Groenen" | first %}
+  {% include ds/molecules/person.html person=johan %}
+  Velden (zoals _data/mensen.yaml): name, img (generate: true als img een gewone foto is), accent, function.nl/en, email, linkedin, mastodon, github, website
+{% endcomment %}
+{%- assign p = include.person -%}
+{%- assign ds_lang = include.lang | default: page.lang | default: "nl" -%}
+{%- assign ds_function = p.function[ds_lang] | default: p.function.nl -%}
+<article class="ds-person{% if include.variant == "compact" %} ds-person--compact{% endif %}">
+  {%- if include.variant == "compact" %}
+  {% include ds/atoms/portrait.html src=p.img alt=p.name accent=p.accent combo=p.combo generate=p.generate plain="true" %}
+  {%- else %}
+  {% include ds/atoms/portrait.html src=p.img alt=p.name accent=p.accent combo=p.combo generate=p.generate %}
+  {%- endif %}
+  <h3 class="ds-person__name">{{ p.name }}</h3>
+  {%- if ds_function %}
+  <p class="ds-person__function">{{ ds_function }}</p>
+  {%- endif %}
+  {%- if p.email %}
+  <a class="ds-person__email" href="mailto:{{ p.email }}">{{ p.email }}</a>
+  {%- endif %}
+  {%- if p.linkedin or p.mastodon or p.github or p.website %}
+  <ul class="ds-person__links">
+    {%- if p.linkedin %}<li><a href="{{ p.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
+    {%- if p.mastodon %}<li><a href="{{ p.mastodon }}" rel="me noopener">Mastodon</a></li>{% endif %}
+    {%- if p.github %}<li><a href="{{ p.github }}" rel="noopener">GitHub</a></li>{% endif %}
+    {%- if p.website %}<li><a href="{{ p.website }}" rel="noopener">Website</a></li>{% endif %}
+  </ul>
+  {%- endif %}
+</article>

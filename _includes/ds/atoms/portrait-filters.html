@@ -1,0 +1,259 @@
+{% comment %}
+  Hulpbestand voor de atoms portrait en hero-portrait: de SVG-filters waarmee generate="true"
+  van een gewone foto live een posterportret maakt. Wordt automatisch één keer per pagina ingevoegd.
+
+  Werking: eerst op wit leggen (lege/transparante delen worden zo transparant in plaats van grijs),
+  dan vervagen (gladde vlakken), dan helderheid → vaste kleuren:
+    portrait       (leden, één kleur):    helderheid < light → accent, anders transparant
+    hero-portrait  (eregalerij): live alleen de accentkleur; welke losse vlakken grijs worden is een
+                   ontwerpkeuze per portret; zo'n portret maak je met de hand (zie img/heroins/)
+
+  Gekalibreerd op de handgemaakte portretten (dec 2026):
+    light 50  beste overlap met img/bestuur/johan.png en ivonne.png
+    vervaging relatief aan de afbeelding (objectBoundingBox): licht glad, met scherpe vlakken.
+      Gekozen door vergelijking met de handgemaakte portretten; abstracter (ruis weghalen,
+      vectoriseren) maakte het niet beter.
+{% endcomment %}
+{%- assign ds_light = 50 -%}
+{%- assign ds_grey_rgb = "0.467 0.471 0.463" | split: " " -%}
+{%- assign ds_sets = "portrait:0:0.0034 0.0034:primary,highlight,secondary,grey|hero-portrait:0:0.0034 0.0034:primary,highlight,secondary" | split: "|" -%}
+{%- assign ds_rgbs = "primary:0.875 0.333 0.192|highlight:0.922 0.549 0.227|secondary:0.443 0.749 0.616|grey:0.467 0.471 0.463" | split: "|" -%}
+<svg class="ds-portrait-filters" width="0" height="0" aria-hidden="true" focusable="false">
+  {%- for set in ds_sets %}
+  {%- assign ds_set = set | split: ":" %}
+  {%- assign ds_set_dark = ds_set[1] | plus: 0 %}
+  {%- assign ds_set_accents = ds_set[3] | split: "," %}
+  {%- for acc in ds_set_accents %}
+  {%- for pair in ds_rgbs %}{% assign ds_p = pair | split: ":" %}{% if ds_p[0] == acc %}{% assign ds_rgb = ds_p[1] | split: " " %}{% endif %}{% endfor %}
+  {%- assign ds_r = "" %}{% assign ds_g = "" %}{% assign ds_b = "" %}{% assign ds_al = "" %}
+  {%- for i in (0..99) %}
+    {%- if i < ds_set_dark %}{% assign ds_r = ds_r | append: " " | append: ds_grey_rgb[0] %}{% assign ds_g = ds_g | append: " " | append: ds_grey_rgb[1] %}{% assign ds_b = ds_b | append: " " | append: ds_grey_rgb[2] %}{% assign ds_al = ds_al | append: " 1" %}
+    {%- elsif i < ds_light %}{% assign ds_r = ds_r | append: " " | append: ds_rgb[0] %}{% assign ds_g = ds_g | append: " " | append: ds_rgb[1] %}{% assign ds_b = ds_b | append: " " | append: ds_rgb[2] %}{% assign ds_al = ds_al | append: " 1" %}
+    {%- else %}{% assign ds_r = ds_r | append: " 0" %}{% assign ds_g = ds_g | append: " 0" %}{% assign ds_b = ds_b | append: " 0" %}{% assign ds_al = ds_al | append: " 0" %}{% endif %}
+  {%- endfor %}
+  <filter id="ds-{{ ds_set[0] }}-{{ acc }}" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+    <feFlood flood-color="#fff" result="ds-white"/>
+    <feComposite in="SourceGraphic" in2="ds-white" operator="over"/>
+    <feGaussianBlur stdDeviation="{{ ds_set[2] }}" edgeMode="duplicate"/>
+    <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0"/>
+    <feComponentTransfer>
+      <feFuncR type="discrete" tableValues="{{ ds_r | strip }}"/>
+      <feFuncG type="discrete" tableValues="{{ ds_g | strip }}"/>
+      <feFuncB type="discrete" tableValues="{{ ds_b | strip }}"/>
+      <feFuncA type="discrete" tableValues="{{ ds_al | strip }}"/>
+    </feComponentTransfer>
+  </filter>
+  {%- endfor %}
+  {%- endfor %}
+</svg>
+{% comment %}
+  Hetzelfde algoritme, maar dan gevectoriseerd (contouren als gladde curves, zoals de handgemaakte
+  portretten) als SVG in een base64 data-URL gezet: een echte vector (sRGB), herbruikbaar elders. Chrome op
+  een P3-scherm kleurbeheert de uitvoer van SVG-filters niet, waardoor die feller is dan de accentbalk.
+  Het SVG-filter hierboven blijft de terugval zonder JavaScript (of bij afbeeldingen van een ander domein).
+{% endcomment %}
+<script>
+(function () {
+  var LIGHT = {{ ds_light }} / 100, DARK = 0.25, MAX = 600;
+  var BLUR = { "ds-portrait": [0.0034, 0.0034], "ds-hero-portrait": [0.0034, 0.0034] };
+
+  function accentOf(box, name) {
+    var probe = document.createElement("span");
+    probe.style.color = "var(" + (name || "--ds-portrait-accent") + ")";
+    box.appendChild(probe);
+    var m = getComputedStyle(probe).color.match(/[\d.]+/g);
+    box.removeChild(probe);
+    return [+m[0], +m[1], +m[2]];
+  }
+
+  /* 3× boxblur ≈ gaussisch met deze sigma, horizontaal of verticaal */
+  function blur(src, w, h, sigma, horizontal) {
+    var r = Math.round((Math.sqrt(4 * sigma * sigma + 1) - 1) / 2);
+    if (r < 1) return src;
+    var a = src, b = new Float32Array(src.length), n = horizontal ? w : h, lines = horizontal ? h : w;
+    for (var pass = 0; pass < 3; pass++) {
+      for (var l = 0; l < lines; l++) {
+        var at = function (i) { i = i < 0 ? 0 : i >= n ? n - 1 : i; return horizontal ? l * w + i : i * w + l; };
+        var sum = 0;
+        for (var i = -r; i <= r; i++) sum += a[at(i)];
+        for (var i = 0; i < n; i++) {
+          b[at(i)] = sum / (2 * r + 1);
+          sum += a[at(i + r + 1)] - a[at(i - r)];
+        }
+      }
+      var t = a === src ? new Float32Array(src.length) : a; a = b; b = t;
+    }
+    return a;
+  }
+
+  /* Marching squares op het helderheidsveld: gesloten contouren rond alles donkerder dan t.
+     Het veld krijgt een lichte rand, zodat elke contour sluit. Punten liggen tussen de pixels in
+     (lineair geïnterpoleerd), dus geen trapjes. */
+  function contours(f, w, h, t) {
+    var W = w + 2, H = h + 2, v = new Float32Array(W * H).fill(1);
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) v[(y + 1) * W + x + 1] = f[y * w + x];
+    var segA = [], segB = [], adj = new Int32Array(W * H * 4).fill(-1);
+    function link(e, s) { if (adj[2 * e] < 0) adj[2 * e] = s; else adj[2 * e + 1] = s; }
+    function seg(a, b) { var s = segA.length; segA.push(a); segB.push(b); link(a, s); link(b, s); }
+    for (var y = 0; y < H - 1; y++) for (var x = 0; x < W - 1; x++) {
+      var i = y * W + x, tl = v[i], tr = v[i + 1], br = v[i + W + 1], bl = v[i + W];
+      var c = (tl < t ? 8 : 0) | (tr < t ? 4 : 0) | (br < t ? 2 : 0) | (bl < t ? 1 : 0);
+      if (c === 0 || c === 15) continue;
+      var T = 2 * i, B = 2 * (i + W), L = 2 * i + 1, R = 2 * (i + 1) + 1;
+      var mid = (tl + tr + br + bl) / 4 < t;
+      switch (c) {
+        case 1: case 14: seg(L, B); break;
+        case 2: case 13: seg(B, R); break;
+        case 3: case 12: seg(L, R); break;
+        case 4: case 11: seg(T, R); break;
+        case 6: case 9: seg(T, B); break;
+        case 7: case 8: seg(L, T); break;
+        case 5: if (mid) { seg(L, T); seg(B, R); } else { seg(T, R); seg(L, B); } break;
+        case 10: if (mid) { seg(T, R); seg(L, B); } else { seg(L, T); seg(B, R); } break;
+      }
+    }
+    function point(e, out) {
+      var i = e >> 1, x = i % W, y = (i - x) / W, a = v[i], b = (e & 1) ? v[i + W] : v[i + 1];
+      var r = (t - a) / (b - a);
+      if (e & 1) out.push(x - 1, y - 1 + r); else out.push(x - 1 + r, y - 1);
+    }
+    var used = new Uint8Array(segA.length), loops = [];
+    for (var s0 = 0; s0 < segA.length; s0++) {
+      if (used[s0]) continue;
+      var pts = [], s = s0, e = segA[s0], start = e;
+      while (true) {
+        used[s] = 1; point(e, pts);
+        e = segA[s] === e ? segB[s] : segA[s];
+        if (e === start) break;
+        var next = adj[2 * e] === s ? adj[2 * e + 1] : adj[2 * e];
+        if (next < 0 || used[next]) break;
+        s = next;
+      }
+      loops.push(pts);
+    }
+    return loops;
+  }
+
+  function otsu(lum) {
+    var hist = new Float64Array(256), n = lum.length, sum = 0;
+    for (var i = 0; i < n; i++) hist[Math.min(255, lum[i] * 255 | 0)]++;
+    for (var t = 0; t < 256; t++) sum += t * hist[t];
+    var wB = 0, sumB = 0, best = 0, at = 128;
+    for (var t = 0; t < 256; t++) {
+      wB += hist[t]; if (!wB) continue;
+      var wF = n - wB; if (!wF) break;
+      sumB += t * hist[t];
+      var mB = sumB / wB, mF = (sum - sumB) / wF, between = wB * wF * (mB - mF) * (mB - mF);
+      if (between > best) { best = between; at = t; }
+    }
+    return (at + 0.5) / 255;
+  }
+
+  function render(img) {
+    if (img.dataset.dsGenerated) return;
+    var box = img.parentNode, set = box.classList.contains("ds-hero-portrait") ? "ds-hero-portrait" : "ds-portrait";
+    /* standaard vierkant: het midden van de foto */
+    var side = Math.min(img.naturalWidth, img.naturalHeight);
+    var sx = (img.naturalWidth - side) / 2, sy = (img.naturalHeight - side) / 2;
+    var w = Math.round(Math.min(side, MAX)), h = w;
+    if (!w || !h) return;
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, sx, sy, side, side, 0, 0, w, h);
+    var data;
+    try { data = ctx.getImageData(0, 0, w, h); } catch (e) { return; } /* ander domein: SVG-filter blijft */
+    var px = data.data, lum = new Float32Array(w * h);
+    for (var i = 0; i < lum.length; i++) {
+      lum[i] = (0.2126 * px[4 * i] + 0.7152 * px[4 * i + 1] + 0.0722 * px[4 * i + 2]) / 255;
+    }
+    lum = blur(lum, w, h, BLUR[set][0] * w, true);
+    lum = blur(lum, w, h, BLUR[set][1] * h, false);
+    /* Drempel: standaard LIGHT; per portret data-light (0–100) of "auto" (Otsu: de drempel die
+       licht en donker in deze foto het best scheidt) */
+    var light = LIGHT, dl = box.dataset.light;
+    if (dl === "auto") light = otsu(lum);
+    else if (dl) light = +dl / 100;
+    var dark = light * DARK / LIGHT;
+    /* Vectoriseren: de rand (helderheid = LIGHT) als gesloten contouren, met subpixel-precisie.
+       Met tones="2" (class --tones-2) ook een tweede, donkerdere rand (DARK) in de tweede kleur. */
+    var f = function (v) { return Math.round(v * 10) / 10; };
+    function pathData(loops) {
+      var d = "";
+      loops.forEach(function (pts) {
+        var n = pts.length / 2;
+        if (n < 3) return;
+        /* vloeiend: kwadratische curves door de middens, de punten zelf als controlepunt */
+        var mx = function (i) { i %= n; return f((pts[2 * i] + pts[2 * ((i + 1) % n)]) / 2); };
+        var my = function (i) { i %= n; return f((pts[2 * i + 1] + pts[2 * ((i + 1) % n) + 1]) / 2); };
+        d += "M" + mx(0) + " " + my(0);
+        for (var i = 1; i <= n; i++) d += "Q" + f(pts[2 * (i % n)]) + " " + f(pts[2 * (i % n) + 1]) + " " + mx(i) + " " + my(i);
+        d += "Z";
+      });
+      return d;
+    }
+    var hex = function (rgb) { return "#" + rgb.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join(""); };
+    /* Als SVG (echte vector, base64 data-URL): herbruikbaar elders, scherp op elke grootte */
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '">' +
+      '<path fill="' + hex(accentOf(box)) + '" fill-rule="evenodd" d="' + pathData(contours(lum, w, h, light)) + '"/>';
+    if (box.className.indexOf("--tones-2") > -1) {
+      svg += '<path fill="' + hex(accentOf(box, "--ds-portrait-second")) + '" fill-rule="evenodd" d="' + pathData(contours(lum, w, h, dark)) + '"/>';
+    }
+    svg += "</svg>";
+    img.dataset.dsGenerated = "true";
+    img.src = "data:image/svg+xml;base64," + btoa(svg);
+  }
+
+  /* Kant-en-klaar portret omkleuren. Die zijn vlak (1 of 2 kleuren) op wit of transparant.
+     Per pixel: hoeveel "inkt" (afstand tot wit) en hoe verzadigd. Verzadigd = de hoofdkleur,
+     onverzadigd = de losse vlakken (hero). Leden: alles is de hoofdkleur. De zachte randen blijven,
+     als transparantie. */
+  function recolor(img) {
+    if (img.dataset.dsGenerated) return;
+    var box = img.parentNode, hero = box.classList.contains("ds-hero-portrait");
+    var w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) return;
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var ctx = c.getContext("2d", { willReadFrequently: true });
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0);
+    var data;
+    try { data = ctx.getImageData(0, 0, w, h); } catch (e) { return; } /* ander domein: origineel blijft */
+    var px = data.data, n = w * h, ink = new Float32Array(n), cls = new Uint8Array(n);
+    var hist = [new Uint32Array(256), new Uint32Array(256)];
+    for (var i = 0; i < n; i++) {
+      var r = px[4 * i], g = px[4 * i + 1], b = px[4 * i + 2];
+      var lo = Math.min(r, g, b), hi = Math.max(r, g, b);
+      ink[i] = 255 - lo;
+      cls[i] = hero && ink[i] > 8 && (hi - lo) / ink[i] < 0.2 ? 1 : 0; /* 1 = onverzadigd: tweede kleur */
+      if (ink[i] > 40) hist[cls[i]][ink[i]]++;
+    }
+    /* de volle kleur = de meest voorkomende inkt (vlakke posterkleur), niet de donkerste pixel */
+    var full = hist.map(function (hh) { var best = 0; for (var v = 41; v < 256; v++) if (hh[v] > hh[best]) best = v; return best; });
+    var cols = [accentOf(box), hero ? accentOf(box, "--ds-portrait-second") : null];
+    for (var i = 0; i < n; i++) {
+      var a = full[cls[i]] ? Math.min(1, ink[i] / full[cls[i]]) : 0, col = cols[cls[i]];
+      px[4 * i] = col[0]; px[4 * i + 1] = col[1]; px[4 * i + 2] = col[2];
+      px[4 * i + 3] = a < 0.03 ? 0 : Math.round(a * 255);
+    }
+    ctx.putImageData(data, 0, 0);
+    img.dataset.dsGenerated = "true";
+    img.src = c.toDataURL("image/png");
+  }
+
+  function init() {
+    var imgs = document.querySelectorAll(".ds-portrait--generated img, .ds-hero-portrait--generated img");
+    Array.prototype.forEach.call(imgs, function (img) {
+      if (img.complete && img.naturalWidth) render(img);
+      else img.addEventListener("load", function () { render(img); });
+    });
+    var own = document.querySelectorAll(".ds-portrait--recolor img, .ds-hero-portrait--recolor img");
+    Array.prototype.forEach.call(own, function (img) {
+      if (img.complete && img.naturalWidth) recolor(img);
+      else img.addEventListener("load", function () { recolor(img); });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>

@@ -1,0 +1,55 @@
+{% comment %}
+  Atom: hero-portrait — portret voor de eregalerij in Code for NL-posterstijl:
+  TWEE kleuren: één kleur, waarbij bepaalde losse vlakken (kleding, ogen) een tweede kleur hebben (standaard grijs),
+  transparante achtergrond, staand 340:400 (zoals img/heroins/).
+  Voor (bestuurs)leden (één kleur, vierkant) is er ds/atoms/portrait.html.
+
+  {% include ds/atoms/hero-portrait.html src="/img/heroins/at.png" alt="Audrey Tang" accent="primary" %}
+  {% include ds/atoms/hero-portrait.html src="/img/heroins/at.png" alt="Audrey Tang" accent="secondary" second="primary" %}
+  {% include ds/atoms/hero-portrait.html src="/img/foto.jpg" alt="Naam" accent="primary" generate="true" %}
+  {% include ds/atoms/hero-portrait.html alt="Tim Berners-Lee" accent="secondary" %}
+
+  src       afbeelding; zonder src tonen we de initialen uit alt. Ook een volledige URL, bijv. van
+            Wikimedia Commons (die staat CORS toe, dus generate werkt ook dan)
+  alt       naam van de persoon
+  accent    primary | highlight | secondary | grey — de hoofdkleur, en de balk eronder
+  second    primary | highlight | secondary | grey — de kleur van de losse vlakken (standaard grey)
+            Een kant-en-klaar portret wordt door een script omgekleurd naar accent + second, ongeacht
+            in welke kleuren het gemaakt is. Elke class of style die --ds-portrait-accent en
+            --ds-portrait-second zet, werkt.
+  combo     een vaste combinatie uit _data/portretcombinaties.yml (standaard, groen, groen-wit,
+            oranje-wit, rood-wit, rood-oranje, groen-oranje). De combinatie gaat voor losse
+            parameters; bij "standaard" (of zonder combo) gelden accent enz.
+  background  kleur van het vak: primary | highlight | secondary | green-dark | grey | white
+            (standaard gedempt grijs). accent kan daarnaast ook white of green-dark zijn.
+  tones     "2" (alleen met generate): de donkerste delen van de foto krijgen een tweede kleur
+            (second, standaard grey). Welke vlakken dat zijn, bepaalt dan de helderheid.
+  plain     "true": zonder vak en zonder balk eronder (alleen het portret)
+  light     drempel voor generate: 0–100 (standaard 50; lager = minder kleur) of "auto"
+  recolor   "false": laat een kant-en-klaar portret in zijn eigen kleuren.
+  generate  "true": maak van een gewone foto live een portret in de accentkleur (canvas-script; zonder JavaScript een SVG-filter).
+            Altijd vierkant (midden van de foto), gecentreerd in het vak met ruimte eromheen.
+            Wil je losse vlakken (kleding, ogen) in grijs, maak dat portret dan met de hand,
+            zoals de bestaande in img/heroins/.
+{% endcomment %}
+{%- assign ds_combo = nil -%}
+{%- if include.combo %}{% assign ds_combo = site.data.portretcombinaties | where: "name", include.combo | first %}{% endif -%}
+{%- assign ds_accent = ds_combo.accent | default: include.accent | default: "highlight" -%}
+{%- assign ds_background = ds_combo.background | default: include.background -%}
+{%- assign ds_tones = ds_combo.tones | default: include.tones | append: "" -%}
+{%- assign ds_second_in = ds_combo.second | default: include.second -%}
+{%- assign ds_parts = include.alt | split: " " -%}
+{%- assign ds_second = ds_second_in | default: "grey" -%}
+{%- assign ds_recolor = false -%}
+{%- if include.src and include.generate == nil and include.recolor != "false" %}{% assign ds_recolor = true %}{% endif -%}
+{%- if include.src and ds_portrait_filters_done != true -%}
+{%- assign ds_portrait_filters_done = true -%}
+{% include ds/atoms/portrait-filters.html %}
+{%- endif %}
+<span class="ds-hero-portrait ds-hero-portrait--{{ ds_accent }}{% if include.plain %} ds-hero-portrait--plain{% endif %}{% if ds_background %} ds-hero-portrait--bg-{{ ds_background }}{% endif %}{% if include.generate %} ds-hero-portrait--generated{% endif %}{% if ds_recolor %} ds-hero-portrait--recolor{% endif %} ds-hero-portrait--second-{{ ds_second }}{% if ds_tones == "2" %} ds-hero-portrait--tones-2{% endif %}"{% if include.light %} data-light="{{ include.light }}"{% endif %}>
+  {%- if include.src -%}
+  <img src="{{ include.src }}" alt="Portret van {{ include.alt }}" loading="lazy"{% if include.src contains "://" %} crossorigin="anonymous"{% endif %}>
+  {%- else -%}
+  <span class="ds-hero-portrait__initials" aria-hidden="true">{{ ds_parts.first | slice: 0 }}{% if ds_parts.size > 1 %}{{ ds_parts.last | slice: 0 }}{% endif %}</span>
+  {%- endif -%}
+</span>

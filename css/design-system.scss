@@ -1,0 +1,10 @@
+---
+---
+/*
+ * Losse stylesheet van het Code for NL design system (tokens + ds-componenten),
+ * voor pagina's of sites die niet de volledige style.css laden:
+ * <link rel="stylesheet" href="https://www.codefor.nl/css/design-system.css">
+ */
+@import "variables";
+@import "tokens";
+@import "ds/index";

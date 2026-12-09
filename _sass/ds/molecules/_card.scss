@@ -1,0 +1,51 @@
+.ds-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--cfnl-color-surface);
+    border: 1px solid var(--cfnl-color-border);
+    border-bottom-width: 4px;
+    border-radius: var(--cfnl-radius);
+    overflow: hidden;
+    color: var(--cfnl-color-text);
+    text-decoration: none;
+}
+
+a.ds-card:hover {
+    border-color: var(--cfnl-color-highlight);
+}
+
+.ds-card__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--cfnl-color-surface-muted);
+}
+
+.ds-card__body {
+    flex: 1;
+    padding: var(--cfnl-space-4);
+
+    p {
+        margin: var(--cfnl-space-2) 0 0;
+    }
+
+    .ds-badge {
+        margin-bottom: var(--cfnl-space-2);
+    }
+}
+
+.ds-card__title {
+    font-family: var(--cfnl-font-heading);
+    font-size: var(--cfnl-font-size-m);
+    line-height: 1.2;
+    color: var(--cfnl-color-grey);
+    margin: 0;
+}
+
+.ds-card__footer {
+    padding: 0 var(--cfnl-space-4) var(--cfnl-space-4);
+}
+
+/* In een gecentreerde sectie blijft de tekst van een kaart links */
+.ds-section--center .ds-card { text-align: left; }

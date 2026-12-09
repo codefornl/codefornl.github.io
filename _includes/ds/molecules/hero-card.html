@@ -1,0 +1,110 @@
+{% comment %}
+  Molecule: hero-card = verzamelkaart van een hero, als een voetbalplaatje. Staand 5:7 (63×88 mm),
+  kader in de accentkleur met witte binnenrand, schaalt mee met de breedte.
+
+  side="front" (standaard): nummer, merkje "CODE for NL", hero-portret in een wit fotovak op een
+                            vlak met diagonale baan, naambord met positie en jaartal
+  side="back":              citaat, label "CODE for NL", de "</" uit het logo als hartje, naam
+                            (zoals de hover-plaatjes van de homepage), en onderaan de foto-credit
+                            (credit.text + credit.link, verplicht bij CC BY)
+
+    {% include ds/molecules/hero-card.html hero=site.data.eregalerij.first number=1 total=5 %}
+    {% include ds/molecules/hero-card.html hero=site.data.eregalerij.first side="back" %}
+    {% include ds/molecules/hero-card.html hero=site.data.eregalerij.first side="both" number=1 total=5 %}
+
+  side="both": de hele kaart, die in zijn geheel omdraait: bij hover (alleen met een muis), of met
+              tik/klik of Enter/spatie heen en weer; tik je een andere kaart, dan draait de vorige terug
+
+  Uit de hero (_data/eregalerij.yml): name, image (+ generate, light), combo, accent, position,
+  since of years, quote.
+  Kleuren uit de combinatie (_data/portretcombinaties.yml), zodat elke kaart anders is:
+    rand + achterkant  accent van de combinatie (anders de accent van de hero)
+    fotovak            background van de combinatie (standaard wit)
+    accentvlakken      second, anders background (als die niet wit is), anders wit: het logoblok
+                       en de "</" op de achterkant
+{% endcomment %}
+{%- assign h = include.hero -%}
+{%- assign ds_side = include.side | default: "front" -%}
+{%- if ds_side == "both" -%}
+<span class="ds-hero-card-flip" tabindex="0" aria-label="Verzamelkaart {{ h.name }}: hover, focus of tik om om te draaien">
+  <span class="ds-hero-card-flip__inner">
+    <span class="ds-hero-card-flip__side ds-hero-card-flip__side--front">{% include ds/molecules/hero-card.html hero=h side="front" number=include.number total=include.total %}</span>
+    <span class="ds-hero-card-flip__side ds-hero-card-flip__side--back">{% include ds/molecules/hero-card.html hero=h side="back" %}</span>
+  </span>
+</span>
+{%- unless ds_hero_card_flip_script_done %}
+{%- assign ds_hero_card_flip_script_done = true %}
+<script>
+/* Hero-kaart omdraaien: tik/klik of Enter/spatie wisselt de kant; een tik op een andere kaart draait
+   de vorige terug. Met een muis draait hover al (CSS), daar doet klikken niets. Links op de
+   achterkant werken gewoon. */
+(function () {
+  var mouse = window.matchMedia("(hover: hover)");
+  function cards() { return document.querySelectorAll(".ds-hero-card-flip.is-flipped"); }
+  function toggle(card) {
+    var on = !card.classList.contains("is-flipped");
+    cards().forEach(function (c) { c.classList.remove("is-flipped"); });
+    if (on) card.classList.add("is-flipped");
+  }
+  function mark() { document.querySelectorAll(".ds-hero-card-flip").forEach(function (c) { c.setAttribute("data-ds-flip", ""); }); }
+  mark();
+  document.addEventListener("DOMContentLoaded", mark);
+  document.addEventListener("click", function (e) {
+    var card = e.target.closest(".ds-hero-card-flip");
+    if (!card) { cards().forEach(function (c) { c.classList.remove("is-flipped"); }); return; }
+    if (e.target.closest("a") || mouse.matches) return;
+    toggle(card);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var card = e.target.closest && e.target.closest(".ds-hero-card-flip");
+    if (!card || e.target !== card) return;
+    e.preventDefault();
+    toggle(card);
+  });
+})();
+</script>
+{%- endunless %}
+{%- else -%}
+{%- assign ds_combo = site.data.portretcombinaties | where: "name", h.combo | first -%}
+{%- assign ds_frame = ds_combo.accent | default: h.accent | default: "primary" -%}
+{%- assign ds_window = ds_combo.background | default: "white" -%}
+{%- if ds_combo.second -%}{%- assign ds_pop = ds_combo.second -%}
+{%- elsif ds_window != "white" -%}{%- assign ds_pop = ds_window -%}
+{%- else -%}{%- assign ds_pop = "white" -%}{%- endif -%}
+<span class="ds-hero-card ds-hero-card--{{ ds_side }} ds-hero-card--frame-{{ ds_frame }} ds-hero-card--window-{{ ds_window }} ds-hero-card--pop-{{ ds_pop }}">
+{%- if ds_side == "back" -%}
+{%- assign ds_q = h.quote | strip -%}
+{%- assign ds_last = ds_q | slice: -1 -%}
+{%- if ds_last == "." -%}{%- assign ds_n = ds_q.size | minus: 1 -%}{%- assign ds_q = ds_q | slice: 0, ds_n -%}{%- endif -%}
+  <span class="ds-hero-card__face ds-hero-card__face--back">
+    <span class="ds-hero-card__quote{% if ds_q.size > 60 %} ds-hero-card__quote--long{% endif %}">{{ ds_q }}</span>
+    <span class="ds-hero-card__label">{% include ds/atoms/logo.html part="wordmark" %}</span>
+    <span class="ds-hero-card__heart">{% include ds/atoms/logo.html part="mark" %}</span>
+    {% if h.link %}<a class="ds-hero-card__name" href="{{ h.link }}">{{ h.name }}</a>{% else %}<span class="ds-hero-card__name">{{ h.name }}</span>{% endif %}
+    {%- if h.credit %}
+    <a class="ds-hero-card__credit" href="{{ h.credit.link }}">{{ h.credit.text }}</a>
+    {%- endif %}
+  </span>
+{%- else -%}
+{%- assign ds_year = h.since | default: h.years -%}
+  <span class="ds-hero-card__face ds-hero-card__face--front">
+    <span class="ds-hero-card__top">
+      {%- if include.number %}
+      <span class="ds-hero-card__number">#{% if include.number < 10 %}0{% endif %}{{ include.number }}{% if include.total %}<small>/{% if include.total < 10 %}0{% endif %}{{ include.total }}</small>{% endif %}</span>
+      {%- endif %}
+      <span class="ds-hero-card__brand">{% include ds/atoms/logo.html %}</span>
+    </span>
+    <span class="ds-hero-card__photo">
+      {% include ds/atoms/hero-portrait.html src=h.image alt=h.name accent=h.accent second=h.second combo=h.combo generate=h.generate light=h.light plain="true" %}
+    </span>
+    <span class="ds-hero-card__plate">
+      <span class="ds-hero-card__plate-name">{{ h.name }}</span>
+      {%- if h.position or ds_year %}
+      <span class="ds-hero-card__plate-position">{{ h.position }}{% if h.position and ds_year %} · {% endif %}{{ ds_year }}</span>
+      {%- endif %}
+    </span>
+  </span>
+{%- endif -%}
+</span>
+{%- endif -%}

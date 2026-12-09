@@ -1,0 +1,36 @@
+{% comment %}
+  Organism: people = titel + raster personen, gefilterd op groep uit _data/mensen.yaml
+  {% include ds/organisms/people.html group="board" %}               (het stichtingsbestuur)
+  {% include ds/organisms/people.html group="ibestuur" title="iBestuur" %}
+  {% include ds/organisms/people.html items=page.team title="Team" %}
+  Zonder title en met group="board": "Stichtingsbestuur" / "Board".
+  Volgorde: met group gesorteerd op het veld <group>_sort (bijv. board_sort); wie dat veld niet
+  heeft komt achteraan. Met sort="ai_sort" kies je zelf het veld.
+  variant="compact": gecentreerd, kleine portretten zonder vak, zoals op de homepage
+  align="left": links uitgelijnd (standaard gecentreerd, zoals de homepage)
+{% endcomment %}
+{%- assign ds_lang = include.lang | default: page.lang | default: "nl" -%}
+{%- if include.items -%}
+  {%- assign ds_people = include.items -%}
+{%- elsif include.group -%}
+  {%- assign ds_people = site.data.mensen | where_exp: "mens", "mens.groups contains include.group" -%}
+  {%- assign ds_sort = include.sort | default: include.group | append: "_sort" | replace: "-", "_" -%}
+  {%- assign ds_people = ds_people | sort: ds_sort, "last" -%}
+{%- else -%}
+  {%- assign ds_people = site.data.mensen -%}
+{%- endif -%}
+{%- if include.title -%}
+  {%- assign ds_title = include.title -%}
+{%- elsif include.group == "board" -%}
+  {%- assign ds_title = site.data.blocks.organisation[ds_lang] -%}
+{%- endif -%}
+<section class="ds-people{% if include.variant == "compact" %} ds-people--compact{% endif %}{% unless include.align == "left" %} ds-section--center{% endunless %}">
+  <div class="ds-container">
+    {%- if ds_title %}<h2 class="ds-people__title">{{ ds_title }}</h2>{% endif %}
+    <div class="ds-people__list">
+      {%- for mens in ds_people %}
+      {% include ds/molecules/person.html person=mens lang=ds_lang variant=include.variant %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

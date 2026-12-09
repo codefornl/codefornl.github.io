@@ -1,0 +1,94 @@
+/*
+ * Banner: grote uitspraak op een gekleurd vlak, volle breedte, link rechtsonder.
+ * Zoals bovenaan de homepage (.action-box). margin/padding expliciet: overschrijft de globale
+ * section-regels van de site.
+ */
+/* Maten exact zoals .action-box op de homepage: 60px marge, vlak 20px, tekstblok 900px + 40px */
+.ds-banner {
+    margin: 60px 0;
+    padding: 20px 0;
+    background: var(--cfnl-color-green-dark);
+    color: var(--cfnl-color-text-inverse);
+}
+
+.ds-banner--primary { background: var(--cfnl-color-primary); }
+.ds-banner--highlight { background: var(--cfnl-color-highlight); }
+.ds-banner--secondary { background: var(--cfnl-color-secondary); }
+
+.ds-banner__inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 100px 155px 40px; /* breed scherm: marge boven, tekst naar het midden */
+    box-sizing: content-box;
+
+    .ds-eyebrow { color: inherit; opacity: 0.85; }
+}
+
+.ds-banner__title {
+    margin: 0;
+    overflow: visible;
+    font-family: var(--cfnl-font-heading);
+    font-size: var(--cfnl-font-size-l);
+    line-height: 1.4;
+    color: inherit;
+}
+
+.ds-banner__title--quote {
+    quotes: "\201c" "\201d";
+    &::before { content: open-quote; }
+    &::after { content: close-quote; }
+}
+
+.ds-banner__text {
+    margin: var(--cfnl-space-3) 0 0;
+    font-size: var(--cfnl-font-size-m);
+    line-height: 1.4;
+}
+
+.ds-banner__link {
+    margin: 0;
+    padding: 20px 40px 0 0;
+    line-height: normal;
+    text-align: right;
+    font-family: var(--cfnl-font-heading);
+    font-size: var(--cfnl-font-size-m);
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+    }
+    a:hover,
+    a:focus-visible {
+        color: inherit;
+        opacity: 0.8;
+    }
+}
+
+/* Breakpoints zoals .action-box op de homepage */
+@media (max-width: 1365px) {
+    .ds-banner__inner { padding: 40px; }
+}
+
+@media (max-width: 1023px) {
+    .ds-banner__inner { padding: 60px; }
+    .ds-banner__link { padding: 20px 40px 20px 20px; }
+}
+
+@media (max-width: 767px) {
+    .ds-banner { margin: 10px 0 0; }
+    .ds-banner__inner { padding: 20px; }
+    .ds-banner__link { padding: 20px 40px 0 0; }
+    .ds-banner__title { font-size: var(--cfnl-font-size-m); }
+}
+
+/* Outline-knop op een gekleurd vlak */
+.ds-button--on-color {
+    color: var(--cfnl-color-text-inverse);
+    border-color: var(--cfnl-color-text-inverse);
+
+    &:hover,
+    &:focus-visible {
+        background: var(--cfnl-color-text-inverse);
+        color: var(--cfnl-color-text);
+    }
+}

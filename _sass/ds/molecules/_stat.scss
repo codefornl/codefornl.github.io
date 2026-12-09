@@ -1,0 +1,21 @@
+/* Stat: groot getal + label */
+.ds-stat {
+    --ds-stat-accent: var(--cfnl-color-highlight);
+    text-align: center;
+}
+
+.ds-stat--primary { --ds-stat-accent: var(--cfnl-color-primary); }
+.ds-stat--highlight { --ds-stat-accent: var(--cfnl-color-highlight); }
+.ds-stat--secondary { --ds-stat-accent: var(--cfnl-color-secondary); }
+
+.ds-stat__value {
+    font-family: var(--cfnl-font-heading);
+    font-size: var(--cfnl-font-size-xl);
+    margin: 0.3em 0;
+    color: var(--ds-stat-accent);
+}
+
+.ds-stat__label {
+    line-height: 1.4em;
+    color: var(--cfnl-color-text-muted);
+}

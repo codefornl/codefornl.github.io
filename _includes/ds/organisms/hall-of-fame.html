@@ -1,0 +1,34 @@
+{% comment %}
+  Organism: eregalerij = kop + één rij verzamelkaarten (hero-card) naast elkaar, van links naar
+  rechts; past de rij niet, dan scroll of veeg je horizontaal.
+  Bij hover (muis) of tik/Enter draait een kaart om naar de achterkant.
+    {% include ds/organisms/hall-of-fame.html %}
+    {% include ds/organisms/hall-of-fame.html names="Jennifer Pahlka,Marleen Stikker,Audrey Tang" %}
+  items:  lijst heroes (standaard site.data.eregalerij); zonder image tonen we de initialen
+  names:  "Naam,Naam": welke heroes, in deze volgorde
+  title:  standaard uit _data/heroins.json ("Mensen die ons inspireren" / "People that inspired us")
+  intro:  optioneel
+{% endcomment %}
+{%- assign ds_lang = include.lang | default: page.lang | default: "nl" -%}
+{%- assign ds_items = include.items | default: site.data.eregalerij -%}
+{%- if include.names -%}
+  {%- assign ds_heroes = "" | split: "" -%}
+  {%- assign ds_names = include.names | split: "," -%}
+  {%- for n in ds_names %}{% assign ds_h = ds_items | where: "name", n | first %}{% if ds_h %}{% assign ds_heroes = ds_heroes | push: ds_h %}{% endif %}{% endfor -%}
+{%- else -%}
+  {%- assign ds_heroes = ds_items -%}
+{%- endif -%}
+{%- assign ds_title = include.title | default: site.data.heroins.title[ds_lang] -%}
+<section class="ds-hall-of-fame ds-section--center">
+  <div class="ds-container">
+    <h2>{{ ds_title }}</h2>
+    {%- if include.intro %}<p class="ds-lead">{{ include.intro }}</p>{% endif %}
+    <div class="ds-hall-of-fame__portraits">
+      {%- for hero in ds_heroes %}
+      <div class="ds-hall-of-fame__item">
+        {% include ds/molecules/hero-card.html hero=hero side="both" number=forloop.index total=ds_heroes.size %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

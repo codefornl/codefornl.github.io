@@ -1,0 +1,47 @@
+{% comment %}
+  Organism: nieuwsbrief = kop + korte tekst + aanmeldformulier voor updates (e-mail verplicht,
+  voor- en achternaam optioneel). Het formulier post naar de mailprovider; instellingen en teksten
+  uit _data/nieuwsbrief.yml.
+    {% include ds/organisms/newsletter.html %}
+    {% include ds/organisms/newsletter.html title="Nieuwsbrief" intro="Eens per maand in je inbox." %}
+  title, intro  optioneel, anders uit _data/nieuwsbrief.yml (taal van de pagina, of lang=)
+  variant       (leeg = lichtgrijs vlak) | plain (geen vlak)
+  next          optioneel, waar de bezoeker na aanmelden heen gaat (standaard de bedankpagina
+                /bedankt/)
+  Het verborgen veld "email" is een honeypot tegen spambots: laten staan, niet invullen.
+{% endcomment %}
+{%- assign ds_lang = include.lang | default: page.lang | default: "nl" -%}
+{%- assign ds_nb = site.data.nieuwsbrief -%}
+{%- assign ds_t = ds_nb.text[ds_lang] | default: ds_nb.text.nl -%}
+{%- assign ds_id = ds_nb.list -%}
+<section class="ds-newsletter{% if include.variant %} ds-newsletter--{{ include.variant }}{% endif %}">
+  <div class="ds-newsletter__inner">
+    <h2 class="ds-newsletter__title">{{ include.title | default: ds_t.title }}</h2>
+    <p class="ds-newsletter__intro">{{ include.intro | default: ds_t.intro }}</p>
+    <form class="ds-newsletter__form form-{{ ds_id }}" method="post" action="{{ ds_nb.action }}" accept-charset="utf-8">
+      <input type="hidden" name="next" value="{{ include.next | default: ds_nb.next }}">
+      <input type="hidden" name="a" value="{{ ds_nb.account }}">
+      <input type="hidden" name="l" value="{{ ds_nb.list }}">
+      <div class="ds-newsletter__field ds-newsletter__field--email">
+        <label for="id-{{ ds_nb.fields.email }}">{{ ds_t.email }}&nbsp;<abbr title="{{ ds_t.required }}">*</abbr></label>
+        <input class="ds-newsletter__input" name="{{ ds_nb.fields.email }}" id="id-{{ ds_nb.fields.email }}" type="email" autocomplete="email" required>
+      </div>
+      <div class="ds-newsletter__field">
+        <label for="id-{{ ds_nb.fields.firstname }}">{{ ds_t.firstname }}</label>
+        <input class="ds-newsletter__input" name="{{ ds_nb.fields.firstname }}" id="id-{{ ds_nb.fields.firstname }}" type="text" autocomplete="given-name">
+      </div>
+      <div class="ds-newsletter__field">
+        <label for="id-{{ ds_nb.fields.lastname }}">{{ ds_t.lastname }}</label>
+        <input class="ds-newsletter__input" name="{{ ds_nb.fields.lastname }}" id="id-{{ ds_nb.fields.lastname }}" type="text" autocomplete="family-name">
+      </div>
+      <input class="ds-newsletter__trap" type="email" name="email" id="email" autocomplete="new-password" tabindex="-1" aria-hidden="true" placeholder="Your e-mail here">
+      <div class="ds-newsletter__actions">
+        <input class="ds-button" type="submit" value="{{ ds_t.submit }}">
+      </div>
+    </form>
+  </div>
+</section>
+{%- unless ds_newsletter_script_done %}
+{%- assign ds_newsletter_script_done = true %}
+<script src="{{ ds_nb.validate }}"></script>
+{%- endunless %}

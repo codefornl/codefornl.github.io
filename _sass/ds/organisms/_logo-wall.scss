@@ -1,0 +1,35 @@
+.ds-logo-wall {
+    margin: 0;
+    padding: var(--cfnl-space-6) 0;
+}
+
+.ds-logo-wall__title { margin: 0; }
+
+.ds-logo-wall__intro {
+    margin: var(--cfnl-space-2) 0 0;
+    color: var(--cfnl-color-text-muted);
+}
+
+.ds-logo-wall__list {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--cfnl-space-2);
+}
+
+/* Tweede rij in dezelfde sectie (more_title/more_items), zoals "Aangeboden door:" */
+.ds-logo-wall__more-title {
+    margin: 2em 0 0;
+    font-size: var(--cfnl-font-size-m);
+    color: var(--cfnl-color-highlight);
+}
+
+.ds-section--center .ds-logo-wall__list { justify-content: center; }
+
+.ds-logo-wall--s {
+    padding-top: 0;
+
+    .ds-logo-wall__title {
+        font-size: var(--cfnl-font-size-m);
+        color: var(--cfnl-color-highlight);
+    }
+}

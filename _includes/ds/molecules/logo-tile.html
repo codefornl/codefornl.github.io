@@ -1,0 +1,20 @@
+{% comment %}
+  Molecule: logo-tile = logo in een vierkant vlak + optioneel bijschrift (sponsor, partner, tool)
+  {% include ds/molecules/logo-tile.html name="Procolix" img="/img/x.svg" href="https://..." caption="Matrix chat" %}
+  {% include ds/molecules/logo-tile.html item=site.data.sponsors.first %}
+  Velden van item: organisation of tool of name, img, url, description, background
+{% endcomment %}
+{%- assign ds_name = include.name | default: include.item.organisation | default: include.item.tool | default: include.item.name -%}
+{%- assign ds_img = include.img | default: include.item.img -%}
+{%- assign ds_href = include.href | default: include.item.url -%}
+{%- assign ds_caption = include.caption | default: include.item.description -%}
+{%- if include.captions == "false" %}{% assign ds_caption = nil %}{% endif -%}
+{%- assign ds_bg = include.background | default: include.item.background -%}
+<a class="ds-logo-tile" href="{{ ds_href }}" target="_blank" rel="noopener">
+  <span class="ds-logo-tile__logo"{% if ds_bg %} style="background: {{ ds_bg }}"{% endif %}>
+    <img src="{{ ds_img }}" alt="{{ ds_name }}" loading="lazy">
+  </span>
+  {%- if ds_caption %}
+  <span class="ds-logo-tile__caption">{{ ds_caption }}</span>
+  {%- endif %}
+</a>

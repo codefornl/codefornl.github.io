@@ -1,0 +1,52 @@
+# Vaste kleurcombinaties voor de portretten (atoms portrait en hero-portrait).
+# Gebruik: {% include ds/atoms/portrait.html src="/img/foto.jpg" alt="Naam" generate="true" combo="groen-wit" %}
+#
+#   accent      voorgrond (en de balk eronder)
+#   second      tweede kleur: de donkerste delen bij een gegenereerd portret (tones 2),
+#               of de losse vlakken bij een handgemaakt hero-portret
+#   background  het vak (leeg = gedempt grijs)
+#   tones       1 of 2 (alleen gegenereerd)
+#
+# De combinatie gaat voor losse accent/second/background/tones; "standaard" laat de eigen
+# accentkleur (bijv. uit _data/mensen.yaml) staan.
+
+- name: standaard
+  label: "Accent op gedempt grijs"
+
+- name: groen
+  label: "Green-dark op secondary"
+  accent: green-dark
+  background: secondary
+  tones: 1
+
+- name: groen-wit
+  label: "Secondary + green-dark op wit"
+  accent: secondary
+  second: green-dark
+  background: white
+  tones: 2
+
+- name: oranje-wit
+  label: "Highlight + primary op wit"
+  accent: highlight
+  second: primary
+  background: white
+  tones: 2
+
+- name: rood-wit
+  label: "Primary op wit"
+  accent: primary
+  background: white
+  tones: 1
+
+- name: rood-oranje
+  label: "Primary op highlight"
+  accent: primary
+  background: highlight
+  tones: 1
+
+- name: groen-oranje
+  label: "Green-dark op highlight"
+  accent: green-dark
+  background: highlight
+  tones: 1

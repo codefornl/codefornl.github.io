@@ -1,0 +1,34 @@
+{% comment %}
+  Atom: logo = het originele Code for NL-beeldmerk, uit img/logo/codefornl.svg
+  (gevectoriseerd uit img/Logo-orange-01.png; scherp op elke grootte, kleuren uit tokens).
+  Het bestaat uit twee delen, die samen het beeldmerk vormen:
+    mark      de "</" uit codetekens (standaard grijs)
+    wordmark  het tekstbeeldmerk: "CODE for NL" in wit op een blok (standaard oranje)
+
+  {% include ds/atoms/logo.html %}                                  het hele beeldmerk
+  {% include ds/atoms/logo.html part="mark" mark="secondary" %}     alleen de </, groen
+  {% include ds/atoms/logo.html part="wordmark" block="primary" %}  alleen het tekstbeeldmerk, rood blok
+  {% include ds/atoms/logo.html variant="inverse" %}                wit op zwart (voor een zwarte achtergrond)
+
+  part     full (standaard) | mark | wordmark
+  mark     kleur van de </:      grey (standaard) | primary | highlight | secondary | green-dark | white | black
+  block    kleur van het blok:   highlight (standaard) | primary | secondary | green-dark | grey | white
+  text     kleur van de tekst:   white (standaard) | grey | …
+  variant  inverse: wit op zwart (</ en letters wit, zonder blok); gaat boven mark/block/text
+  label    toegankelijke naam (standaard "Code for NL")
+  De grootte bepaal je met CSS (breedte of hoogte van .ds-logo).
+{% endcomment %}
+{%- assign ds_part = include.part | default: "full" -%}
+{%- assign ds_mark = include.mark | default: "grey" -%}
+{%- assign ds_block = include.block | default: "highlight" -%}
+{%- assign ds_text = include.text | default: "white" -%}
+{%- if include.variant -%}{%- capture ds_variant %} ds-logo--{{ include.variant }}{% endcapture -%}{%- else -%}{%- assign ds_variant = "" -%}{%- endif -%}
+{%- assign ds_label = include.label | default: "Code for NL" -%}
+{%- assign ds_logo_src = "/img/logo/codefornl.svg" | relative_url -%}
+{%- if ds_part == "mark" -%}{%- assign ds_vb = "0 8 498 322" -%}
+{%- elsif ds_part == "wordmark" -%}{%- assign ds_vb = "524 0 1564 343" -%}
+{%- else -%}{%- assign ds_vb = "0 0 2088 343" -%}{%- endif -%}
+<svg class="ds-logo ds-logo--{{ ds_part }} ds-logo--mark-{{ ds_mark }} ds-logo--block-{{ ds_block }} ds-logo--text-{{ ds_text }}{{ ds_variant }}" viewBox="{{ ds_vb }}" role="img" aria-label="{{ ds_label }}" focusable="false">
+  {%- unless ds_part == "wordmark" %}<use href="{{ ds_logo_src }}#mark"/>{% endunless %}
+  {%- unless ds_part == "mark" %}<use href="{{ ds_logo_src }}#block"/><use href="{{ ds_logo_src }}#text"/>{% endunless %}
+</svg>

@@ -1,0 +1,55 @@
+{% comment %}
+  Organism: footer = zwarte voet van elke pagina: logo in de variant inverse (wit op zwart) met de missie,
+  kolommen (zonder kopjes) met links, partners en stichtingsgegevens met adres, en een regel met het jaartal.
+  Partnerlogo's uit _data/founders.json, wit gemaakt met CSS (werkt ook voor logo's met een witte
+  achtergrond). Teksten uit _data/blocks.json in de taal van de pagina.
+    {% include ds/organisms/footer.html %}
+  Wordt gebruikt door _includes/footer.html, dus op elke pagina.
+{% endcomment %}
+{%- assign ds_lang = include.lang | default: page.lang | default: "nl" -%}
+<footer class="ds-footer">
+  <div class="ds-footer__inner">
+    <div class="ds-footer__brand">
+      <a class="ds-footer__logo" href="{% if ds_lang == "nl" %}/{% else %}/{{ ds_lang }}/{% endif %}">{% include ds/atoms/logo.html variant="inverse" %}</a>
+      <p class="ds-footer__mission">{% if ds_lang == "nl" %}Samenwerken aan een open, eerlijke en inclusieve digitale overheid.{% else %}Working together on an open, fair and inclusive digital government.{% endif %}</p>
+    </div>
+
+    <div class="ds-footer__col" role="navigation" aria-label="{% if ds_lang == "nl" %}Meer van Code for NL{% else %}More from Code for NL{% endif %}">
+      <ul class="ds-footer__links">
+        <li><a href="{{ site.url }}/blog">{{ site.data.blocks.blog[ds_lang] }}</a></li>
+        {%- if ds_lang == "nl" %}
+        <li><a href="{{ site.url }}/code-fellows">{{ site.data.blocks.code-fellows[ds_lang] }}</a></li>
+        {%- endif %}
+        <li><a href="{{ site.url }}/{% if ds_lang != "nl" %}{{ ds_lang }}/{% endif %}#updates">{% if ds_lang == "nl" %}Updates en events{% else %}Updates and events{% endif %}</a></li>
+        <li><a href="https://social.codefor.nl/@codefornl">Mastodon</a></li>
+        <li><a href="https://github.com/codefornl">GitHub*</a></li>
+        <li><a href="https://codefornl.slack.com">Slack*</a></li>
+      </ul>
+      <p class="ds-footer__note">* yeah, we know, wordt aan gewerkt</p>
+    </div>
+
+    <div class="ds-footer__col">
+      <ul class="ds-footer__partners">
+        {%- for item in site.data.founders[ds_lang] %}
+        <li>
+          <span class="ds-footer__partner-label">{{ item.title | remove: ":" }}</span>
+          <a class="ds-footer__partner" href="{{ item.link }}"><img src="{{ item.img }}" alt="{{ item.link | remove: "https://" | remove: "www." }}" loading="lazy"></a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <div class="ds-footer__col">
+      <p class="ds-footer__text">
+        Stichting Code for NL<br>
+        Plein 2<br>
+        2471 AN Zwammerdam<br>
+        {{ site.data.blocks.commerce[ds_lang] }} <a href="https://www.kvk.nl/orderstraat/product-kiezen/?kvknummer=69749477" target="_blank" rel="noopener">69749477</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="ds-footer__bottom">
+    <p>&copy; {{ site.time | date: "%Y" }} Stichting Code for NL</p>
+  </div>
+</footer>

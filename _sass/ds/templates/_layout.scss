@@ -1,0 +1,38 @@
+.ds-container {
+    max-width: var(--cfnl-content-width);
+    margin: 0 auto;
+    padding: 0 var(--cfnl-space-3);
+    box-sizing: border-box;
+}
+
+.ds-stack > * + * {
+    margin-top: var(--cfnl-space-3);
+}
+
+.ds-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cfnl-space-3);
+}
+
+/* Gecentreerde sectie (align="center" bij organisms), met de maten van de homepage-secties
+   (section + .text-center): 60px marge, 1em padding, 8% opzij, vloeiend (geen maximale breedte). */
+.ds-section--center {
+    margin-top: 60px;
+    margin-bottom: 60px;
+    padding: 1em 8%;
+    text-align: center;
+
+    h2, h3 { text-align: center; }
+
+    > .ds-container {
+        max-width: none;
+        padding: 0;
+    }
+}
+
+/* Template ds: de oude main-regels van de site gelden niet */
+.ds-page__main {
+    padding: 0;
+}

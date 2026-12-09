@@ -1,0 +1,31 @@
+# Aanmelden voor updates (nieuwsbrief), via de mailprovider van Code for NL.
+# Gebruikt door _includes/ds/organisms/newsletter.html
+# Overgenomen uit het embed-formulier van de provider: pas de id's en veldnamen alleen aan als de
+# provider een nieuw formulier geeft.
+action: https://code-for-nl.email-provider.eu/subscribe/post/v2/index.php
+validate: https://code-for-nl.email-provider.eu/subscribe/check/validate.js
+account: p0d3tr3ffs   # verborgen veld "a"
+list: mpujswb5lr      # verborgen veld "l"
+fields:
+  email: Jl98fJhbGi
+  firstname: gZ9G6fsKE4
+  lastname: jaLGt21KpW
+# Na aanmelden stuurt de provider de bezoeker door naar "next" (verborgen veld)
+next: https://codefor.nl/bedankt/
+text:
+  nl:
+    title: Blijf op de hoogte
+    intro: Meld je aan voor updates en uitnodigingen voor events van Code for NL.
+    email: E-mailadres
+    firstname: Voornaam
+    lastname: Achternaam
+    required: verplicht
+    submit: Aanmelden
+  en:
+    title: Stay up to date
+    intro: Sign up for updates and invitations to events from Code for NL.
+    email: Email address
+    firstname: First name
+    lastname: Last name
+    required: required
+    submit: Sign up

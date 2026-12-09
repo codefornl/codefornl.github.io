@@ -1,0 +1,31 @@
+/* Callout: gedempt vlak; de titel krijgt een gekleurd vierkantje (geen rand) */
+.ds-callout {
+    --ds-callout-accent: var(--cfnl-color-secondary);
+    padding: var(--cfnl-space-4);
+    border-radius: var(--cfnl-radius);
+    background: var(--cfnl-color-surface-muted);
+
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+}
+
+.ds-callout__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    font-family: var(--cfnl-font-heading);
+    font-size: 20px;
+    color: var(--cfnl-color-grey);
+    margin: 0 0 var(--cfnl-space-2);
+
+    &::before {
+        content: "";
+        flex: none;
+        width: 0.6em;
+        height: 0.6em;
+        background: var(--ds-callout-accent);
+    }
+}
+
+.ds-callout--highlight { --ds-callout-accent: var(--cfnl-color-highlight); }
+.ds-callout--primary { --ds-callout-accent: var(--cfnl-color-primary); }

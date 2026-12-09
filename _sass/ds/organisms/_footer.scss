@@ -1,0 +1,122 @@
+/*
+ * Footer: zwart vlak over de volle breedte, logo wit op zwart (variant inverse), kolommen met links.
+ * Geen kolomkoppen; de missie in het kopfont, de rest in het lettertype van de site.
+ * margin/padding/border expliciet: overschrijft de oude footer-regels van de site.
+ */
+.ds-footer {
+    display: block;
+    margin: 0;
+    padding: var(--cfnl-space-6) var(--cfnl-space-4) 0;
+    border: 0;
+    background: var(--cfnl-color-black);
+    color: var(--cfnl-color-white);
+    font-family: var(--cfnl-font-body);
+    font-size: var(--cfnl-font-size-base);
+    line-height: 1.6;
+
+    a {
+        color: var(--cfnl-color-white);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--cfnl-color-highlight);
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--cfnl-color-highlight);
+            outline-offset: 2px;
+        }
+    }
+
+    p { margin: 0; }
+}
+
+/* Logo + missie breed, daarna drie kolommen; op een smal scherm onder elkaar */
+.ds-footer__inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr 1fr;
+    gap: var(--cfnl-space-5) var(--cfnl-space-4);
+    max-width: 1200px;
+    margin: 0 auto;
+
+    @media (max-width: 960px) {
+        grid-template-columns: 1fr 1fr;
+        .ds-footer__brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 520px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ds-footer__logo {
+    display: inline-block;
+
+    .ds-logo { height: 48px; }
+
+    &:hover,
+    &:focus-visible { text-decoration: none; }
+}
+
+.ds-footer__mission {
+    max-width: 22em;
+    margin-top: var(--cfnl-space-4) !important;
+    font-family: var(--cfnl-font-heading);
+    font-size: var(--cfnl-font-size-m);
+    line-height: 1.3;
+    color: var(--cfnl-color-white);
+}
+
+.ds-footer__links,
+.ds-footer__partners {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li + li { margin-top: var(--cfnl-space-2); }
+}
+
+.ds-footer__partners li + li { margin-top: var(--cfnl-space-4); }
+
+.ds-footer__note,
+.ds-footer__partner-label {
+    font-size: var(--cfnl-font-size-s);
+    color: #9a9a9a;
+}
+
+.ds-footer__note { margin-top: var(--cfnl-space-3) !important; }
+
+.ds-footer__partner-label { display: block; margin-bottom: var(--cfnl-space-2); }
+
+/* Partnerlogo's wit op zwart: eerst grijs, dan omkeren en lichter maken (gekleurde delen
+   worden ook wit); met "screen" valt een (wit geworden → zwarte) achtergrond weg tegen het zwart */
+.ds-footer__partner {
+    display: inline-block;
+
+    img {
+        display: block;
+        width: auto;
+        max-width: 200px;
+        height: 36px;
+        object-fit: contain;
+        margin: 0;
+        padding: 0;
+        filter: grayscale(1) invert(1) brightness(2);
+        mix-blend-mode: screen;
+    }
+
+    &:hover img,
+    &:focus-visible img { opacity: 0.8; }
+}
+
+.ds-footer__bottom {
+    max-width: 1200px;
+    margin: var(--cfnl-space-6) auto 0;
+    padding: var(--cfnl-space-4) 0;
+    border-top: 1px solid #333;
+    font-size: var(--cfnl-font-size-s);
+    color: #9a9a9a;
+}
