@@ -1,0 +1,12 @@
+{% comment %}
+  Molecule: hero-card-pair = beide kanten van een hero-kaart tegelijk, als een productfoto: de
+  achterkant plat, de voorkant licht ingedraaid ernaast en net over de rand. Stilstaand.
+
+    {% include ds/molecules/hero-card-pair.html hero=site.data.eregalerij.first number=1 total=5 %}
+
+  hero, number, total  zoals bij ds/molecules/hero-card.html
+{% endcomment %}
+<span class="ds-hero-card-pair">
+  <span class="ds-hero-card-pair__back">{% include ds/molecules/hero-card.html hero=include.hero side="back" %}</span>
+  <span class="ds-hero-card-pair__front">{% include ds/molecules/hero-card.html hero=include.hero number=include.number total=include.total %}</span>
+</span>

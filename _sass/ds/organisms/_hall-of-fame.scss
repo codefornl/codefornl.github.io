@@ -1,5 +1,6 @@
-/* Eregalerij: één rij verzamelkaarten (hero-card), van links naar rechts.
- * Past de rij niet, dan scroll of veeg je; de kaarten rasten in. Geen pijlen, geen animaties. */
+/* Eregalerij: één rij verzamelkaarten (hero-card-pair), van links naar rechts.
+ * Breed staan ze in een W: om en om hoog en laag, in elkaar geschoven zodat alles past.
+ * Smaller scroll of veeg je; de kaarten rasten in. Geen pijlen, geen animaties. */
 .ds-hall-of-fame {
     .ds-lead { margin: var(--cfnl-space-3) auto 0; max-width: 40em; }
 }
@@ -20,14 +21,32 @@
     &::-webkit-scrollbar { display: none; }
 }
 
-/* Kaartbreedte: op een klein scherm groot (ongeveer driekwart van de breedte, de volgende kaart
-   steekt rechts uit), op een groot scherm 220px */
+/* Breedte van een paar (achter- en voorkant): op een groot scherm 340px, op een klein scherm
+   bijna de hele breedte (de volgende steekt rechts uit) */
 .ds-hall-of-fame__item {
     flex: none;
-    width: 220px;
+    width: 340px;
     scroll-snap-align: start;
 
     @media (max-width: 600px) {
-        width: min(72vw, 320px);
+        width: min(88vw, 440px);
+    }
+}
+
+/* W-formatie: de even paren een rij lager, en alle paren in elkaar geschoven (de lage passen
+   tussen de hoge), zodat ze alle vijf in beeld staan zonder elkaar te bedekken */
+@media (min-width: 1100px) {
+    .ds-hall-of-fame__portraits {
+        --ds-hof-w: 290px;
+        align-items: flex-start;
+        gap: 0;
+        overflow: visible;
+    }
+
+    .ds-hall-of-fame__item {
+        width: var(--ds-hof-w);
+
+        & + & { margin-left: calc(var(--ds-hof-w) * -0.34); }
+        &:nth-child(even) { margin-top: calc(var(--ds-hof-w) * 0.9); }
     }
 }

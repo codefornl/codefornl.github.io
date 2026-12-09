@@ -10,10 +10,8 @@
 
     {% include ds/molecules/hero-card.html hero=site.data.eregalerij.first number=1 total=5 %}
     {% include ds/molecules/hero-card.html hero=site.data.eregalerij.first side="back" %}
-    {% include ds/molecules/hero-card.html hero=site.data.eregalerij.first side="both" number=1 total=5 %}
 
-  side="both": de hele kaart, die in zijn geheel omdraait: bij hover (alleen met een muis), of met
-              tik/klik of Enter/spatie heen en weer; tik je een andere kaart, dan draait de vorige terug
+  Beide kanten tegelijk: molecule hero-card-pair.
 
   Uit de hero (_data/eregalerij.yml): name, image (+ generate, light), combo, accent, position,
   since of years, quote.
@@ -25,47 +23,6 @@
 {% endcomment %}
 {%- assign h = include.hero -%}
 {%- assign ds_side = include.side | default: "front" -%}
-{%- if ds_side == "both" -%}
-<span class="ds-hero-card-flip" tabindex="0" aria-label="Verzamelkaart {{ h.name }}: hover, focus of tik om om te draaien">
-  <span class="ds-hero-card-flip__inner">
-    <span class="ds-hero-card-flip__side ds-hero-card-flip__side--front">{% include ds/molecules/hero-card.html hero=h side="front" number=include.number total=include.total %}</span>
-    <span class="ds-hero-card-flip__side ds-hero-card-flip__side--back">{% include ds/molecules/hero-card.html hero=h side="back" %}</span>
-  </span>
-</span>
-{%- unless ds_hero_card_flip_script_done %}
-{%- assign ds_hero_card_flip_script_done = true %}
-<script>
-/* Hero-kaart omdraaien: tik/klik of Enter/spatie wisselt de kant; een tik op een andere kaart draait
-   de vorige terug. Met een muis draait hover al (CSS), daar doet klikken niets. Links op de
-   achterkant werken gewoon. */
-(function () {
-  var mouse = window.matchMedia("(hover: hover)");
-  function cards() { return document.querySelectorAll(".ds-hero-card-flip.is-flipped"); }
-  function toggle(card) {
-    var on = !card.classList.contains("is-flipped");
-    cards().forEach(function (c) { c.classList.remove("is-flipped"); });
-    if (on) card.classList.add("is-flipped");
-  }
-  function mark() { document.querySelectorAll(".ds-hero-card-flip").forEach(function (c) { c.setAttribute("data-ds-flip", ""); }); }
-  mark();
-  document.addEventListener("DOMContentLoaded", mark);
-  document.addEventListener("click", function (e) {
-    var card = e.target.closest(".ds-hero-card-flip");
-    if (!card) { cards().forEach(function (c) { c.classList.remove("is-flipped"); }); return; }
-    if (e.target.closest("a") || mouse.matches) return;
-    toggle(card);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    var card = e.target.closest && e.target.closest(".ds-hero-card-flip");
-    if (!card || e.target !== card) return;
-    e.preventDefault();
-    toggle(card);
-  });
-})();
-</script>
-{%- endunless %}
-{%- else -%}
 {%- assign ds_combo = site.data.portretcombinaties | where: "name", h.combo | first -%}
 {%- assign ds_frame = ds_combo.accent | default: h.accent | default: "primary" -%}
 {%- assign ds_window = ds_combo.background | default: "white" -%}
@@ -107,4 +64,3 @@
   </span>
 {%- endif -%}
 </span>
-{%- endif -%}

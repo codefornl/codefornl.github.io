@@ -1,0 +1,23 @@
+/*
+ * Hero-card-pair: beide kanten van een hero-card tegelijk, als een productfoto: de achterkant
+ * plat, de voorkant ernaast, licht ingedraaid en net over de rand (zoals de telefoon bij
+ * communities). Stilstaand. Vult de breedte van zijn vak.
+ */
+.ds-hero-card-pair {
+    display: flex;
+    align-items: center;
+    padding: 4% 0;
+}
+
+.ds-hero-card-pair__back,
+.ds-hero-card-pair__front {
+    flex: none;
+    width: 52%;
+}
+
+.ds-hero-card-pair__front {
+    z-index: 1;
+    margin-left: -4%;  /* net over de rand van de achterkant; citaat en naam blijven vrij */
+    transform: perspective(1200px) rotateY(-12deg) rotateZ(3deg);
+    box-shadow: -16px 20px 36px rgba(0, 0, 0, 0.3);
+}

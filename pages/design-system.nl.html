@@ -104,7 +104,7 @@ demo_cards:
   <div class="ds-doc-levels">
     <div class="ds-doc-level"><strong>Tokens</strong><p>Kleur, type, ruimte als <code>--cfnl-*</code><br><code>_sass/_tokens.scss</code></p></div>
     <div class="ds-doc-level"><strong>Atoms</strong><p>Logo, knop, badge, eyebrow, portret (lid), portret (hero)<br><code>_includes/ds/atoms/</code></p></div>
-    <div class="ds-doc-level"><strong>Molecules</strong><p>Kaart, callout, hero-kaart, stat, principe, logo-tegel, persoon, chat<br><code>_includes/ds/molecules/</code></p></div>
+    <div class="ds-doc-level"><strong>Molecules</strong><p>Kaart, callout, hero-kaart, hero-kaart voor en achter, stat, principe, logo-tegel, persoon, chat<br><code>_includes/ds/molecules/</code></p></div>
     <div class="ds-doc-level"><strong>Organisms</strong><p>Banner, kaartenraster, eregalerij, nummers, manifest, logowand, mensen, communities, nieuwsbrief, footer<br><code>_includes/ds/organisms/</code></p></div>
     <div class="ds-doc-level"><strong>Templates</strong><p>Layouts + layoutklassen<br><code>_layouts/</code></p></div>
     <div class="ds-doc-level"><strong>Pages</strong><p>Pagina's in <code>pages/</code> en de root</p></div>
@@ -148,7 +148,7 @@ demo_cards:
   {%- endfor %}
 
   <h3>Vorm en interactie</h3>
-  <p>Code for NL gebruikt <strong>geen ronde hoeken</strong>: knoppen, badges, kaarten en vlakken zijn altijd haaks (<code>--cfnl-radius: 0</code>). Ook portretten zijn vierkant of staand. Er zijn <strong>geen CSS-animaties of transities</strong>: <code>:hover</code>, <code>:focus-visible</code> en <code>:active</code> wisselen direct van state. Eén uitzondering: de hero-kaart draait in 3D om, als een fysiek kaartje (niet bij "minder beweging" in het systeem). Verder: <code>--cfnl-shadow</code>, <code>--cfnl-content-width</code>.</p>
+  <p>Code for NL gebruikt <strong>geen ronde hoeken</strong>: knoppen, badges, kaarten en vlakken zijn altijd haaks (<code>--cfnl-radius: 0</code>). Ook portretten zijn vierkant of staand. Er zijn <strong>geen CSS-animaties of transities</strong>: <code>:hover</code>, <code>:focus-visible</code> en <code>:active</code> wisselen direct van state. Verder: <code>--cfnl-shadow</code>, <code>--cfnl-content-width</code>.</p>
 
   <!-- ============ ATOMS ============ -->
   <h2 id="atoms">Atoms</h2>
@@ -334,11 +334,10 @@ demo_cards:
   </div>
 
   <h3>Hero-kaart</h3>
-  <p>Een verzamelkaart, als een voetbalplaatje: staand 5:7 (63×88 mm), kader in de accentkleur met witte binnenrand. <strong>Voorkant</strong> (<code>side="front"</code>): nummer en het logo, het hero-portret in een wit fotovak op een gestreept vlak met diagonale baan, een naambord met positie en jaartal. <strong>Achterkant</strong> (<code>side="back"</code>): vlak in de randkleur met citaat, het tekstbeeldmerk, de <code>&lt;/</code> uit het logo als hartje, de naam en de foto-credit. <strong>Kleuren</strong> komen uit een <a href="#portret-combinaties">portretcombinatie</a> (<code>combo</code>), zodat elke kaart anders is: de rand en de achterkant krijgen <code>accent</code>, het fotovak <code>background</code>, en het logoblok en de <code>&lt;/</code> de tweede kleur (<code>second</code>, anders <code>background</code>). Combinatie, positie en jaartal staan per hero in <code>_data/eregalerij.yml</code>. Met <code>side="both"</code> is het één kaart met twee kanten, die <strong>in zijn geheel</strong> in 3D om zijn as omdraait, inclusief de rand: bij hover met een muis, of met tikken (of Enter/spatie) heen en weer; tik je een andere kaart, dan draait de vorige terug. Zo gebruikt de eregalerij hem.</p>
+  <p>Een verzamelkaart, als een voetbalplaatje: staand 5:7 (63×88 mm), kader in de accentkleur met witte binnenrand. <strong>Voorkant</strong> (<code>side="front"</code>): nummer en het logo, het hero-portret in een wit fotovak op een gestreept vlak met diagonale baan, een naambord met positie en jaartal. <strong>Achterkant</strong> (<code>side="back"</code>): vlak in de randkleur met citaat, het tekstbeeldmerk, de <code>&lt;/</code> uit het logo als hartje, de naam en de foto-credit. <strong>Kleuren</strong> komen uit een <a href="#portret-combinaties">portretcombinatie</a> (<code>combo</code>), zodat elke kaart anders is: de rand en de achterkant krijgen <code>accent</code>, het fotovak <code>background</code>, en het logoblok en de <code>&lt;/</code> de tweede kleur (<code>second</code>, anders <code>background</code>). Combinatie, positie en jaartal staan per hero in <code>_data/eregalerij.yml</code>. Beide kanten tegelijk: <a href="#hero-kaart-paar">hero-kaart, voor en achter</a>.</p>
   {% capture code %}{% raw %}{% assign jp = site.data.eregalerij | where: "name", "Jennifer Pahlka" | first %}
 {% include ds/molecules/hero-card.html hero=jp number=2 total=5 %}
-{% include ds/molecules/hero-card.html hero=jp side="back" %}
-{% include ds/molecules/hero-card.html hero=jp side="both" number=2 total=5 %}{% endraw %}{% endcapture %}
+{% include ds/molecules/hero-card.html hero=jp side="back" %}{% endraw %}{% endcapture %}
   <div class="ds-doc-example">
     <div class="ds-doc-example__demo">
       <div class="ds-doc-hero-pairs">
@@ -350,6 +349,18 @@ demo_cards:
         </figure>
         {%- endfor %}
       </div>
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3 id="hero-kaart-paar">Hero-kaart, voor en achter</h3>
+  <p>Beide kanten van een hero-kaart tegelijk, als een productfoto: de achterkant plat, de voorkant licht ingedraaid ernaast en net over de rand, zodat citaat en naam vrij blijven. Stilstaand, zonder animatie. Vult de breedte van zijn vak (elke kaart 52%). Zo gebruikt de eregalerij hem.</p>
+  {% capture code %}{% raw %}{% assign jp = site.data.eregalerij | where: "name", "Jennifer Pahlka" | first %}
+{% include ds/molecules/hero-card-pair.html hero=jp number=2 total=5 %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      {%- assign jp = site.data.eregalerij | where: "name", "Jennifer Pahlka" | first %}
+      <div style="max-width: 360px">{% include ds/molecules/hero-card-pair.html hero=jp number=2 total=5 %}</div>
     </div>
     <pre><code>{{ code | escape }}</code></pre>
   </div>
@@ -453,7 +464,7 @@ demo_cards:
   </div>
 
   <h3>Eregalerij</h3>
-  <p>De mensen die belangrijk waren voor public tech, zoals "Mensen die ons inspireren" op de homepage: één rij <a href="#molecules">hero-kaarten</a> naast elkaar, van links naar rechts. Past de rij niet, dan scroll of veeg je horizontaal (geen pijlen) en rasten de kaarten in. Op een klein scherm zijn de kaarten groot en steekt de volgende kaart rechts uit. Bij hover of tikken draait een kaart om. Standaard iedereen uit <code>_data/eregalerij.yml</code>; met <code>names</code> kies je wie, in welke volgorde.</p>
+  <p>De mensen die belangrijk waren voor public tech, zoals "Mensen die ons inspireren" op de homepage: één rij <a href="#hero-kaart-paar">hero-kaarten, voor en achter</a>, naast elkaar, van links naar rechts. Op een breed scherm (vanaf 1100px) staan ze in een <strong>W</strong>: om en om hoog en laag, in elkaar geschoven, zodat ze alle vijf in beeld staan zonder elkaar te bedekken. Smaller is het een rij: past die niet, dan scroll of veeg je horizontaal (geen pijlen) en rasten de kaarten in. Op een klein scherm vult een paar bijna de breedte en steekt het volgende rechts uit. Standaard iedereen uit <code>_data/eregalerij.yml</code>; met <code>names</code> kies je wie, in welke volgorde.</p>
   {% capture code %}{% raw %}{% include ds/organisms/hall-of-fame.html %}
 {% include ds/organisms/hall-of-fame.html names="Jennifer Pahlka,Marleen Stikker,Audrey Tang" %}{% endraw %}{% endcapture %}
   <div class="ds-doc-example">

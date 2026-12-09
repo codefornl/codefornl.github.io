@@ -8,8 +8,6 @@
  *   templates  → layout-hulpklassen voor paginaopbouw
  * Regels: geen ronde hoeken (--cfnl-radius: 0) en geen CSS-animaties of
  *         transities; interactie is alleen een directe state (:hover, :focus-visible, :active).
- *         Eén uitzondering: de hero-card draait in 3D om (side="both"), behalve bij
- *         prefers-reduced-motion.
  * Documentatie: /design-system/
  */
 @import "atoms/typography";
@@ -20,6 +18,7 @@
 @import "molecules/card";
 @import "molecules/callout";
 @import "molecules/hero-card";
+@import "molecules/hero-card-pair";
 @import "molecules/stat";
 @import "molecules/principle";
 @import "molecules/logo-tile";

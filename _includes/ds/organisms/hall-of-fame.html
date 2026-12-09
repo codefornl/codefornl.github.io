@@ -1,7 +1,8 @@
 {% comment %}
-  Organism: eregalerij = kop + één rij verzamelkaarten (hero-card) naast elkaar, van links naar
-  rechts; past de rij niet, dan scroll of veeg je horizontaal.
-  Bij hover (muis) of tik/Enter draait een kaart om naar de achterkant.
+  Organism: eregalerij = kop + één rij verzamelkaarten (hero-card-pair: achter- en voorkant) naast elkaar, van links naar
+  rechts. Breed (vanaf 1100px) in een W: om en om hoog en laag, in elkaar geschoven. Smaller: past
+  de rij niet, dan scroll of veeg je horizontaal.
+  Per hero beide kanten van de kaart: de achterkant plat, de voorkant ingedraaid ernaast.
     {% include ds/organisms/hall-of-fame.html %}
     {% include ds/organisms/hall-of-fame.html names="Jennifer Pahlka,Marleen Stikker,Audrey Tang" %}
   items:  lijst heroes (standaard site.data.eregalerij); zonder image tonen we de initialen
@@ -26,7 +27,7 @@
     <div class="ds-hall-of-fame__portraits">
       {%- for hero in ds_heroes %}
       <div class="ds-hall-of-fame__item">
-        {% include ds/molecules/hero-card.html hero=hero side="both" number=forloop.index total=ds_heroes.size %}
+        {% include ds/molecules/hero-card-pair.html hero=hero number=forloop.index total=ds_heroes.size %}
       </div>
       {%- endfor %}
     </div>
