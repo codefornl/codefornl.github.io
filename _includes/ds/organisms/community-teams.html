@@ -4,7 +4,8 @@
   team het logo en de naam (link naar de website), een korte tekst en per plek een icoon (atom platform-icon)
   met het account of de organisatie. Daaronder per platform hoe je meedoet, en (met outro) een
   afsluitend blok met tekst en de netwerk-illustratie ernaast.
-  Onder de intro een aanmeldblok (aanmelden: kop, tekst, knop naar het e-mailadres).
+  Onder de intro een aanmeldblok (aanmelden: kop, tekst, contactpersoon met portret uit
+  _data/mensen.yaml, knop naar het e-mailadres).
   Alles uit _data/communities.yml (teams, platforms, aanmelden).
 
     {% capture intro %}<p>…</p>{% endcapture %}
@@ -21,9 +22,17 @@
         <h1>{{ include.title | default: "Specifieke communities" }}</h1>
         {{ include.intro }}
         {%- if ds_c.aanmelden %}
+        {%- assign ds_join = site.data.mensen | where: "name", ds_c.aanmelden.contact | first %}
         <div class="ds-community-teams__join">
           <p class="ds-community-teams__join-title">{{ ds_c.aanmelden.title }}</p>
           <p>{{ ds_c.aanmelden.text }}</p>
+          {%- if ds_join %}
+          <div class="ds-community-teams__contact">
+            {% include ds/atoms/portrait.html src=ds_join.img alt=ds_join.name combo="groen" %}
+            <p><strong>{{ ds_join.name }}</strong><br>{{ ds_c.aanmelden.role }}
+              {%- if ds_c.aanmelden.mastodon %}<br><a href="{{ ds_join.mastodon }}" rel="me noopener">{{ ds_c.aanmelden.mastodon }}</a>{% endif %}</p>
+          </div>
+          {%- endif %}
           {%- capture ds_join_href %}mailto:{{ ds_c.aanmelden.email }}?subject=Community%20aanmelden{% endcapture %}
           <p class="ds-community-teams__join-action">{% include ds/atoms/button.html label=ds_c.aanmelden.cta href=ds_join_href %} <a href="mailto:{{ ds_c.aanmelden.email }}">{{ ds_c.aanmelden.email }}</a></p>
         </div>

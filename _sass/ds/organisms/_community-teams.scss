@@ -36,12 +36,27 @@
 
     p { margin-top: var(--cfnl-space-2); }
     a:not(.ds-button) { color: inherit; }
+
+    @media (max-width: 600px) { padding: var(--cfnl-space-4); }
 }
 
 .ds-community-teams__join-title {
     margin: 0 !important;
     font: clamp(24px, 3vw, 32px)/1.1 var(--cfnl-font-heading);
     text-transform: uppercase;
+}
+
+.ds-community-teams__contact {
+    display: flex;
+    align-items: center;
+    gap: var(--cfnl-space-3);
+    margin-top: var(--cfnl-space-4);
+
+    .ds-portrait { flex: 0 0 96px; width: 96px; }
+    p { min-width: 0; margin: 0 !important; line-height: 1.3; overflow-wrap: anywhere; }
+
+    @media (max-width: 600px) { .ds-portrait { flex-basis: 72px; width: 72px; } }
+    strong { font: var(--cfnl-font-size-m)/1.1 var(--cfnl-font-heading); letter-spacing: 0.02em; }
 }
 
 .ds-community-teams__join-action {

@@ -38,6 +38,9 @@ aanmelden:
   text: Zet jullie op de kaart. Mail ons waar jullie praten en hoe je meedoet, dan zetten wij jullie erbij.
   cta: Meld je community aan
   email: communities@codefor.nl
+  contact: Johan Groenen          # uit _data/mensen.yaml (portret en accentkleur)
+  role: Chief community manager bij Code for NL
+  mastodon: "@johan@social.codefor.nl"   # link: mastodon uit _data/mensen.yaml
 
 platforms:
   mastodon:
