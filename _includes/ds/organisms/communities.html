@@ -27,7 +27,7 @@
       </div>
       <div class="ds-communities__phone">
         <div class="ds-communities__statusbar" aria-hidden="true">
-          <span>9:41</span>
+          <span data-ds-clock>9:41</span>
           <span class="ds-communities__notch"></span>
           <span class="ds-communities__battery"></span>
         </div>
@@ -36,6 +36,18 @@
         </div>
         <div class="ds-communities__homebar" aria-hidden="true"><span></span></div>
       </div>
+      <script>
+        (function () {
+          var el = document.querySelector('[data-ds-clock]');
+          if (!el) return;
+          function tick() {
+            var d = new Date();
+            el.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+          }
+          tick();
+          setTimeout(function () { tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
+        })();
+      </script>
     </div>
 
     {%- assign ds_s = ds_c.specifiek %}
