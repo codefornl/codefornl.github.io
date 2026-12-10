@@ -3,7 +3,7 @@
   kader in de accentkleur met witte binnenrand, schaalt mee met de breedte.
 
   side="front" (standaard): nummer, merkje "CODE for NL", hero-portret in een wit fotovak op een
-                            vlak met diagonale baan, naambord met positie en jaartal
+                            vlak met diagonale baan, naambord met naam en positie
   side="back":              citaat, label "CODE for NL", de "</" uit het logo als hartje, naam
                             (zoals de hover-plaatjes van de homepage), en onderaan de foto-credit
                             (credit.text + credit.link, verplicht bij CC BY)
@@ -14,7 +14,7 @@
   Beide kanten tegelijk: molecule hero-card-pair.
 
   Uit de hero (_data/eregalerij.yml): name, image (+ generate, light), combo, accent, position,
-  since of years, quote.
+  quote.
   Kleuren uit de combinatie (_data/portretcombinaties.yml), zodat elke kaart anders is:
     rand + achterkant  accent van de combinatie (anders de accent van de hero)
     fotovak            background van de combinatie (standaard wit)
@@ -44,7 +44,6 @@
     {%- endif %}
   </span>
 {%- else -%}
-{%- assign ds_year = h.since | default: h.years -%}
   <span class="ds-hero-card__face ds-hero-card__face--front">
     <span class="ds-hero-card__top">
       {%- if include.number %}
@@ -57,8 +56,8 @@
     </span>
     <span class="ds-hero-card__plate">
       <span class="ds-hero-card__plate-name">{{ h.name }}</span>
-      {%- if h.position or ds_year %}
-      <span class="ds-hero-card__plate-position">{{ h.position }}{% if h.position and ds_year %} · {% endif %}{{ ds_year }}</span>
+      {%- if h.position %}
+      <span class="ds-hero-card__plate-position">{{ h.position }}</span>
       {%- endif %}
     </span>
   </span>

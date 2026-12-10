@@ -3,7 +3,6 @@
 #
 # Velden:
 #   name      naam
-#   years     optioneel, bijv. "1986–2013"
 #   image     optioneel portret (tweekleurige posterstijl, transparante achtergrond, 340×400).
 #             Zonder image tonen we de initialen.
 #             Ook een volledige URL (bijv. upload.wikimedia.org) met generate: true: dan maakt het
@@ -18,18 +17,16 @@
 #             geen geeft (bij "standaard")
 #   second    optioneel, de kleur van de losse vlakken in het portret (standaard grey)
 #   position  korte "positie" op de verzamelkaart, zoals bij een voetbalplaatje
-#   since     optioneel jaartal op de kaart (anders years)
 #   quote     citaat in de oorspronkelijke taal
 #   source    optioneel, waar het citaat vandaan komt
 #   role/why  per taal (nl/en): wie het is en waarom het belangrijk is voor public tech
 #   link      optioneel, meer lezen
 #
-# Volgorde = volgorde op de site en nummer op de kaart (#01–#05).
+# Volgorde = volgorde op de site en nummer op de kaart (#01–#06).
 
 # 1. Marleen Stikker: we zijn voortgekomen uit Waag
 - name: Marleen Stikker
   position: De Digitale Stad
-  since: "1994"
   image: /img/heroins/ms.png
   accent: grey
   combo: standaard
@@ -45,7 +42,6 @@
 # 2. Jennifer Pahlka: Code for NL is ontstaan naar voorbeeld van Code for America en hoort bij Code for All
 - name: Jennifer Pahlka
   position: Code for America
-  since: "2009"
   image: /img/heroins/jp.png
   accent: highlight
   combo: rood-oranje
@@ -61,7 +57,6 @@
 # 3. Audrey Tang: civic tech
 - name: Audrey Tang
   position: Digitale democratie
-  since: "2016"
   image: /img/heroins/at.png
   accent: primary
   combo: oranje-wit
@@ -77,7 +72,6 @@
 # 4. Tim Berners-Lee: het World Wide Web
 - name: Tim Berners-Lee
   position: World Wide Web
-  since: "1989"
   image: https://upload.wikimedia.org/wikipedia/commons/f/f8/Tim_Berners-Lee.jpg
   generate: true
   light: auto
@@ -99,7 +93,6 @@
 # 5. Aaron Swartz: open hacker
 - name: Aaron Swartz
   position: Open access
-  years: "1986–2013"
   image: https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Aaron_Swartz_at_Boston_Wikipedia_Meetup%2C_2009-08-18.jpg/960px-Aaron_Swartz_at_Boston_Wikipedia_Meetup%2C_2009-08-18.jpg
   generate: true
   light: auto
@@ -117,3 +110,24 @@
     nl: Werkte mee aan RSS en de techniek achter Creative Commons, en vocht voor vrije toegang tot publiek gefinancierde kennis.
     en: Helped build RSS and the technology behind Creative Commons, and fought for open access to publicly funded knowledge.
   link: https://en.wikipedia.org/wiki/Aaron_Swartz
+
+# 6. Elinor Ostrom: de commons
+- name: Elinor Ostrom
+  position: De commons
+  image: https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Elinor_Ostrom_close-up_%28cropped%29.jpg/960px-Elinor_Ostrom_close-up_%28cropped%29.jpg
+  generate: true
+  light: auto
+  credit:
+    text: "Foto: Holger Motzkau, CC BY-SA 3.0"
+    link: https://commons.wikimedia.org/wiki/File:Elinor_Ostrom_close-up_(cropped).jpg
+  accent: highlight
+  combo: groen-oranje
+  quote: "…institutions that bring out the best in humans."
+  source: Nobelprijslezing, Stockholm 2009
+  role:
+    nl: Politicoloog en econoom, Nobelprijs voor de Economie 2009
+    en: Political scientist and economist, 2009 Nobel Prize in Economics
+  why:
+    nl: Liet zien dat gemeenschappen gedeelde bronnen, de commons, vaak beter zelf beheren dan markt of overheid. Als eerste vrouw kreeg ze daarvoor de Nobelprijs voor de Economie.
+    en: Showed that communities often manage shared resources, the commons, better themselves than markets or governments do. She was the first woman to receive the Nobel Prize in Economics for it.
+  link: https://en.wikipedia.org/wiki/Elinor_Ostrom
