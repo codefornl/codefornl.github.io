@@ -5,9 +5,9 @@
     .ds-lead { margin: var(--cfnl-space-3) auto 0; max-width: 40em; }
 }
 
-/* De rij loopt door tot de rand van het scherm (over de padding van de container heen), maar de
-   eerste en laatste kaart lijnen uit met de inhoud. Past alles, dan staat de rij in het midden.
-   Scrollbalk verborgen. */
+/* De rij loopt door tot de rand van het scherm (smaller dan 1100px schermbreed, over de marges van
+   de sectie heen), met een kleine marge voor de eerste en na de laatste kaart. Past alles, dan staat
+   de rij in het midden. Scrollbalk verborgen. */
 .ds-hall-of-fame__portraits {
     display: flex;
     justify-content: safe center;
@@ -19,6 +19,16 @@
     scroll-padding-inline: var(--cfnl-space-3);
     scrollbar-width: none;
     &::-webkit-scrollbar { display: none; }
+
+    /* zolang je schuift (smaller dan 1100px): schermbreed, zonder marge links en rechts, en hoog
+       genoeg voor de schaduw van de kaarten (een schuifstrook knipt ook boven en onder af); de
+       negatieve marge onder houdt de afstand tot de volgende sectie gelijk */
+    @media (max-width: 1099px) {
+        margin-inline: calc(50% - 50vw);
+        margin-bottom: calc(-1 * var(--cfnl-space-5));
+        padding-top: var(--cfnl-space-3);
+        padding-bottom: var(--cfnl-space-6);
+    }
 }
 
 /* Breedte van een paar (achter- en voorkant): op een groot scherm 340px, op een klein scherm
@@ -34,10 +44,12 @@
 }
 
 /* W-formatie: de even paren een rij lager, en alle paren in elkaar geschoven (de lage passen
-   tussen de hoge), zodat ze alle vijf in beeld staan zonder elkaar te bedekken */
+   tussen de hoge), zodat ze allemaal in beeld staan zonder elkaar te bedekken. Elk volgend paar
+   kost 0,66 paarbreedte: zo krimpen de kaarten als er meer zijn (--ds-hof-n, uit de HTML), tot
+   hoogstens 290px. Een percentage, dus van de breedte van de rij (ook in de marges). */
 @media (min-width: 1100px) {
     .ds-hall-of-fame__portraits {
-        --ds-hof-w: 290px;
+        --ds-hof-w: min(290px, calc(100% / (1 + (var(--ds-hof-n, 5) - 1) * 0.66)));
         align-items: flex-start;
         gap: 0;
         overflow: visible;

@@ -24,7 +24,7 @@
   <div class="ds-container">
     <h2>{{ ds_title }}</h2>
     {%- if include.intro %}<p class="ds-lead">{{ include.intro }}</p>{% endif %}
-    <div class="ds-hall-of-fame__portraits">
+    <div class="ds-hall-of-fame__portraits" style="--ds-hof-n: {{ ds_heroes.size }}">
       {%- for hero in ds_heroes %}
       <div class="ds-hall-of-fame__item">
         {% include ds/molecules/hero-card-pair.html hero=hero number=forloop.index total=ds_heroes.size %}

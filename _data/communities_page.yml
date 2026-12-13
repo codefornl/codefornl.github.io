@@ -24,6 +24,10 @@ chat:
   server: social-codefor-nl
   invite_email: social@codefor.nl
   open_server: mastodon-nl
+  # "Praat mee": voor de code fellows en public techies zelf. intro staat onder de kop, manifest onder
+  # het groene blok, met een link naar het Code Fellow Manifest op de homepage (#manifest).
+  intro: "Ben je designer, developer of op een andere manier bezig met publieke tech? Doe mee! We delen wat we doen, helpen elkaar en zien elkaar op meetups."
+  manifest: "Waar we voor staan, lees je in ons [Code Fellow Manifest](/#manifest)."
 
 specifiek:
   title: Specifieke communities

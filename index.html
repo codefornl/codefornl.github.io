@@ -6,7 +6,10 @@ lang: nl
 ---
 {% comment %}
   Homepage, helemaal opgebouwd uit design-system-componenten (_includes/ds/, zie /design-system/).
-  De ankers (#community, #communities, #updates, #organisatie) worden gebruikt door het menu.
+  Twee helften: bovenaan over onze communities, onderaan (vanaf "Praat mee") voor de code fellows en
+  public techies zelf; de nieuwsbrief ertussen. De ankers #communities, #updates, #praatmee (code fellows)
+  en #organisatie gebruikt het menu (_includes/nav.html); #praatmee ook de link in de banner
+  ("Praat mee op Mastodon!", _data/blocks.json). #community staat er nog voor oude links.
   Cloud for NL staat er even niet op; terugzetten (bijvoorbeeld na de communities):
     <div id="cloud"></div>
     {% include ds/organisms/logo-wall.html title="Cloud for NL" intro="Digitale voorzieningen voor #publictech in Nederland." items=site.data.cloud more_title="Aangeboden door:" more_items=site.data.sponsors more_captions="false" %}
@@ -28,15 +31,19 @@ lang: nl
 
 {% include ds/organisms/stats.html %}
 
-{% include ds/organisms/hall-of-fame.html %}
-
-{% include ds/organisms/manifesto.html %}
-
 <div id="communities"></div>
-{% include ds/organisms/communities.html %}
+{% include ds/organisms/communities.html part="communities" %}
 
 <div id="updates"></div>
 {% include ds/organisms/newsletter.html %}
+
+<div id="praatmee"></div>
+{% include ds/organisms/communities.html part="talk" %}
+
+<div id="manifest"></div>
+{% include ds/organisms/manifesto.html %}
+
+{% include ds/organisms/hall-of-fame.html %}
 
 <div id="organisatie"></div>
 {% include ds/organisms/people.html group="board" variant="compact" %}

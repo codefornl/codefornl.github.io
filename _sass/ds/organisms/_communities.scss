@@ -9,6 +9,9 @@
 .ds-communities__intro {
     max-width: 36em;
     margin: var(--cfnl-space-3) auto 0;
+
+    /* smal staat de room erboven: evenveel ruimte boven als onder (tot het bordje) */
+    @media (max-width: 760px) { margin-top: var(--cfnl-space-5); }
 }
 
 /* Het tweede deel: de kop "Praat mee" links, net boven het groene blok (smal: erboven, even breed) */
@@ -26,13 +29,16 @@
     @media (max-width: 760px) { text-align: center; }
 }
 
-/* Waar de kop "Praat mee" in het midden zou staan: lege ruimte, even hoog als een kop */
-.ds-communities__spacer {
-    visibility: hidden;
+/* De tekst voor de code fellows onder de kop, en de zin naar het manifest onder het groene blok */
+.ds-communities__talk-intro {
+    max-width: 30em;
+    margin-bottom: var(--cfnl-space-4);
+}
 
-    h2 { margin: var(--cfnl-space-6) 0 0; }
-
-    @media (max-width: 760px) { display: none; }
+.ds-communities__talk-more {
+    max-width: 30em;
+    margin-top: var(--cfnl-space-5);
+    color: var(--cfnl-color-grey);
 }
 
 .ds-communities__mastodon {
@@ -40,7 +46,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
     align-items: center;
     max-width: 860px;
-    margin: var(--cfnl-space-5) auto;
+    margin: 0 auto;
     text-align: left;
 
     @media (max-width: 760px) {
@@ -140,17 +146,24 @@
 
 /* De IRC-room over de volle breedte, met daaroverheen als zwevend bordje "Specifieke communities":
    rechtsonder, een stukje uitstekend naar rechts en onder (met schaduw), zodat de topic, de nicklist
-   en het begin van de regels vrij blijven. Smal: het bordje boven de room, zonder overlap. */
+   en het begin van de regels vrij blijven. Smal: de room schermbreed direct onder de kop, boven de
+   introtekst; daaronder het bordje, zonder overlap. */
 .ds-communities__board {
     position: relative;
     max-width: 860px;
     margin: var(--cfnl-space-5) auto calc(var(--cfnl-space-6) + var(--cfnl-space-4));
 
-    @media (max-width: 760px) {
+    /* smal doen room en bordje mee in de kolom van de sectie, elk op hun eigen plek */
+    @media (max-width: 760px) { display: contents; }
+}
+
+@media (max-width: 760px) {
+    .ds-communities > .ds-container {
         display: flex;
         flex-direction: column;
-        gap: var(--cfnl-space-4);
     }
+
+    .ds-communities > .ds-container > h2:first-child { order: -2; margin-bottom: 0; }
 }
 
 .ds-communities__irc {
@@ -158,7 +171,15 @@
 
     .ds-irc { --ds-irc-height: 660px; }
 
-    @media (max-width: 760px) { .ds-irc { --ds-irc-height: 420px; } }
+    /* smal: direct onder de kop, schermbreed, zonder marges links en rechts */
+    @media (max-width: 760px) {
+        order: -1;
+        align-self: center;
+        width: 100vw;
+        margin-top: var(--cfnl-space-2);
+
+        .ds-irc { --ds-irc-height: 420px; }
+    }
 }
 
 /* Specifieke communities: de wegwijzer links, tekst en knop rechts (smal: tekst boven de wegwijzer) */
@@ -188,7 +209,7 @@
     @media (max-width: 760px) {
         position: static;
         width: auto;
-        margin-bottom: 0;
+        margin: var(--cfnl-space-5) 0 0;
     }
 
     @media (max-width: 600px) {

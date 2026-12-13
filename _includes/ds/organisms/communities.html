@@ -5,14 +5,17 @@
      en knop rechts, naar de pagina /communities/ (op een smal scherm boven de room, zonder overlap).
      De room toont de berichten van alle kanalen van onze communities in de Fediverse: accounts en
      hashtags uit _data/channels.yml, behalve #CodeForNL (die staat al in de telefoon).
-  2. "Praat mee" (de kop links, net boven het groene blok; waar een gewone kop zou staan, blijft de
-     ruimte leeg, even hoog): een telefoon (zwart toestel, haaks, statusbalk) met de chat-molecule (alle code
+  2. "Praat mee" (de kop links, met een korte tekst voor de code fellows, net boven het groene blok;
+     eronder een zin met een link naar het Code Fellow Manifest): een telefoon (zwart toestel, haaks, statusbalk) met de chat-molecule (alle code
      daarvan zit in de molecule en /js/ds/chat.js), en ernaast als "reclameblok" (breed: de telefoon
      licht ingedraaid en een stukje eroverheen): donkergroen met #CodeForNL en links voor een invite of
      een account op een open server (op een smal scherm erboven, zonder overlap).
-  Teksten uit _data/communities_page.yml (chat, specifiek); hashtag en servers via ids uit
-  _data/channels.yml en _data/platforms.yml.
-    {% include ds/organisms/communities.html %}
+  Elk deel is een eigen sectie; met part neem je er één op, zodat er iets tussen kan (op de homepage
+  "Blijf op de hoogte"). Teksten uit _data/communities_page.yml (chat, specifiek); hashtag en servers
+  via ids uit _data/channels.yml en _data/platforms.yml.
+    {% include ds/organisms/communities.html %}                    (beide delen)
+    {% include ds/organisms/communities.html part="communities" %}  (alleen deel 1)
+    {% include ds/organisms/communities.html part="talk" %}         (alleen deel 2)
   title, intro  optioneel (kop en tekst boven de IRC-room); talk_title: kop boven de telefoon
 {% endcomment %}
 {%- assign ds_c = site.data.communities_page -%}
@@ -28,6 +31,8 @@
 {%- capture ds_m_feeds -%}
 [{% assign ds_m_first = true %}{% for c in ds_m_fedi %}{% if c.id == ds_chat.hashtag %}{% continue %}{% endif %}{% if c.url and c.kind == "account" or c.url and c.kind == "hashtag" %}{% unless ds_m_first %},{% endunless %}{% assign ds_m_first = false %}{% assign ds_m_com = site.data.communities | where: "id", c.community | first %}{"url":{{ c.url | jsonify }},"community":{{ c.community | jsonify }},"name":{{ ds_m_com.name | jsonify }}}{% endif %}{% endfor %}]
 {%- endcapture -%}
+{%- assign ds_part = include.part | default: "all" -%}
+{%- if ds_part != "talk" %}
 <section class="ds-communities ds-section--center">
   <div class="ds-container">
     <h2>{{ include.title | default: "Communities" }}</h2>
@@ -47,13 +52,20 @@
       <div class="ds-communities__irc">{% include ds/molecules/irc.html feeds=ds_m_feeds topic="Wat onze communities posten op Mastodon" %}</div>
     </div>
     {%- endif %}
-
-    <div class="ds-communities__spacer" aria-hidden="true"><h2>&nbsp;</h2></div>
+  </div>
+</section>
+{%- endif %}
+{%- if ds_part != "communities" %}
+<section class="ds-communities ds-communities--talk ds-section--center">
+  <div class="ds-container">
     <div class="ds-communities__mastodon">
       <div class="ds-communities__talk">
       <h2 class="ds-communities__subtitle">{{ include.talk_title | default: "Praat mee" }}</h2>
+      {%- if ds_chat.intro %}
+      <p class="ds-communities__talk-intro">{{ ds_chat.intro }}</p>
+      {%- endif %}
       <div class="ds-communities__promo">
-        <p class="ds-communities__eyebrow">Praat mee op Mastodon</p>
+        <p class="ds-communities__eyebrow">Op Mastodon</p>
         <p class="ds-communities__tag">#{{ ds_m_hashtag }}</p>
         <p class="ds-communities__text">Wat er speelt, van iedereen die <strong>#{{ ds_m_hashtag }}</strong> gebruikt. Tik op een bericht om het te lezen en te reageren.</p>
         <p class="ds-communities__more">
@@ -61,6 +73,9 @@
           Iedereen kan ook direct <a href="https://{{ ds_m_open_server }}/auth/sign_up">een account maken op {{ ds_m_open_server }}</a>.
         </p>
       </div>
+      {%- if ds_chat.manifest %}
+      <p class="ds-communities__talk-more">{{ ds_chat.manifest | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      {%- endif %}
       </div>
       <div class="ds-communities__phone">
         <div class="ds-communities__statusbar" aria-hidden="true">
@@ -88,3 +103,4 @@
     </div>
   </div>
 </section>
+{%- endif %}
