@@ -1,0 +1,51 @@
+# Events: meetups, community calls, AMAs, hackathons: where and when communities meet.
+# Schema: /data/events.schema.json (items of "events"). Export: /data/events.json.
+# Model: /data/model/. Unknown values are left out, never guessed.
+#
+#   id, name, url, description
+#   kind           meetup | community-call | office-hours | ama | hackathon | workshop | conference |
+#                  webinar | other
+#   participation  watching | thinking | doing | learning
+#   start, end     one event: date and time, e.g. "2026-01-29T15:00:00+01:00"
+#   schedule       a series: the pattern, instead of start: { frequency, by_day, start_time, timezone }
+#                  frequency = ISO 8601 duration (P1M = monthly, P1W = weekly); by_day = iCalendar BYDAY
+#                  (-1TH = last Thursday, 1MO = first Monday). It is the usual pattern: put in the
+#                  description where the actual dates are. Without frequency: now and then, no fixed pattern.
+#   part_of        id of the series this event is part of
+#   organisers     ids in communities.yml
+#   about          what it is about: commons:<id>, community:<id>, organisation:<id>, project:<id>, topic:<id>
+#   channel        where it is online: id in channels.yml
+#   location       where it is physically: { name, address, url }
+#
+# A single date of a series only gets its own event when there is something to say about it.
+
+- id: standard-for-public-code-community-calls
+  kind: community-call
+  name: "Community calls Standard for Public Code"
+  url: https://www.standardforpubliccode.org/#community-calls
+  description: "Maandelijkse call in het Engels over de Standard for Public Code, meestal op de laatste donderdag van de maand om 15:00 uur. De datum en de agenda staan van tevoren bij de discussies op GitHub."
+  participation: thinking
+  schedule: { frequency: P1M, by_day: "-1TH", start_time: "15:00", timezone: Europe/Amsterdam }
+  organisers: [standard-for-public-code]
+  about: ["commons:standard-for-public-code"]
+  channel: standard-for-public-code-jitsi-meet
+
+# Dates so far, from the feed of opensourcewerken.nl: 14 Sep, 12 Oct, 16 Nov and 14 Dec 2026
+- id: standaard-voor-publieke-code-inloopuur
+  kind: office-hours
+  name: "Inloopuur Werken aan Publieke Code"
+  url: https://opensourcewerken.nl/events
+  description: "Maandelijks online inloopuur over hoe we de Standaard voor Publieke Code gebruiken in ons werk, en waar we daarbij tegenaan lopen. Meestal op de tweede maandag van de maand om 14:00 uur; de datum staat in de agenda van Opensourcewerken."
+  participation: thinking
+  schedule: { frequency: P1M, by_day: "2MO", start_time: "14:00", timezone: Europe/Amsterdam }
+  organisers: [standaard-voor-publieke-code]
+  about: ["commons:standaard-voor-publieke-code"]
+  channel: standaard-voor-publieke-code-jitsi-meet
+
+- id: developer-overheid-nl-meetups
+  kind: meetup
+  name: "Meetups developer.overheid.nl"
+  url: https://opensourcewerken.nl/events
+  description: "Af en toe een meetup van developer.overheid.nl. De data staan in de agenda van Opensourcewerken."
+  schedule: { timezone: Europe/Amsterdam }
+  organisers: [developer-overheid-nl]

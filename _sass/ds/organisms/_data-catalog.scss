@@ -1,0 +1,137 @@
+/* Data-catalog: kop + intro met een JSON-fragment ernaast, daaronder per dataset een kaart */
+.ds-data-catalog {
+    margin: 0;
+    padding: var(--cfnl-space-6) 0;
+    text-align: left;
+
+    :where(h1, h2, p, dl, dd, ul) { margin: 0; }
+    :where(ul) { padding: 0; list-style: none; }
+}
+
+.ds-data-catalog__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    align-items: center;
+    gap: var(--cfnl-space-5);
+
+    @media (max-width: 760px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.ds-data-catalog__intro {
+    h1 { text-align: left; text-transform: uppercase; }
+    p { margin-top: var(--cfnl-space-3); max-width: 36em; }
+}
+
+/* Decoratief: een stukje JSON in de huisstijlkleuren */
+.ds-data-catalog__sample {
+    margin: 0;
+    padding: var(--cfnl-space-4);
+    border-radius: var(--cfnl-radius);
+    background: var(--cfnl-color-green-dark);
+    color: #fff;
+    font-family: var(--cfnl-font-mono);
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre;
+    overflow-x: auto;
+
+    code { font: inherit; color: inherit; background: none; padding: 0; }
+    span { color: var(--cfnl-color-highlight); }
+}
+
+.ds-data-catalog__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: var(--cfnl-space-4);
+    margin-top: var(--cfnl-space-6) !important;
+}
+
+.ds-data-catalog__item {
+    margin: 0;
+    padding: var(--cfnl-space-4);
+    background: var(--cfnl-color-surface-muted);
+    border-top: 6px solid var(--cfnl-color-secondary);
+}
+
+.ds-data-catalog .ds-data-catalog__name {
+    font-size: var(--cfnl-font-size-l);
+    text-align: left;
+}
+
+.ds-data-catalog__text {
+    margin-top: var(--cfnl-space-2) !important;
+    color: var(--cfnl-color-text-muted);
+}
+
+/* Links: label klein erboven, pad of URL eronder */
+.ds-data-catalog__links {
+    display: grid;
+    gap: var(--cfnl-space-2);
+    margin-top: var(--cfnl-space-4) !important;
+
+    div { display: flex; flex-direction: column; line-height: 1.3; }
+    dt { color: var(--cfnl-color-text-muted); font-size: 12px; }
+    dd { font-weight: 700; overflow-wrap: anywhere; }
+    a { color: var(--cfnl-color-text); text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    code { font-family: var(--cfnl-font-mono); font-size: var(--cfnl-font-size-s); background: none; padding: 0; color: inherit; }
+}
+
+/* Datamodel (/data/model/): ASCII-diagram, tabellen en vocabulaire */
+.ds-data-model {
+    padding: var(--cfnl-space-6) 0;
+    text-align: left;
+
+    h1 { text-align: left; text-transform: uppercase; }
+    h2 { text-align: left; margin-top: var(--cfnl-space-6); }
+    p { max-width: 44em; }
+}
+
+.ds-data-model__diagram {
+    margin: var(--cfnl-space-5) 0 0;
+    padding: var(--cfnl-space-4);
+    border-radius: var(--cfnl-radius);
+    background: var(--cfnl-color-surface-muted);
+    border-top: 6px solid var(--cfnl-color-primary);
+    font-family: var(--cfnl-font-mono);
+    font-size: 13px;
+    line-height: 1.25;
+    color: var(--cfnl-color-text);
+    overflow-x: auto;
+}
+
+.ds-data-model__scroll { overflow-x: auto; margin-top: var(--cfnl-space-3); }
+
+.ds-data-model__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--cfnl-font-size-s);
+
+    th, td { text-align: left; vertical-align: top; padding: var(--cfnl-space-2) var(--cfnl-space-3) var(--cfnl-space-2) 0; border-bottom: 1px solid var(--cfnl-color-border); }
+    th { color: var(--cfnl-color-text-muted); font-weight: 400; font-size: 12px; }
+    small { color: var(--cfnl-color-text-muted); }
+    code { font-family: var(--cfnl-font-mono); white-space: nowrap; }
+}
+
+.ds-data-model__part th {
+    padding-top: var(--cfnl-space-5);
+    color: var(--cfnl-color-text);
+    font-family: var(--cfnl-font-heading);
+    font-size: var(--cfnl-font-size-m);
+    text-transform: uppercase;
+}
+
+.ds-data-model__note { font-size: var(--cfnl-font-size-s); color: var(--cfnl-color-text-muted); }
+
+.ds-data-model__vocab {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: var(--cfnl-space-2) var(--cfnl-space-5);
+    margin: var(--cfnl-space-3) 0 0;
+    font-size: var(--cfnl-font-size-s);
+
+    div { display: flex; flex-direction: column; padding: var(--cfnl-space-1) 0; }
+    div:target { background: var(--cfnl-color-surface-muted); outline: 6px solid var(--cfnl-color-surface-muted); }
+    dt code { font-family: var(--cfnl-font-mono); font-weight: 700; }
+    dd { margin: 0; color: var(--cfnl-color-text-muted); }
+}

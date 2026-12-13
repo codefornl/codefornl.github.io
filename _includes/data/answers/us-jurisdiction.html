@@ -1,0 +1,14 @@
+{%- comment -%}Antwoord: welke communities zitten op platforms onder Amerikaans recht? (kanaal van een community -> platform met jurisdiction US; digitale autonomie){%- endcomment -%}
+<ul class="ds-data-questions__answer">
+  {%- assign da_coms = site.data.communities | sort_natural: "name" %}
+  {%- for da_g in da_coms %}
+  {%- assign da_names = "" | split: "" %}
+  {%- assign da_chs = site.data.channels | where: "community", da_g.id %}
+  {%- for da_c in da_chs %}
+  {%- assign da_s = site.data.platforms | where: "id", da_c.platform | first %}
+  {%- if da_s.jurisdiction == "US" %}{% assign da_names = da_names | push: da_s.name %}{% endif %}
+  {%- endfor %}
+  {%- assign da_names = da_names | uniq | sort_natural %}
+  {%- if da_names.size > 0 %}<li>{{ da_g.name }} <small>{{ da_names | join: ", " }}</small></li>{% endif %}
+  {%- endfor %}
+</ul>

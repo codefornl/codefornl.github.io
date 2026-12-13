@@ -1,0 +1,16 @@
+---
+layout: ds
+permalink: /data/graaf/
+lang: nl
+title: Graaf
+description: "Verken de open data van Code for NL als graaf: communities, digital commons, kanalen, platforms, codebases, netwerken en events, en hoe ze samenhangen."
+---
+{% comment %}
+  De open data als graaf om te verkennen (organism data-graph). De graaf komt uit de JSON-exports op
+  /data/, via de verwijzingen uit het datamodel (/data/model/).
+{% endcomment %}
+{% capture intro %}
+<p class="ds-lead">Alle open data als één netwerk, op een bol. Wat met elkaar verbonden is, ligt dicht bij elkaar. Hoe meer verbindingen, hoe groter het bolletje. Klik op een bolletje en de bol draait het naar voren, met alles waarmee het verbonden is in een cirkel eromheen. In de tweede cirkel staat wat daar weer aan vastzit, zoals het platform waar een kanaal op staat. Sleep om de bol te draaien, en zoom met scrollen of de knoppen.</p>
+<p>De graaf komt rechtstreeks uit de <a href="/data/">open data</a>, volgens het <a href="/data/model/">datamodel</a>. Elk ding heeft een eigen adres, zoals <a href="#platform:code-for-nl-slack">#platform:code-for-nl-slack</a>, dus je kunt een link naar een ding delen.</p>
+{% endcapture %}
+{% include ds/organisms/data-graph.html title="Graaf" intro=intro %}

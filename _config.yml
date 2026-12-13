@@ -16,3 +16,7 @@ defaults:
       path: "img"
     values:
       image: true
+# Licentie van de open data op /data/ (en van de hele repo, zie LICENSE)
+data_license:
+  name: CC0 1.0
+  url: https://creativecommons.org/publicdomain/zero/1.0/

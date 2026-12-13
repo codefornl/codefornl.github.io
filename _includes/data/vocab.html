@@ -1,0 +1,35 @@
+{%- comment -%}
+  De eigen begrippen van het datamodel als RDFS (JSON-LD), uit de front matter van data/model/index.html
+  (vocabulary: [naam, uitleg] of [naam, uitleg, superklasse]).
+  Gebruikt in /data/model/vocab.jsonld en als <script type="application/ld+json"> op /data/model/, zodat
+  de IRI's https://codefor.nl/data/model/#<naam> ook voor machines te volgen zijn.
+{%- endcomment -%}
+{%- assign vm = site.pages | where: "url", "/data/model/" | first -%}
+{%- assign vbase = "https://codefor.nl/data/model/" -%}
+{
+  "@context": {
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "dct": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@graph": [
+    {
+      "@id": "{{ vbase }}",
+      "@type": "owl:Ontology",
+      "rdfs:label": { "@value": "Datamodel van Code for NL", "@language": "nl" },
+      "dct:license": { "@id": {{ site.data_license.url | jsonify }} }
+    }
+    {%- for v in vm.vocabulary %},
+    {
+      "@id": "{{ vbase }}#{{ v[0] }}",
+      "@type": "{% assign vfirst = v[0] | slice: 0 %}{% assign vup = vfirst | upcase %}{% if vfirst == vup %}rdfs:Class{% else %}rdf:Property{% endif %}",
+      "rdfs:label": {{ v[0] | jsonify }},
+      "rdfs:comment": { "@value": {{ v[1] | jsonify }}, "@language": "nl" },{% if v[2] %}
+      "rdfs:subClassOf": { "@id": {{ v[2] | jsonify }} },{% endif %}
+      "rdfs:isDefinedBy": { "@id": "{{ vbase }}" }
+    }
+    {%- endfor %}
+  ]
+}

@@ -2,19 +2,22 @@
   Organism: community-teams = waar hangen de development teams en communities uit?
   Bovenaan titel en intro met de wegwijzer ernaast (smal: eronder). Daaronder een overzicht: per
   team het logo en de naam (link naar de website), een korte tekst en per plek een icoon (atom platform-icon)
-  met het account of de organisatie. Daaronder per platform hoe je meedoet, en (met outro) een
+  met het account of de organisatie: eerst de website en andere pagina's van de community (url en links), dan de kanalen. De website
+  vervalt als een kanaal al dezelfde link heeft (zoals bij GovForges op Codeberg). Daaronder per platform hoe je meedoet, en (met outro) een
   afsluitend blok met tekst en de netwerk-illustratie ernaast.
   Onder de intro een aanmeldblok (aanmelden: kop, tekst, contactpersoon met portret uit
   _data/mensen.yaml, knop naar het e-mailadres).
-  Alles uit _data/communities.yml (teams, platforms, aanmelden).
+  Teksten, volgorde (teams) en weergave (platforms) uit _data/communities_page.yml; de communities uit
+  _data/communities.yml en hun kanalen uit _data/channels.yml (zie /data/model/).
 
     {% capture intro %}<p>…</p>{% endcapture %}
     {% include ds/organisms/community-teams.html title="Specifieke communities" intro=intro %}
 
   title, intro  kop en HTML voor de intro (optioneel)
+  aside         HTML voor in de zijkolom, onder de wegwijzer, zoals de molecule data-link (optioneel)
   outro_title, outro  kop en HTML voor het afsluitende blok met de netwerk-illustratie (optioneel)
 {% endcomment %}
-{%- assign ds_c = site.data.communities -%}
+{%- assign ds_c = site.data.communities_page -%}
 <section class="ds-community-teams">
   <div class="ds-container">
     <div class="ds-community-teams__head">
@@ -38,22 +41,35 @@
         </div>
         {%- endif %}
       </div>
-      <div class="ds-community-teams__signpost">{% include ds/atoms/signpost.html items=ds_c.platforms %}</div>
+      <div class="ds-community-teams__side">
+        <div class="ds-community-teams__signpost">{% include ds/atoms/signpost.html items=ds_c.platforms %}</div>
+        {{ include.aside }}
+      </div>
     </div>
 
     <ul class="ds-community-teams__list">
-      {%- for t in ds_c.teams %}
+      {%- for ds_tid in ds_c.teams %}
+      {%- assign t = site.data.communities | where: "id", ds_tid | first %}
+      {%- assign ds_channels = site.data.channels | where: "community", ds_tid %}
       <li class="ds-community-teams__team">
         <div class="ds-community-teams__title">
           {%- if t.logo == "codefornl" %}<span class="ds-community-teams__logo">{% include ds/atoms/logo.html part="mark" label="" %}</span>
           {%- elsif t.logo %}<span class="ds-community-teams__logo"><img src="{{ t.logo | relative_url }}" alt="" loading="lazy"></span>{% endif %}
-          <h2 class="ds-community-teams__name">{% if t.href %}<a href="{{ t.href }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h2>
+          <h2 class="ds-community-teams__name">{% if t.url %}<a href="{{ t.url }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</h2>
         </div>
-        {%- if t.text %}<p class="ds-community-teams__text">{{ t.text }}</p>{% endif %}
+        {%- if t.description %}<p class="ds-community-teams__text">{{ t.description }}</p>{% endif %}
         <ul class="ds-community-teams__links">
-          {%- for l in t.links %}
-          {%- assign ds_pf = ds_c.platforms[l.platform] %}
-          <li>{% if l.href %}<a href="{{ l.href }}">{% else %}<span class="ds-community-teams__nolink">{% endif %}{% include ds/atoms/platform-icon.html platform=l.platform %}<span class="ds-community-teams__label"><small>{{ ds_pf.name }}</small>{{ l.label }}</span>{% if l.href %}</a>{% else %}</span>{% endif %}</li>
+          {%- assign ds_same = ds_channels | where: "url", t.url | size %}
+          {%- if t.url and ds_same == 0 %}{% assign ds_host = t.url | remove: "https://" | remove: "http://" | remove: "www." | split: "/" | first %}{% assign ds_pf = ds_c.platforms["website"] %}
+          <li><a href="{{ t.url }}">{% include ds/atoms/platform-icon.html platform="website" %}<span class="ds-community-teams__label"><small>{{ ds_pf.name }}</small>{{ ds_host }}</span></a></li>
+          {%- endif %}
+          {%- for l in t.links %}{% if l.kind == "events" %}{% assign ds_lp = "calendar" %}{% else %}{% assign ds_lp = "website" %}{% endif %}{% assign ds_pf = ds_c.platforms[ds_lp] %}
+          <li><a href="{{ l.url }}">{% include ds/atoms/platform-icon.html platform=ds_lp %}<span class="ds-community-teams__label"><small>{{ ds_pf.name }}</small>{{ l.name }}</span></a></li>
+          {%- endfor %}
+          {%- for l in ds_channels %}
+          {%- include ds/channel-platform.html channel=l %}
+          {%- assign ds_pf = ds_c.platforms[ds_platform] %}
+          <li>{% if l.url %}<a href="{{ l.url }}">{% else %}<span class="ds-community-teams__nolink">{% endif %}{% include ds/atoms/platform-icon.html platform=ds_platform %}<span class="ds-community-teams__label"><small>{{ ds_pf.name }}</small>{{ l.name }}{% if l.description %}<small>{{ l.description }}</small>{% endif %}</span>{% if l.url %}</a>{% else %}</span>{% endif %}</li>
           {%- endfor %}
         </ul>
       </li>
@@ -68,8 +84,8 @@
       <li>
         {% include ds/atoms/platform-icon.html platform=ds_key px=40 %}
         <div>
-          <h3>{% if p.href %}<a href="{{ p.href }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
-          <p>{{ p.text }}</p>
+          <h3>{% if p.url %}<a href="{{ p.url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+          <p>{{ p.description }}</p>
         </div>
       </li>
       {%- endif %}

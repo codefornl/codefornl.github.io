@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /data/channels.json
+---
+{% include data/export.html name="channels" type="Channel" %}

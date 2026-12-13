@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/networks.schema.json",
+  "title": "Networks",
+  "description": "Open networks: a protocol nobody owns, on which many platforms work together, such as the Fediverse, Matrix or e-mail. The export https://codefor.nl/data/networks.json; the list in it is _data/networks.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "networks"
+  ],
+  "properties": {
+    "networks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/network"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "network": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "name",
+        "protocol"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "description": "Where to learn more.",
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "description": {
+          "type": "string"
+        },
+        "protocol": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "specification": {
+              "$ref": "common.schema.json#/$defs/url"
+            }
+          },
+          "additionalProperties": false
+        },
+        "wikidata": {
+          "$ref": "common.schema.json#/$defs/wikidata"
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

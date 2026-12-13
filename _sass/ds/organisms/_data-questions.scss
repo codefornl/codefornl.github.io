@@ -1,0 +1,61 @@
+/* Data-questions: vragen aan de open data, met antwoord, SPARQL en een knop om het zelf te proberen */
+.ds-data-questions {
+    padding: 0 0 var(--cfnl-space-6);
+    text-align: left;
+
+    h2 { text-align: left; }
+    :where(h3, p, ul, ol) { margin: 0; }
+}
+
+.ds-data-questions__intro { margin-top: var(--cfnl-space-3) !important; max-width: 44em; }
+
+.ds-data-questions__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: var(--cfnl-space-4);
+    margin-top: var(--cfnl-space-4) !important;
+    padding: 0;
+    list-style: none;
+}
+
+.ds-data-questions__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cfnl-space-3);
+    margin: 0;
+    padding: var(--cfnl-space-4);
+    background: var(--cfnl-color-surface-muted);
+    border-top: 6px solid var(--cfnl-color-highlight);
+}
+
+.ds-data-questions .ds-data-questions__question {
+    font-size: var(--cfnl-font-size-m);
+    text-align: left;
+}
+
+.ds-data-questions__answer {
+    padding: 0 !important;
+    list-style: none;
+    font-weight: 700;
+    line-height: 1.5;
+
+    small { font-weight: 400; color: var(--cfnl-color-text-muted); margin-left: 0.4em; }
+}
+
+.ds-data-questions__sparql {
+    margin-top: auto;
+    font-size: var(--cfnl-font-size-s);
+
+    summary { cursor: pointer; color: var(--cfnl-color-text-muted); }
+    pre {
+        margin: var(--cfnl-space-2) 0 0;
+        padding: var(--cfnl-space-3);
+        background: var(--cfnl-color-green-dark);
+        color: #fff;
+        font-family: var(--cfnl-font-mono);
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-x: auto;
+    }
+    code { font: inherit; color: inherit; background: none; padding: 0; }
+}

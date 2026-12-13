@@ -1,0 +1,195 @@
+---
+layout: ds
+permalink: /data/model/
+lang: nl
+title: Datamodel
+data_ld: [/data/model/vocab.jsonld]
+description: "Het datamodel van Code for NL: communities, digital commons, kanalen, platforms en netwerken, en wat eromheen staat. Een aanvulling op EduXS."
+entities:
+  - { part: core, term: Community, name: Community, schema: communities, type: "eigen begrip", nl: "Mensen die samenwerken, met of zonder rechtspersoon: een community, en ook een team of werkgroep (kind). Zorgt voor digital commons en heeft kanalen. Soms lid of onderdeel van een andere community, soms rond een platform, codebase of project. Heeft een website (url) en andere pagina's (links). Een community kijkt mee, denkt mee (soms: praat mee) of doet mee (soms: bouwt mee) in projecten.", example: "de Code for NL-community; de NL Design System-community; GovForges", data: true }
+  - { part: core, term: DigitalCommons, name: Digital commons, schema: commons, type: "eigen begrip", nl: "Wat een community samen maakt en onderhoudt, en iedereen mag gebruiken, aanpassen en delen. Vaak een codebase, soms een standaard, design system, documentatie of data. Ligt bij een of meer communities. Er kunnen projecten bij horen. Soms een vertaling van een andere, of erop gebaseerd.", example: "Standard for Public Code; Standaard voor Publieke Code", data: true }
+  - { part: core, term: Channel, name: Channel, schema: channels, type: "eigen begrip", nl: "Een plek waar een community praat, waar je haar volgt of waar je samenwerkt: een Slack-kanaal, Mastodon-account, hashtag, Signal-groep, forum, nieuwsbrief, mailadres, een agenda (zoals op Meetup) of een plek voor code. De naam laat zien waar het is, de beschrijving wat je er vindt. Staat op een platform, in een netwerk, of allebei. De website en andere pagina's van de community zelf zijn geen kanaal, maar url en links van de community.", example: "#CodeForNL; codeberg.org/GovForges", data: true }
+  - { part: core, term: Platform, name: Platform, schema: platforms, type: "schema:Service", nl: "Een instantie van een codebase, waar kanalen op staan. Hoort soms bij een open netwerk, zoals social.codefor.nl bij de Fediverse. Wie het aanbiedt, wie het host en onder welk recht (jurisdiction) zijn eigenschappen, net als open toegankelijk, gratis en in de EU gehost. Soms is een platform zelf lid van een community, zoals code.overheid.nl van GovForges. role zegt waarvoor: om samen te werken (waar communities en kanalen zitten) en/of voor het domein, zoals de diensten in EduXS.", example: "social.codefor.nl; code.overheid.nl; Code for NL Slack", eduxs: "Service (daar alleen het domein)", data: true }
+  - { part: core, term: Codebase, name: Codebase, schema: codebases, type: "schema:SoftwareSourceCode", nl: "De software waarvan een platform een instantie is, open source of niet. Een open source codebase is een digital commons.", example: "Mastodon; Forgejo; Mattermost; Slack", data: true }
+  - { part: core, term: Network, name: Network, schema: networks, type: "eigen begrip", nl: "Een open netwerk zonder eigenaar: een open protocol waarop veel platforms samenwerken. Een kanaal kan in een netwerk staan zonder vast platform, zoals een hashtag of een mailadres. Verdwijnt een platform, dan kun je naar een ander platform in hetzelfde netwerk.", example: "Fediverse; Matrix; e-mail; web; IRC", data: true }
+  - { part: around, term: Event, name: Event, schema: events, type: "schema:Event", nl: "Een meetup, community call, AMA of hackathon: waar we elkaar zien. Georganiseerd door communities, over projecten, digital commons, communities of topics, los (start) of als reeks (schedule), met een vast patroon of af en toe, online via een kanaal en/of op een locatie. Je kijkt, denkt, doet of leert mee.", example: "een AMA over CoronaMelder; de maandelijkse community call", data: true }
+  - { part: around, term: Organisation, name: Organisation, schema: organisations, type: "schema:Organization", nl: "Een rechtspersoon: een stichting, vereniging, bedrijf, overheid of onderzoeksinstelling. Voor nu laten we organisaties buiten onze data: we beginnen bij de communities. Wie een platform aanbiedt of host, staat als tekst bij het platform.", example: "een stichting achter een project", eduxs: Organisation, data: false }
+  - { part: around, term: Project, name: Project, schema: projects, type: "schema:Project", nl: "Waar communities en organisaties samen aan werken: software, een vertaling, een programma. Kan bij een of meer digital commons horen.", example: "NL Design System; CoronaMelder", eduxs: Collaboration, data: false }
+  - { part: around, term: Topic, name: Topic, schema: topics, type: "schema:DefinedTerm", nl: "Een onderwerp uit een vaste lijst, waar alles over kan gaan. Een topic kan bredere topics hebben.", example: "digitale autonomie; publieke code", eduxs: Topic, data: false }
+relations:
+  - [DigitalCommons, stewards, Community, "de Standard for Public Code ligt bij de internationale community"]
+  - [Channel, community, Community, "#CodeForNL is van de Code for NL-community"]
+  - [Channel, platform, Platform, "#nl-design-system staat op de Code for NL Slack"]
+  - [Platform, codebase, Codebase, "social.codefor.nl is een instantie van Mastodon"]
+  - [Channel, network, Network, "#CodeForNL staat in de Fediverse"]
+  - [Platform, network, Network, "social.codefor.nl hoort bij de Fediverse"]
+  - [Community, part_of, Community, "een team hoort bij een community"]
+  - [Community, member_of, Community, "een community is lid van een samenwerking van communities"]
+  - [Platform, member_of, Community, "code.overheid.nl is lid van GovForges"]
+  - [Community, follows, Community, "een projectgroep zet het werk van een eerdere voort"]
+  - [Community, about, "Platform / Codebase / Project", "de code.overheid.nl-community is de community rond het platform code.overheid.nl"]
+  - [Project, doing, Community, "meedoen, meebouwen: de Digilab-community bouwt mee"]
+  - [Project, thinking, Community, "meedenken, meepraten: de NL Design System-community denkt mee"]
+  - [Project, watching, Community, "meekijken: de Code for NL-community kijkt mee"]
+  - [Project, organisations, Organisation, "achter een project staat een stichting"]
+  - [Event, organisers, Community, "de Code for NL-community organiseert een AMA"]
+  - [Event, about, "Project / DigitalCommons / Community / Topic", "de community call gaat over de Standard for Public Code"]
+  - [Event, part_of, Event, "deze call is deel van de maandelijkse community call"]
+  - [Event, channel, Channel, "de community call is online in een Jitsi-room"]
+  - [Event, participation, "watching / thinking / doing / learning", "een meekijksessie; een hackathon is meedoen"]
+  - [DigitalCommons, translation_of, DigitalCommons, "de Standaard voor Publieke Code is de vertaling van de Standard for Public Code"]
+  - [DigitalCommons, based_on, DigitalCommons, "de ene bouwt voort op de andere"]
+  - [Project, commons, DigitalCommons, "een vertaalproject hoort bij de Standaard voor Publieke Code"]
+  - [Channel, platform, Platform, "codeberg.org/GovForges staat op Codeberg"]
+  - [Topic, broader, Topic, "publieke code valt onder open source"]
+  - [Bijna alles, topics, Topic, "de NL Design System-community gaat over toegankelijkheid"]
+  - [Alles, same_as, "EduXS, Wikidata, …", "GitHub is Q364 op Wikidata"]
+vocabulary:
+  - [Community, "type: een community: mensen die samenwerken, ook een team of werkgroep (communities.json)", "schema:Organization"]
+  - [Channel, "type: een kanaal (channels.json)"]
+  - [Network, "type: een open netwerk (networks.json)"]
+  - [DigitalCommons, "type: een digital commons (commons.json)", "schema:CreativeWork"]
+  - [communities, "lijst met communities in een export"]
+  - [organisations, "bij Project: de organisaties erachter (nog zonder data)"]
+  - [hosting, "bij Platform: wie het platform host, als tekst, als dat een ander is dan de aanbieder"]
+  - [jurisdiction, "bij Platform: onder welk recht het platform wordt aangeboden (ISO 3166-1)"]
+  - [role, "bij Platform: waarvoor het platform is (collaboration en/of domain)"]
+  - [collaboration, "bij role: om samen te werken; hier zitten communities en hun kanalen"]
+  - [domain, "bij role: gebruikt door de publieke sector zelf, zoals een Service in EduXS"]
+  - [channels, "lijst met kanalen in een export"]
+  - [platforms, "lijst met platforms in een export"]
+  - [codebases, "lijst met codebases in een export"]
+  - [codebase, "bij Platform: de codebase waarvan het een instantie is (id); bij Channel: de codebase, als het platform nog niet bekend is (id)"]
+  - [networks, "lijst met netwerken in een export"]
+  - [events, "lijst met events in een export"]
+  - [commons, "lijst met digital commons in een export; bij Project: de digital commons waar het bij hoort (ids)"]
+  - [stewards, "bij DigitalCommons: de communities die ervoor zorgen (ids)"]
+  - [topics, "lijst met topics in een export; bij andere begrippen: waar het over gaat"]
+  - [community, "bij Channel: de community van wie het kanaal is (id)"]
+  - [links, "bij Community: andere webpagina's van de community, met name, url en kind (website, docs, join, news, events of contact)"]
+  - [organisers, "bij Event: welke communities het organiseren (ids)"]
+  - [follows, "bij Community: communities waarvan deze het werk voortzet (ids)"]
+  - [about, "bij Community: het platform, de codebase of het project waar de community omheen zit (platform:id, codebase:id of project:id)"]
+  - [doing, "bij Project: communities die meedoen, meebouwen (ids); bij participation: meedoen"]
+  - [thinking, "bij Project: communities die meedenken, meepraten (ids); bij participation: meedenken"]
+  - [watching, "bij Project: communities die meekijken (ids); bij participation: meekijken"]
+  - [learning, "bij participation: meeleren"]
+  - [participation, "bij Event: hoe je meedoet (watching, thinking, doing of learning)"]
+  - [kind, "soort: van een community (community, team, working-group), een kanaal (channel, account, hashtag, calendar, …), een platform (service, infrastructure), een event (meetup, community-call, ama, …) of een digital commons (codebase, standard, design-system, …)"]
+  - [platform, "bij Channel: het platform waarop het kanaal staat (id)"]
+  - [network, "bij Channel en Platform: het netwerk (id)"]
+  - [category, "bij Platform: waarvoor je het platform gebruikt (chat, code-hosting, …)"]
+  - [status, "bij Platform: live, disabled of discontinued; bij Project: active, finished of archived; bij DigitalCommons: in-development, active of archived"]
+  - [eu_hosted, "bij Platform: in de EU gehost (true/false)"]
+  - [access, "bij Platform: wie het platform kan gebruiken"]
+  - [open, "bij access: iedereen kan zich zonder uitnodiging aanmelden"]
+  - [account_required, "bij access: je hebt een account nodig om mee te doen"]
+  - [free, "bij access: gratis te gebruiken"]
+  - [open_source, "bij Codebase: open source (true/false)"]
+  - [protocol, "bij Network: het open protocol"]
+  - [specification, "bij protocol: link naar de specificatie"]
+  - [channel, "bij Event: waar het online plaatsvindt (id)"]
+---
+{% comment %}
+  Het datamodel van Code for NL (een aanvulling op EduXS): begrippen, relaties en de vocabulaire van de JSON-LD-exports.
+  De ankers bij de vocabulaire (#Channel, #kind, …) zijn de IRI's van onze eigen begrippen
+  (@vocab in /data/context.jsonld): laat ze niet zomaar verdwijnen.
+  Wijzen in context.jsonld twee velden van hetzelfde begrip naar dezelfde dataset (zoals member_of en part_of),
+  dan moet hun @context als tekst verschillen (een extra "@version": 1.1 of "@propagate": true). Anders
+  maakt de bibliotheek PyLD van de tweede verwijzing tekst in plaats van een link.
+{% endcomment %}
+<section class="ds-data-model">
+  <div class="ds-container">
+    <h1>Datamodel</h1>
+    <p class="ds-lead">Wij zijn de community van mensen die aan publieke tech werken. We willen elkaar kunnen vinden en samenwerken. Daarom beschrijft ons datamodel wie we zijn, wat we samen maken, en waar en wanneer je ons vindt.</p>
+    <p>De kern is een cirkel. We werken samen in <b>communities</b>, met of zonder rechtspersoon. Ook een team of een werkgroep kan een community zijn. Samen zorgen we voor <b>digital commons</b>: wat we maken en onderhouden, en iedereen mag gebruiken, zoals de Standaard voor Publieke Code. Vaak is dat een codebase. We komen samen in <b>kanalen</b>, en die staan op <b>platforms</b>. Een platform is zelf weer een instantie van een <b>codebase</b>. Is die open source, dan is het een digital commons en is de cirkel rond. Is hij gesloten, zoals bij Slack of LinkedIn, dan hangen we af van een ander. Zo kunnen we onze data vragen hoe digitaal autonoom we samenwerken. Een platform hoort soms bij een open <b>netwerk</b> zonder eigenaar, zoals de Fediverse. Daar kunnen we ook zonder vast platform zijn, met een hashtag of een mailadres, en verhuizen als een platform verdwijnt.</p>
+    <p>Wie een platform aanbiedt of host, en onder welk recht, zijn eigenschappen van het platform, geen eigen begrippen. Om de kern heen staan onze events (wanneer we elkaar zien), projecten, organisaties en topics.</p>
+    <p>Ons model is een aanvulling op <a href="https://eduxs.eu">EduXS</a>, dat het digitale onderwijsecosysteem in kaart brengt: organisaties, de samenwerkingen waarin ze projecten doen, standaarden, diensten, documenten, financiering en topics. Dat overzicht is super goed. Organisaties, projecten, diensten en topics sluiten bij ons daarop aan. We zouden het zinvol vinden als EduXS een zusje krijgt voor publieke tech, een PublicXS, en dat maken we graag. Voor ons heeft dat nu alleen nog geen prioriteit: we beginnen bij de mensen.</p>
+    <p>Elk begrip heeft een eigen dataset met een <a href="https://json-schema.org">JSON Schema</a>. Ze verwijzen naar elkaar met een <code>id</code>. Veldnamen volgen schema.org waar het kan; de exports zijn ook <a href="https://json-ld.org">JSON-LD</a>, met de context in <a href="/data/context.jsonld"><code>context.jsonld</code></a>. Alles staat onder CC0. Wat ook in EduXS staat, koppelen we met <code>same_as</code>. De data zelf staat op <a href="/data/">/data/</a>, en als netwerk in de <a href="/data/graaf/">graaf</a>.</p>
+
+<pre class="ds-data-model__diagram" role="img" lang="en" aria-label="Diagram of the core of the data model, a circle. A Community stewards Digital Commons and has Channels. A Channel is on a Platform and in a Network. A Platform is an instance of a Codebase and can be part of a Network, which is open and has no owner. When the codebase is open source, it is a digital commons. Provider, jurisdiction, hosting and eu_hosted are properties of the platform.">
+ THE CORE: a circle
+
+        ┌───────────┐                   stewards                    ┌─────────────────┐
+        │ COMMUNITY │──────────────────────────────────────────────▶│ DIGITAL COMMONS │
+        └───────────┘                                               └─────────────────┘
+              │                                                              ▲
+              │                                                              ┆ open source:
+              │ has                                                          ┆ the codebase is
+              │                                                              ┆ a digital
+              ▼                                                              ┆ commons
+        ┌───────────┐       on        ┌─────────────────┐ instance of ┌─────────────┐
+        │  CHANNEL  │────────────────▶│     PLATFORM    │────────────▶│   CODEBASE  │
+        └───────────┘                 ├┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┤             └─────────────┘
+              │                       │ provider        │
+              │                       │ jurisdiction    │
+              │                       │ hosting         │
+              │ in                    │ eu_hosted       │
+              │                       └─────────────────┘
+              │                                │
+              │                                │ part of
+              │                                │
+              ▼                                ▼
+        ┌───────────────────────────────────────────────┐
+        │                    NETWORK                    │
+        │                 open, no owner                │
+        └───────────────────────────────────────────────┘
+</pre>
+<ul class="ds-data-model__note">
+  <li>Of een codebase open source is, staat bij de codebase (<code>open_source</code>). Een platform is in schema.org een <code>Service</code>, een codebase <code>SoftwareSourceCode</code>.</li>
+  <li><b>Community</b>: ook een team of werkgroep. Een community kan lid zijn van een andere, en een platform ook: code.overheid.nl is lid van GovForges. Wie een community organiseert (een stichting, een kernteam) laten we voor nu weg.</li>
+  <li><b>Event</b>: wanneer we elkaar zien, georganiseerd door een community, online via een kanaal; los of als reeks, met een vast patroon of af en toe.</li>
+  <li><b>Project</b>: communities kijken, denken of doen mee; organisaties staan erachter; een project kan bij een digital commons horen.</li>
+  <li><b>Topic</b>: waar alles over gaat, met bredere topics (broader). Alles kan same_as naar EduXS of Wikidata.</li>
+</ul>
+
+    <h2>Begrippen</h2>
+    <div class="ds-data-model__scroll">
+    <table class="ds-data-model__table">
+      <thead><tr><th>Begrip</th><th>Wat het is</th><th>Voorbeeld</th><th>Schema</th><th>Data</th></tr></thead>
+      {%- assign ds_parts = "core|De kern: communities, digital commons, kanalen, platforms en netwerken;around|Om de kern heen" | split: ";" %}
+      {%- for ds_part in ds_parts %}{% assign ds_pp = ds_part | split: "|" %}
+      <tbody>
+        <tr class="ds-data-model__part"><th colspan="5" scope="rowgroup">{{ ds_pp[1] }}</th></tr>
+        {%- assign ds_es = page.entities | where: "part", ds_pp[0] %}
+        {%- for e in ds_es %}
+        <tr id="{{ e.term | downcase }}-entity">
+          <td><b>{{ e.name }}</b><br><small>{% if e.name != e.term %}in de data: <code>{{ e.term }}</code><br>{% endif %}{{ e.type }}{% if e.eduxs and e.eduxs != e.term %}<br>EduXS: {{ e.eduxs }}{% endif %}</small></td>
+          <td>{{ e.nl }}</td>
+          <td>{{ e.example }}</td>
+          {%- capture ds_sp %}/data/{{ e.schema }}.schema.json{% endcapture %}
+          <td><a href="{% include data/schema-reader.html path=ds_sp %}"><code>{{ e.schema }}.schema.json</code></a></td>
+          <td>{% if e.data %}<a href="/data/{{ e.schema }}.json"><code>{{ e.schema }}.json</code></a>{% else %}<small>nog geen data</small>{% endif %}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+      {%- endfor %}
+    </table>
+    </div>
+    <p class="ds-data-model__note">Gedeelde definities, zoals <code>id</code>, land en licentie, staan in <a href="{% include data/schema-reader.html path="/data/common.schema.json" %}"><code>common.schema.json</code></a>. Een verwijzing is in de JSON het <code>id</code> van een item in een andere dataset. Elk item heeft in de export de IRI <code>&lt;dataset-URL&gt;#&lt;id&gt;</code>, en in de JSON-LD wordt elke verwijzing een link naar die IRI: <code>"codebase": "mastodon"</code> bij een platform wijst naar <code>https://codefor.nl/data/codebases.json#mastodon</code>. Met <code>wikidata</code> koppelen we items aan <a href="https://www.wikidata.org">Wikidata</a> (<code>schema:sameAs</code>).</p>
+
+    <h2>Relaties</h2>
+    <div class="ds-data-model__scroll">
+    <table class="ds-data-model__table">
+      <thead><tr><th>Van</th><th>Veld</th><th>Naar</th><th>Voorbeeld</th></tr></thead>
+      <tbody>
+        {%- for r in page.relations %}
+        <tr><td>{{ r[0] }}</td><td><code>{{ r[1] }}</code></td><td>{{ r[2] }}</td><td>{{ r[3] }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="vocabulaire">Vocabulaire</h2>
+    <p>Wat schema.org niet kent, heeft een eigen naam. In de JSON-LD is dat <code>https://codefor.nl/data/model/#&lt;naam&gt;</code>, en die link komt hier uit.</p>
+    <p>Als RDF staat de vocabulaire in <a href="/data/model/vocab.jsonld"><code>vocab.jsonld</code></a>; deze pagina bevat hem ook zelf, als JSON-LD.</p>
+    <dl class="ds-data-model__vocab">
+      {%- for v in page.vocabulary %}
+      <div id="{{ v[0] }}"><dt><code>{{ v[0] }}</code></dt><dd>{{ v[1] }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+  <script type="application/ld+json">
+{% include data/vocab.html %}
+  </script>
+</section>

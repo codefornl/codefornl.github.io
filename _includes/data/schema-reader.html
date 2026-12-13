@@ -1,0 +1,7 @@
+{%- comment -%}
+  Adres om een JSON Schema leesbaar te tonen, in de reader van het algoritmeregister: met het volledige
+  adres van het schema achter url=. Voor mensen; machines volgen de link naar het schema zelf.
+    <a href="{% include data/schema-reader.html path="/data/communities.schema.json" %}">…</a>
+  path  pad van het schema op onze site
+{%- endcomment -%}
+https://www.algoritmeregister.org/schemas/reader.html?url=https://codefor.nl{{ include.path }}

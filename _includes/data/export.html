@@ -1,0 +1,27 @@
+{%- comment -%}
+  Export van een dataset uit _data/ als JSON(-LD), volgens /data/<name>.schema.json.
+    {% include data/export.html name="communities" type="Community" %}
+  name   dataset: _data/<name>.yml, /data/<name>.json, /data/<name>.schema.json
+  type   JSON-LD-type van elk item (zie /data/context.jsonld)
+  Elk item krijgt "@id" (<export-URL>#<id>) en "@type"; paden op onze site ("/…") worden volledige
+  URL's, en logo "codefornl" wordt ons logo.
+{%- endcomment -%}
+{%- assign dx_base = "https://codefor.nl" -%}
+{%- assign dx_url = dx_base | append: "/data/" | append: include.name | append: ".json" -%}
+{
+  "@context": "{{ dx_base }}/data/context.jsonld",
+  "@id": "{{ dx_url }}",
+  "@type": "Dataset",
+  "$schema": "{{ dx_base }}/data/{{ include.name }}.schema.json",
+  "license": {{ site.data_license.url | jsonify }},
+  "{{ include.name }}": [
+    {%- for dx_item in site.data[include.name] %}
+    {%- assign dx_json = dx_item | jsonify
+      | replace: '"logo":"codefornl"', '"logo":"https://codefor.nl/img/logo/codefornl.svg"'
+      | replace: '"logo":"/', '"logo":"https://codefor.nl/'
+      | replace: '"url":"/', '"url":"https://codefor.nl/'
+      | replace: '"image":"/', '"image":"https://codefor.nl/' %}
+    {"@id":{{ dx_url | append: "#" | append: dx_item.id | jsonify }},"@type":{{ include.type | jsonify }},{{ dx_json | remove_first: "{" }}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}

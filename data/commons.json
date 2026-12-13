@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /data/commons.json
+---
+{% include data/export.html name="commons" type="DigitalCommons" %}

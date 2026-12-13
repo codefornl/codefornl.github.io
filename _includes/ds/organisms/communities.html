@@ -1,29 +1,66 @@
 {% comment %}
-  Organism: communities = waar praat je mee? Een telefoon (zwart toestel, haaks, statusbalk) met de
-  chat-molecule (alle code daarvan zit in de molecule en /js/ds/chat.js), en ernaast als
-  "reclameblok" (breed: de telefoon licht ingedraaid en een stukje eroverheen): donkergroen met #CodeForNL en links voor een
-  invite of een account op een open server (op een smal scherm erboven, zonder overlap); daaronder
-  als aside "Specifieke communities" met een wegwijzer links en tekst en knop rechts, naar de pagina /communities/.
-  Alles uit _data/communities.yml.
+  Organism: communities = onze communities en waar je meepraat, in twee delen.
+  1. "Communities": over de volle breedte een IRC-room (molecule irc) met wat onze communities posten,
+     met daaroverheen als zwevend bordje de aside "Specifieke communities": een wegwijzer links en tekst
+     en knop rechts, naar de pagina /communities/ (op een smal scherm boven de room, zonder overlap).
+     De room toont de berichten van alle kanalen van onze communities in de Fediverse: accounts en
+     hashtags uit _data/channels.yml, behalve #CodeForNL (die staat al in de telefoon).
+  2. "Praat mee" (de kop links, net boven het groene blok; waar een gewone kop zou staan, blijft de
+     ruimte leeg, even hoog): een telefoon (zwart toestel, haaks, statusbalk) met de chat-molecule (alle code
+     daarvan zit in de molecule en /js/ds/chat.js), en ernaast als "reclameblok" (breed: de telefoon
+     licht ingedraaid en een stukje eroverheen): donkergroen met #CodeForNL en links voor een invite of
+     een account op een open server (op een smal scherm erboven, zonder overlap).
+  Teksten uit _data/communities_page.yml (chat, specifiek); hashtag en servers via ids uit
+  _data/channels.yml en _data/platforms.yml.
     {% include ds/organisms/communities.html %}
-  title, intro  optioneel
+  title, intro  optioneel (kop en tekst boven de IRC-room); talk_title: kop boven de telefoon
 {% endcomment %}
-{%- assign ds_c = site.data.communities -%}
-{%- assign ds_m = ds_c.mastodon -%}
+{%- assign ds_c = site.data.communities_page -%}
+{%- assign ds_chat = ds_c.chat -%}
+{%- assign ds_m_tag = site.data.channels | where: "id", ds_chat.hashtag | first -%}
+{%- assign ds_m_hashtag = ds_m_tag.name | split: " " | first | remove_first: "#" -%}
+{%- assign ds_m_srv = site.data.platforms | where: "id", ds_chat.server | first -%}
+{%- assign ds_m_server = ds_m_srv.name -%}
+{%- assign ds_m_open = site.data.platforms | where: "id", ds_chat.open_server | first -%}
+{%- assign ds_m_open_server = ds_m_open.name -%}
+{%- assign ds_m_invite = ds_chat.invite_email -%}
+{%- assign ds_m_fedi = site.data.channels | where: "network", "fediverse" -%}
+{%- capture ds_m_feeds -%}
+[{% assign ds_m_first = true %}{% for c in ds_m_fedi %}{% if c.id == ds_chat.hashtag %}{% continue %}{% endif %}{% if c.url and c.kind == "account" or c.url and c.kind == "hashtag" %}{% unless ds_m_first %},{% endunless %}{% assign ds_m_first = false %}{% assign ds_m_com = site.data.communities | where: "id", c.community | first %}{"url":{{ c.url | jsonify }},"community":{{ c.community | jsonify }},"name":{{ ds_m_com.name | jsonify }}}{% endif %}{% endfor %}]
+{%- endcapture -%}
 <section class="ds-communities ds-section--center">
   <div class="ds-container">
     <h2>{{ include.title | default: "Communities" }}</h2>
     <p class="ds-communities__intro">{{ include.intro | default: "Code for NL is een netwerk van communities. Praat mee, deel wat je doet en vind mensen die aan hetzelfde werken." }}</p>
 
+    {%- assign ds_s = ds_c.specifiek %}
+    {%- if ds_s %}
+    <div class="ds-communities__board">
+      <aside class="ds-communities__specific" aria-label="{{ ds_s.title }}">
+        <div class="ds-communities__signpost">{% include ds/atoms/signpost.html items=ds_c.platforms %}</div>
+        <div class="ds-communities__specific-body">
+          <p class="ds-communities__eyebrow">{{ ds_s.title }}</p>
+          <p class="ds-communities__text">{{ ds_s.text }}</p>
+          <p class="ds-communities__action">{% include ds/atoms/button.html label=ds_s.cta href=ds_s.href variant="secondary" small="true" %}</p>
+        </div>
+      </aside>
+      <div class="ds-communities__irc">{% include ds/molecules/irc.html feeds=ds_m_feeds topic="Wat onze communities posten op Mastodon" %}</div>
+    </div>
+    {%- endif %}
+
+    <div class="ds-communities__spacer" aria-hidden="true"><h2>&nbsp;</h2></div>
     <div class="ds-communities__mastodon">
+      <div class="ds-communities__talk">
+      <h2 class="ds-communities__subtitle">{{ include.talk_title | default: "Praat mee" }}</h2>
       <div class="ds-communities__promo">
         <p class="ds-communities__eyebrow">Praat mee op Mastodon</p>
-        <p class="ds-communities__tag">#{{ ds_m.hashtag }}</p>
-        <p class="ds-communities__text">Wat er speelt, van iedereen die <strong>#{{ ds_m.hashtag }}</strong> gebruikt. Tik op een bericht om het te lezen en te reageren.</p>
+        <p class="ds-communities__tag">#{{ ds_m_hashtag }}</p>
+        <p class="ds-communities__text">Wat er speelt, van iedereen die <strong>#{{ ds_m_hashtag }}</strong> gebruikt. Tik op een bericht om het te lezen en te reageren.</p>
         <p class="ds-communities__more">
-          Nog geen Mastodon? Ben je lid van de Code for NL-community, dan kun je terecht op {{ ds_m.server }}: <a href="mailto:{{ ds_m.invite_email }}?subject=Invite%20voor%20{{ ds_m.server }}">vraag een invite</a>.
-          Iedereen kan ook direct <a href="https://{{ ds_m.open_server }}/auth/sign_up">een account maken op {{ ds_m.open_server }}</a>.
+          Nog geen Mastodon? Ben je lid van de Code for NL-community, dan kun je terecht op {{ ds_m_server }}: <a href="mailto:{{ ds_m_invite }}?subject=Invite%20voor%20{{ ds_m_server }}">vraag een invite</a>.
+          Iedereen kan ook direct <a href="https://{{ ds_m_open_server }}/auth/sign_up">een account maken op {{ ds_m_open_server }}</a>.
         </p>
+      </div>
       </div>
       <div class="ds-communities__phone">
         <div class="ds-communities__statusbar" aria-hidden="true">
@@ -32,7 +69,7 @@
           <span class="ds-communities__battery"></span>
         </div>
         <div class="ds-communities__chat">
-          {% include ds/molecules/chat.html server=ds_m.server tag=ds_m.hashtag %}
+          {% include ds/molecules/chat.html server=ds_m_server tag=ds_m_hashtag %}
         </div>
         <div class="ds-communities__homebar" aria-hidden="true"><span></span></div>
       </div>
@@ -49,17 +86,5 @@
         })();
       </script>
     </div>
-
-    {%- assign ds_s = ds_c.specifiek %}
-    {%- if ds_s %}
-    <aside class="ds-communities__specific" aria-label="{{ ds_s.title }}">
-      <div class="ds-communities__signpost">{% include ds/atoms/signpost.html items=ds_c.platforms %}</div>
-      <div class="ds-communities__specific-body">
-        <p class="ds-communities__eyebrow">{{ ds_s.title }}</p>
-        <p class="ds-communities__text">{{ ds_s.text }}</p>
-        <p class="ds-communities__action">{% include ds/atoms/button.html label=ds_s.cta href=ds_s.href variant="secondary" small="true" %}</p>
-      </div>
-    </aside>
-    {%- endif %}
   </div>
 </section>

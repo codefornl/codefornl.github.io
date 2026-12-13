@@ -1,0 +1,11 @@
+{%- comment -%}Antwoord: welke communities praten op Slack? (communities met een kanaal op een platform dat een instantie is van de codebase slack){%- endcomment -%}
+{%- assign da_ids = "" | split: "" -%}
+{%- assign da_svcs = site.data.platforms | where: "codebase", "slack" -%}
+{%- for da_s in da_svcs %}{% assign da_g = site.data.channels | where: "platform", da_s.id | map: "community" %}{% assign da_ids = da_ids | concat: da_g %}{% endfor -%}
+{%- assign da_ids = da_ids | uniq -%}
+{%- assign da_names = "" | split: "" -%}
+{%- for da_id in da_ids %}{% assign da_o = site.data.communities | where: "id", da_id | first %}{% assign da_names = da_names | push: da_o.name %}{% endfor -%}
+<ul class="ds-data-questions__answer">
+  {%- assign da_names = da_names | sort_natural %}
+  {%- for da_n in da_names %}<li>{{ da_n }}</li>{% endfor %}
+</ul>

@@ -1,0 +1,50 @@
+# Networks: open protocols that nobody owns, on which many platforms work together.
+# A channel (where a community talks) lives on a platform (_data/platforms.yml) or in a network.
+# Schema: /data/networks.schema.json. Export: /data/networks.json.
+#
+#   id         stable identifier (platforms and channels refer to it with network:)
+#   name, url, description
+#   protocol   name + specification (link)
+#   wikidata   optional, Wikidata item (only fill in when checked)
+
+- id: fediverse
+  name: Fediverse
+  wikidata: https://www.wikidata.org/wiki/Q30325419
+  url: https://jointhefediverse.net
+  description: Social networks that talk to each other, such as Mastodon, PeerTube and Mobilizon. You follow accounts and hashtags from any server.
+  protocol:
+    name: ActivityPub
+    specification: https://www.w3.org/TR/activitypub/
+
+- id: matrix
+  name: Matrix
+  wikidata: https://www.wikidata.org/wiki/Q22906785
+  url: https://matrix.org
+  description: An open, federated chat network. You choose your own server and app.
+  protocol:
+    name: Matrix
+    specification: https://spec.matrix.org/
+
+- id: irc
+  name: IRC
+  wikidata: https://www.wikidata.org/wiki/Q73
+  description: Classic, open chat channels on IRC networks such as Libera.Chat.
+  protocol:
+    name: IRC
+    specification: https://www.rfc-editor.org/rfc/rfc1459
+
+- id: email
+  name: E-mail
+  wikidata: https://www.wikidata.org/wiki/Q9158
+  description: E-mail addresses and mailing lists.
+  protocol:
+    name: SMTP
+    specification: https://www.rfc-editor.org/rfc/rfc5321
+
+- id: web
+  name: Web
+  wikidata: https://www.wikidata.org/wiki/Q466
+  description: Websites, blogs and RSS feeds.
+  protocol:
+    name: HTTP
+    specification: https://www.rfc-editor.org/rfc/rfc9110

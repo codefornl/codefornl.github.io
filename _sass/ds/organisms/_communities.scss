@@ -1,13 +1,38 @@
 /*
- * Communities: een telefoon met de chat, licht ingedraaid zoals een productfoto, die breed een
- * stukje over het groene "reclameblok" ernaast valt; smal staat het blok erboven, zonder overlap.
- * Daaronder een aside naar de specifieke communities, met de wegwijzer.
+ * Communities: eerst de IRC-room van onze communities, met het bordje "Specifieke communities"
+ * (wegwijzer) er zwevend overheen; daaronder "Praat mee": een telefoon met de chat, licht ingedraaid
+ * zoals een productfoto, die breed een stukje over het groene "reclameblok" ernaast valt; smal staat
+ * het blok erboven, zonder overlap.
  */
 .ds-communities :where(p) { margin: 0; }
 
 .ds-communities__intro {
     max-width: 36em;
     margin: var(--cfnl-space-3) auto 0;
+}
+
+/* Het tweede deel: de kop "Praat mee" links, net boven het groene blok (smal: erboven, even breed) */
+.ds-communities__talk {
+    @media (max-width: 760px) {
+        width: 100%;
+        max-width: 380px;
+    }
+}
+
+.ds-communities .ds-communities__subtitle {
+    margin: 0 0 var(--cfnl-space-3);
+    text-align: left;
+
+    @media (max-width: 760px) { text-align: center; }
+}
+
+/* Waar de kop "Praat mee" in het midden zou staan: lege ruimte, even hoog als een kop */
+.ds-communities__spacer {
+    visibility: hidden;
+
+    h2 { margin: var(--cfnl-space-6) 0 0; }
+
+    @media (max-width: 760px) { display: none; }
 }
 
 .ds-communities__mastodon {
@@ -113,22 +138,58 @@
     span { width: 110px; height: 4px; background: var(--cfnl-color-white); }
 }
 
+/* De IRC-room over de volle breedte, met daaroverheen als zwevend bordje "Specifieke communities":
+   rechtsonder, een stukje uitstekend naar rechts en onder (met schaduw), zodat de topic, de nicklist
+   en het begin van de regels vrij blijven. Smal: het bordje boven de room, zonder overlap. */
+.ds-communities__board {
+    position: relative;
+    max-width: 860px;
+    margin: var(--cfnl-space-5) auto calc(var(--cfnl-space-6) + var(--cfnl-space-4));
+
+    @media (max-width: 760px) {
+        display: flex;
+        flex-direction: column;
+        gap: var(--cfnl-space-4);
+    }
+}
+
+.ds-communities__irc {
+    min-width: 0;
+
+    .ds-irc { --ds-irc-height: 660px; }
+
+    @media (max-width: 760px) { .ds-irc { --ds-irc-height: 420px; } }
+}
+
 /* Specifieke communities: de wegwijzer links, tekst en knop rechts (smal: tekst boven de wegwijzer) */
 .ds-communities__specific {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: calc(-1 * var(--cfnl-space-6));
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-columns: 180px minmax(0, 1fr);
     align-items: center;
     gap: var(--cfnl-space-4);
-    max-width: 860px;
-    margin: 0 auto;
+    width: min(520px, calc(100% - 2 * var(--cfnl-space-5)));
+
+    /* is er ruimte naast de room, dan steekt het bordje ook rechts een stukje uit */
+    @media (min-width: 1020px) { right: calc(-1 * var(--cfnl-space-6)); }
     padding: var(--cfnl-space-4) var(--cfnl-space-5) var(--cfnl-space-4) var(--cfnl-space-4);
     box-sizing: border-box;
     background: var(--cfnl-color-surface-muted);
     color: var(--cfnl-color-text);
     text-align: left;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 
     .ds-communities__eyebrow { color: var(--cfnl-color-grey); }
     .ds-communities__action { margin-top: var(--cfnl-space-4); }
+
+    @media (max-width: 760px) {
+        position: static;
+        width: auto;
+        margin-bottom: 0;
+    }
 
     @media (max-width: 600px) {
         grid-template-columns: minmax(0, 1fr);
@@ -143,7 +204,7 @@
 }
 
 .ds-communities__signpost {
-    max-width: 260px;
+    max-width: 180px;
     justify-self: center;
 
     @media (max-width: 600px) { order: 1; }

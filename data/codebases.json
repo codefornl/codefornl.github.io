@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /data/codebases.json
+---
+{% include data/export.html name="codebases" type="Codebase" %}

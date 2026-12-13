@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/projects.schema.json",
+  "title": "Projects",
+  "description": "Projects: what communities and organisations work on together, such as building a codebase, a translation or a programme (schema.org/Project, Collaboration in EduXS). Communities take part on three levels: watching (meekijken), thinking (meedenken, meepraten) and doing (meedoen, meebouwen). The export https://codefor.nl/data/projects.json; the list in it is _data/projects.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "projects"
+  ],
+  "properties": {
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "project": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "description": {
+          "type": "string"
+        },
+        "logo": {
+          "$ref": "common.schema.json#/$defs/url-reference"
+        },
+        "doing": {
+          "description": "Meedoen, meebouwen: communities that build it, usually teams (ids in communities.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "thinking": {
+          "description": "Meedenken, meepraten: communities that give input and feedback (ids in communities.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "watching": {
+          "description": "Meekijken: communities that follow it and look along (ids in communities.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "organisations": {
+          "description": "Organisations behind it, the members of the collaboration in EduXS (ids in organisations.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "repositories": {
+          "description": "Where the code or text lives.",
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/url"
+          }
+        },
+        "status": {
+          "enum": [
+            "active",
+            "finished",
+            "archived"
+          ]
+        },
+        "commons": {
+          "description": "Digital commons the project belongs to: it works on them or with them (ids in commons.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "topics": {
+          "description": "Topics (ids in topics.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

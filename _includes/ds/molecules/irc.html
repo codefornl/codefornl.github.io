@@ -1,0 +1,36 @@
+{% comment %}
+  Molecule: irc = de berichten van een lijst Mastodon-accounts en -hashtags samen, vormgegeven als een
+  IRC-room: donker, monospace, een topic bovenin, per bericht "[14:05] <nick> tekst" (het hele bericht,
+  doorlopend), een regel als de dag verandert, en rechts de nicklist: de room en de communities (alleen
+  namen). Per community de nieuwste paar (per_community), zodat niet één community de rest wegdrukt.
+  Alleen tekst; klik op een regel opent het bericht op Mastodon. Eén keer opgehaald, bij het laden van
+  de pagina. De room "streamt" zodra hij in beeld komt: bericht voor bericht helemaal getypt, bovenaan
+  beginnend; is hij vol, dan scrolt hij mee, zodat het nieuwste in beeld blijft. Vaste hoogte. Bij
+  prefers-reduced-motion meteen alles.
+
+    {% include ds/molecules/irc.html feeds=json channel="#communities" topic="…" %}
+
+  feeds     JSON-lijst: [{"url": "https://server/@naam", "community": "id", "name": "Naam"},
+            {"url": "https://server/tags/Tag", …}, …]; feeds met dezelfde community horen samen in de nicklist
+  channel   naam van de room (standaard "#communities")
+  topic     het topic (optioneel)
+  limit     aantal berichten (standaard 16, max 40); per_community: berichten per community in de room
+            (standaard 3)
+
+  Code in /js/ds/chat.js (gedeeld met de molecule chat); stijl in _sass/ds/molecules/_irc.scss.
+{% endcomment %}
+{%- assign ds_irc_channel = include.channel | default: "#communities" -%}
+<div class="ds-irc" data-ds-irc data-channel="{{ ds_irc_channel }}" data-limit="{{ include.limit | default: 16 }}" data-per-community="{{ include.per_community | default: 3 }}">
+  <p class="ds-irc__topic"><b>{{ ds_irc_channel }}</b>{% if include.topic %} <span>{{ include.topic }}</span>{% endif %}</p>
+  <div class="ds-irc__main">
+    <ol class="ds-irc__log" role="log" aria-label="Berichten in {{ ds_irc_channel }}"></ol>
+    <ul class="ds-irc__nicks" aria-label="In de room"></ul>
+  </div>
+  <p class="ds-irc__status">* Verbinden met de Fediverse…</p>
+  <script type="application/json" class="ds-irc__feeds">{{ include.feeds }}</script>
+  <noscript><p class="ds-irc__status">* Zonder JavaScript kunnen we de berichten niet ophalen.</p></noscript>
+</div>
+{%- unless ds_chat_script_done %}
+{%- assign ds_chat_script_done = true %}
+<script src="{{ '/js/ds/chat.js' | relative_url }}" defer></script>
+{%- endunless %}

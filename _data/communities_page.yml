@@ -1,0 +1,160 @@
+# Communities: websiteteksten en weergave van de communities op de site.
+# De data zelf staat in het datamodel (/data/model/): communities in _data/communities.yml en hun
+# kanalen in _data/channels.yml, met platforms (platforms.yml), codebases (codebases.yml) en
+# netwerken (networks.yml).
+# Gebruikt door _includes/ds/organisms/communities.html (homepage) en de pagina /communities/
+# (ds/organisms/community-teams.html, met ds/atoms/platform-icon.html en ds/atoms/signpost.html).
+#
+# chat: het Mastodon-blok op de homepage
+#   hashtag       id van het hashtag-kanaal in channels.yml
+#   server        id van onze eigen server in platforms.yml (invite via invite_email)
+#   open_server   id van een open server in platforms.yml, waar iedereen direct een account maakt
+# specifiek: het blok onder de chat op de homepage, met de wegwijzer, naar de pagina /communities/
+# aanmelden: het aanmeldblok op /communities/
+# teams: welke communities /communities/ toont, in deze volgorde (ids uit communities.yml)
+#
+# platforms: hoe een kanaal wordt getoond: icoon (ds/atoms/platform-icon.html), kleur, bordje op de
+# wegwijzer (sign: false = geen bordje) en hoe je meedoet. Weergave, geen data: het hoort niet bij het
+# datamodel. Een kanaal krijgt de weergave van (in deze volgorde) zijn kind, zijn platform, zijn
+# network of de codebase van zijn platform (zie ds/channel-platform.html).
+#   name, sign, color (primary, highlight, secondary, green-dark, grey of text), description, url
+
+chat:
+  hashtag: code-for-nl-hashtag
+  server: social-codefor-nl
+  invite_email: social@codefor.nl
+  open_server: mastodon-nl
+
+specifiek:
+  title: Specifieke communities
+  text: We werken ook samen in specifieke teams en communities rond de digitale overheid, elk met een eigen plek om te praten. We zetten ze voor je op een rij.
+  cta: Naar de communities
+  href: /communities/
+
+aanmelden:
+  title: Staat jouw community er nog niet tussen?
+  text: Zet jullie op de kaart. Mail ons waar jullie praten en hoe je meedoet, dan zetten wij jullie erbij.
+  cta: Meld je community aan
+  email: communities@codefor.nl
+  contact: Johan Groenen          # uit _data/mensen.yaml (portret en accentkleur)
+  role: Chief community manager bij Code for NL
+  mastodon: "@johan@social.codefor.nl"   # link: mastodon uit _data/mensen.yaml
+
+platforms:
+  fediverse:
+    name: Mastodon
+    sign: Mastodon
+    color: green-dark
+    description: "Volg een account of hashtag vanaf elke Mastodon-server. Het algemene gesprek van Code for NL is #CodeForNL."
+    url: https://social.codefor.nl/tags/CodeForNL
+  slack:
+    name: Code for NL Slack
+    sign: Slack
+    color: primary
+    description: De Slack van Code for NL, waar ook een aantal subcommunities actief zijn. Je meldt je aan via een formulier.
+    url: https://praatmee.codefor.nl
+  mattermost:
+    name: Digilab Mattermost
+    sign: Mattermost
+    color: secondary
+    description: De chat van Digilab. Je logt in met een Pleio-account.
+    url: https://digilab.overheid.nl/chat/
+  signal:
+    name: Signal
+    sign: Signal
+    color: highlight
+    description: Open Signal-groepen.
+  pleio:
+    name: Pleio
+    sign: Pleio
+    color: primary
+    description: Samenwerkingsomgevingen voor de overheid, zoals opensourcewerken.nl.
+  matrix:
+    name: Matrix
+    sign: Matrix
+    color: green-dark
+    description: Open, gefedereerd chatnetwerk; je kiest zelf een server en app.
+  codeberg:
+    name: Codeberg
+    sign: Codeberg
+    color: secondary
+    description: Organisaties op Codeberg, een open forge zonder winstoogmerk.
+  nextcloud:
+    name: Nextcloud
+    sign: Nextcloud
+    color: primary
+    description: Online samenwerkingsomgevingen voor bestanden, agenda en overleg.
+  gitlab:
+    name: GitLab
+    sign: GitLab
+    color: highlight
+    description: Groepen op GitLab.
+  github:
+    name: GitHub
+    sign: GitHub
+    color: text
+    description: Organisaties op GitHub.
+  code-overheid-nl:
+    name: code.overheid.nl
+    sign: code.overheid.nl
+    color: grey
+    description: Organisaties op het overheidsbrede codeplatform.
+    url: https://code.overheid.nl
+  irc:
+    name: IRC
+    sign: IRC
+    color: text
+    description: Klassieke, open chatkanalen, bijvoorbeeld op Libera.Chat. Meedoen kan via een IRC-app of in de browser.
+  linkedin:
+    name: LinkedIn
+    sign: LinkedIn
+    color: secondary
+    description: Groepen op LinkedIn.
+  forum:
+    name: Forum
+    sign: Forum
+    color: green-dark
+    description: Fora waar je vragen stelt en meepraat; meelezen kan meestal zonder account.
+  video-call:
+    name: Videobellen
+    sign: false
+    color: secondary
+  newsletter:
+    name: Nieuwsbrief
+    sign: false
+    color: highlight
+  calendar:
+    name: Agenda
+    sign: false
+    color: primary
+  meetup:
+    name: Meetup
+    sign: false
+    color: primary
+  feed:
+    name: RSS
+    sign: false
+    color: highlight
+  email:
+    name: E-mail
+    sign: false
+    color: grey
+  website:
+    name: Website
+    sign: false
+    color: text
+
+
+teams:
+  - developer-overheid-nl
+  - code-overheid-nl
+  - nl-design-system
+  - standaard-voor-publieke-code
+  - standard-for-public-code
+  - dawo
+  - govforges
+  - voxit
+  - openkat
+  - opensourcewerken
+  - digilab
+  - code-for-nl

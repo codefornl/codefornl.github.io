@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /data/events.json
+---
+{% include data/export.html name="events" type="Event" %}

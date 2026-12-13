@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /data/communities.json
+---
+{% include data/export.html name="communities" type="Community" %}

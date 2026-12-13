@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/topics.schema.json",
+  "title": "Topics",
+  "description": "Topics: a fixed list of subjects that organisations, projects, digital commons and events can be about (like Topic in EduXS; schema.org/DefinedTerm). A topic can have broader topics. The export https://codefor.nl/data/topics.json; the list in it is _data/topics.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "topics"
+  ],
+  "properties": {
+    "topics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/topic"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "topic": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "broader": {
+          "description": "Broader topics (ids), e.g. public-code under open-source (skos:broader).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "wikidata": {
+          "$ref": "common.schema.json#/$defs/wikidata"
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

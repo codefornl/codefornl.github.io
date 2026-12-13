@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/commons.schema.json",
+  "title": "Digital commons",
+  "description": "Digital commons: what a community makes and looks after together, and anyone may use, adapt and share, often a codebase, or a standard, a design system, documentation or data. Looked after by communities, possibly a translation of or based on other commons; projects can belong to one. The export https://codefor.nl/data/commons.json; the list in it is _data/commons.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "commons"
+  ],
+  "properties": {
+    "commons": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/commons"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "commons": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "stewards"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "description": "What sort of commons.",
+          "enum": [
+            "standard",
+            "codebase",
+            "design-system",
+            "documentation",
+            "data",
+            "other"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "description": {
+          "type": "string"
+        },
+        "logo": {
+          "$ref": "common.schema.json#/$defs/url-reference"
+        },
+        "stewards": {
+          "description": "Communities that look after it (ids in communities.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "translation_of": {
+          "description": "schema.org/translationOfWork: the commons this one is a translation of (id).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "based_on": {
+          "description": "schema.org/isBasedOn: commons this one builds on, not as a translation (ids).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "language": {
+          "description": "schema.org/inLanguage: language of the text, BCP 47, e.g. en or nl.",
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+        },
+        "status": {
+          "enum": [
+            "in-development",
+            "active",
+            "archived"
+          ]
+        },
+        "license": {
+          "description": "The open license (URL).",
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "repository": {
+          "description": "Where the source lives.",
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "topics": {
+          "description": "Topics (ids in topics.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "wikidata": {
+          "$ref": "common.schema.json#/$defs/wikidata"
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

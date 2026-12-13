@@ -1,0 +1,348 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@vocab": "https://codefor.nl/data/model/#",
+    "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/",
+    "$schema": {
+      "@id": "dct:conformsTo",
+      "@type": "@id"
+    },
+    "license": {
+      "@id": "schema:license",
+      "@type": "@id"
+    },
+    "id": "schema:identifier",
+    "name": "schema:name",
+    "description": "schema:description",
+    "url": {
+      "@id": "schema:url",
+      "@type": "@id"
+    },
+    "logo": {
+      "@id": "schema:logo",
+      "@type": "@id"
+    },
+    "image": {
+      "@id": "schema:image",
+      "@type": "@id"
+    },
+    "same_as": {
+      "@id": "schema:sameAs",
+      "@type": "@id"
+    },
+    "wikidata": {
+      "@id": "schema:sameAs",
+      "@type": "@id"
+    },
+    "repository": {
+      "@id": "schema:codeRepository",
+      "@type": "@id"
+    },
+    "repositories": {
+      "@id": "schema:codeRepository",
+      "@type": "@id"
+    },
+    "start": "schema:startDate",
+    "end": "schema:endDate",
+    "location": "schema:location",
+    "address": "schema:address",
+    "Dataset": "schema:Dataset",
+    "Channel": {
+      "@id": "Channel",
+      "@context": {
+        "community": {
+          "@id": "community",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        },
+        "platform": {
+          "@id": "platform",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/platforms.json#"
+          }
+        },
+        "network": {
+          "@id": "network",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/networks.json#"
+          }
+        },
+        "codebase": {
+          "@id": "codebase",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/codebases.json#"
+          }
+        },
+        "topics": {
+          "@id": "topics",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/topics.json#"
+          }
+        }
+      }
+    },
+    "Platform": {
+      "@id": "schema:Service",
+      "@context": {
+        "codebase": {
+          "@id": "codebase",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/codebases.json#"
+          }
+        },
+        "network": {
+          "@id": "network",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/networks.json#"
+          }
+        },
+        "role": {
+          "@id": "role",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/model/#"
+          }
+        },
+        "provider": "schema:provider",
+        "jurisdiction": "jurisdiction",
+        "hosting": "hosting",
+        "member_of": {
+          "@id": "schema:memberOf",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        }
+      }
+    },
+    "Organization": {
+      "@id": "schema:Organization",
+      "@context": {
+        "part_of": {
+          "@id": "schema:parentOrganization",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/organisations.json#"
+          }
+        },
+        "topics": {
+          "@id": "topics",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/topics.json#"
+          }
+        },
+        "member_of": {
+          "@id": "schema:memberOf",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        }
+      }
+    },
+    "Community": {
+      "@id": "Community",
+      "@context": {
+        "part_of": {
+          "@id": "schema:parentOrganization",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        },
+        "follows": {
+          "@id": "follows",
+          "@type": "@vocab",
+          "@context": {
+            "@version": 1.1,
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        },
+        "topics": {
+          "@id": "topics",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/topics.json#"
+          }
+        },
+        "links": {
+          "@id": "links"
+        },
+        "about": {
+          "@id": "about",
+          "@type": "@id"
+        },
+        "platform": "https://codefor.nl/data/platforms.json#",
+        "codebase": "https://codefor.nl/data/codebases.json#",
+        "project": "https://codefor.nl/data/projects.json#",
+        "member_of": {
+          "@id": "schema:memberOf",
+          "@type": "@vocab",
+          "@context": {
+            "@propagate": true,
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        }
+      }
+    },
+    "Codebase": "schema:SoftwareSourceCode",
+    "Network": "Network",
+    "Project": {
+      "@id": "schema:Project",
+      "@context": {
+        "doing": {
+          "@id": "doing",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        },
+        "thinking": {
+          "@id": "thinking",
+          "@type": "@vocab",
+          "@context": {
+            "@version": 1.1,
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        },
+        "watching": {
+          "@id": "watching",
+          "@type": "@vocab",
+          "@context": {
+            "@propagate": true,
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        },
+        "topics": {
+          "@id": "topics",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/topics.json#"
+          }
+        },
+        "organisations": {
+          "@id": "organisations",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/organisations.json#"
+          }
+        },
+        "commons": {
+          "@id": "commons",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/commons.json#"
+          }
+        }
+      }
+    },
+    "Event": {
+      "@id": "schema:Event",
+      "@context": {
+        "project": "https://codefor.nl/data/projects.json#",
+        "organisation": "https://codefor.nl/data/organisations.json#",
+        "organisers": {
+          "@id": "schema:organizer",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        },
+        "about": {
+          "@id": "schema:about",
+          "@type": "@id"
+        },
+        "channel": {
+          "@id": "channel",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/channels.json#"
+          }
+        },
+        "topic": "https://codefor.nl/data/topics.json#",
+        "part_of": {
+          "@id": "schema:superEvent",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/events.json#"
+          }
+        },
+        "participation": {
+          "@id": "participation",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/model/#"
+          }
+        },
+        "community": "https://codefor.nl/data/communities.json#",
+        "schedule": {
+          "@id": "schema:eventSchedule",
+          "@context": {
+            "frequency": "schema:repeatFrequency",
+            "by_day": "schema:byDay",
+            "start_time": "schema:startTime",
+            "timezone": "schema:scheduleTimezone"
+          }
+        },
+        "commons": "https://codefor.nl/data/commons.json#"
+      }
+    },
+    "Topic": {
+      "@id": "schema:DefinedTerm",
+      "@context": {
+        "broader": {
+          "@id": "http://www.w3.org/2004/02/skos/core#broader",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/topics.json#"
+          }
+        }
+      }
+    },
+    "DigitalCommons": {
+      "@id": "DigitalCommons",
+      "@context": {
+        "language": "schema:inLanguage",
+        "stewards": {
+          "@id": "stewards",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/communities.json#"
+          }
+        },
+        "translation_of": {
+          "@id": "schema:translationOfWork",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/commons.json#"
+          }
+        },
+        "based_on": {
+          "@id": "schema:isBasedOn",
+          "@type": "@vocab",
+          "@context": {
+            "@version": 1.1,
+            "@vocab": "https://codefor.nl/data/commons.json#"
+          }
+        },
+        "topics": {
+          "@id": "topics",
+          "@type": "@vocab",
+          "@context": {
+            "@vocab": "https://codefor.nl/data/topics.json#"
+          }
+        }
+      }
+    }
+  }
+}

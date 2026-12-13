@@ -1,0 +1,75 @@
+{% comment %}
+  Organism: data-catalog = overzicht van open datasets (/data/). Bovenaan titel en intro met een
+  JSON-fragment ernaast (smal: eronder), daaronder per dataset een kaart met naam, tekst en links
+  naar de data, het JSON Schema, de bron op GitHub, de licentie (site.data_license) en de pagina op de site.
+
+    {% capture intro %}<p>…</p>{% endcapture %}
+    {% include ds/organisms/data-catalog.html title="Open data" intro=intro items=page.datasets %}
+
+  title, intro  kop en HTML voor de intro
+  items         lijst datasets: name, text, json, schema, source (pad in de repo), page (optioneel)
+
+  Per dataset ook een JSON-LD-blok (schema.org/Dataset, met dct:conformsTo uit DCAT naar het schema),
+  zodat zoekmachines zoals Google Dataset Search de data vinden.
+{% endcomment %}
+{%- assign ds_repo = "https://github.com/codefornl/codefornl.github.io/blob/main/" -%}
+<section class="ds-data-catalog">
+  <div class="ds-container">
+    <div class="ds-data-catalog__head">
+      <div class="ds-data-catalog__intro">
+        <h1>{{ include.title | default: "Open data" }}</h1>
+        {{ include.intro }}
+      </div>
+      <pre class="ds-data-catalog__sample" aria-hidden="true"><code>{
+  <span>"$schema"</span>: "…schema.json",
+  <span>"open"</span>: true,
+  <span>"eerlijk"</span>: true,
+  <span>"inclusief"</span>: true
+}</code></pre>
+    </div>
+
+    <ul class="ds-data-catalog__items">
+      {%- for d in include.items %}
+      <li class="ds-data-catalog__item">
+        <h2 class="ds-data-catalog__name">{{ d.name }}</h2>
+        {%- if d.text %}<p class="ds-data-catalog__text">{{ d.text }}</p>{% endif %}
+        <dl class="ds-data-catalog__links">
+          <div><dt>Data</dt><dd><a href="{{ d.json }}" type="application/json"><code>{{ d.json }}</code></a></dd></div>
+          <div><dt>JSON Schema</dt><dd><a href="{% include data/schema-reader.html path=d.schema %}"><code>{{ d.schema }}</code></a></dd></div>
+          {%- if d.source %}
+          <div><dt>Bron op GitHub</dt><dd><a href="{{ ds_repo }}{{ d.source }}"><code>{{ d.source }}</code></a></dd></div>
+          {%- endif %}
+          <div><dt>Licentie</dt><dd><a href="{{ site.data_license.url }}" rel="license">{{ site.data_license.name }}</a></dd></div>
+          {%- if d.page %}
+          <div><dt>Op de site</dt><dd><a href="{{ d.page }}">{{ d.page }}</a></dd></div>
+          {%- endif %}
+        </dl>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- assign ds_base = "https://codefor.nl" %}
+  {%- for d in include.items %}
+  {%- assign ds_landing = d.page | default: "/data/" %}
+  <script type="application/ld+json">
+  {
+    "@context": { "@vocab": "https://schema.org/", "dct": "http://purl.org/dc/terms/" },
+    "@type": "Dataset",
+    "name": {{ d.name | jsonify }},
+    "description": {{ d.text | jsonify }},
+    "url": {{ ds_base | append: ds_landing | jsonify }},
+    "inLanguage": "nl",
+    "isAccessibleForFree": true,
+    "license": {{ site.data_license.url | jsonify }},
+    "publisher": { "@type": "Organization", "name": "Stichting Code for NL", "url": {{ ds_base | jsonify }} },
+    "creator": { "@type": "Organization", "name": "Stichting Code for NL", "url": {{ ds_base | jsonify }} },
+    "distribution": [{
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": {{ ds_base | append: d.json | jsonify }}
+    }],
+    "dct:conformsTo": { "@id": {{ ds_base | append: d.schema | jsonify }} }
+  }
+  </script>
+  {%- endfor %}
+</section>

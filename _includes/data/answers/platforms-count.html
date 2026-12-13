@@ -1,0 +1,14 @@
+{%- comment -%}Antwoord: op welke platforms zitten de communities, en hoe vaak? (aantal verschillende communities met een kanaal op elk platform, top 5){%- endcomment -%}
+{%- assign da_rows = "" | split: "" -%}
+{%- for da_s in site.data.platforms -%}
+  {%- assign da_n = site.data.channels | where: "platform", da_s.id | map: "community" | uniq | size -%}
+  {%- if da_n > 0 -%}
+    {%- assign da_pad = da_n | prepend: "000" | slice: -3, 3 -%}
+    {%- assign da_row = da_pad | append: "|" | append: da_s.name -%}
+    {%- assign da_rows = da_rows | push: da_row -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign da_rows = da_rows | sort | reverse -%}
+<ol class="ds-data-questions__answer ds-data-questions__answer--count">
+  {%- for da_r in da_rows limit: 5 %}{% assign da_p = da_r | split: "|" %}<li>{{ da_p[1] }} <small>{{ da_p[0] | plus: 0 }}</small></li>{% endfor %}
+</ol>

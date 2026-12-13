@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/organisations.schema.json",
+  "title": "Organisations",
+  "description": "Organisations in the Code for NL data model, as in EduXS: legal entities such as foundations, associations, companies, governments and research institutions. People who work together are in communities.json. The export https://codefor.nl/data/organisations.json; the list in it is _data/organisations.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "organisations"
+  ],
+  "properties": {
+    "organisations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/organisation"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "kind": {
+      "description": "What sort of organisation.",
+      "enum": [
+        "foundation",
+        "association",
+        "company",
+        "government",
+        "research"
+      ]
+    },
+    "organisation": {
+      "description": "An organisation: a legal entity (schema.org/Organization, Organisation in EduXS).",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "name": {
+          "description": "schema.org/name",
+          "type": "string"
+        },
+        "url": {
+          "description": "Website (schema.org/url).",
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "description": {
+          "description": "schema.org/description",
+          "type": "string"
+        },
+        "logo": {
+          "description": "Square logo: path or URL to an image (schema.org/logo), or \"codefornl\" for the </ of the Code for NL logo (YAML only; the export gives a URL). The image itself is not covered by the license of the data.",
+          "$ref": "common.schema.json#/$defs/url-reference"
+        },
+        "country": {
+          "description": "Where a formal organisation is established.",
+          "$ref": "common.schema.json#/$defs/country"
+        },
+        "part_of": {
+          "description": "Organisations this one is part of (ids), e.g. an agency within a ministry.",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "member_of": {
+          "description": "schema.org/memberOf: communities this organisation is a member of (ids in communities.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "wikidata": {
+          "$ref": "common.schema.json#/$defs/wikidata"
+        },
+        "topics": {
+          "description": "Topics this organisation is about (ids in topics.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

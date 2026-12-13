@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/codebases.schema.json",
+  "title": "Codebases",
+  "description": "Codebases: what platforms are an instance of, open source or not (schema.org/SoftwareSourceCode). An open source codebase is a digital commons. The export https://codefor.nl/data/codebases.json; the list in it is _data/codebases.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "codebases"
+  ],
+  "properties": {
+    "codebases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/codebase"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "codebase": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "open_source": {
+          "description": "Is the codebase open source?",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "Where the source code lives.",
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "wikidata": {
+          "$ref": "common.schema.json#/$defs/wikidata"
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false,
+      "description": "Software that platforms are an instance of."
+    }
+  }
+}

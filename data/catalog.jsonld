@@ -1,0 +1,62 @@
+---
+layout: null
+permalink: /data/catalog.jsonld
+---
+{%- comment -%}
+  DCAT-catalogus van de open data op codefor.nl (https://www.w3.org/TR/vocab-dcat-3/), uit de datasets
+  in de front matter van data/index.html. Te harvesten door bijvoorbeeld data.overheid.nl.
+{%- endcomment -%}
+{%- assign base = "https://codefor.nl" -%}
+{%- assign dpage = site.pages | where: "url", "/data/" | first -%}
+{
+  "@context": {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "foaf": "http://xmlns.com/foaf/0.1/"
+  },
+  "@id": "{{ base }}/data/catalog.jsonld",
+  "@type": "dcat:Catalog",
+  "dct:title": { "@value": "Open data van Code for NL", "@language": "nl" },
+  "dct:description": { "@value": {{ dpage.description | jsonify }}, "@language": "nl" },
+  "dct:publisher": { "@id": "{{ base }}/", "@type": "foaf:Organization", "foaf:name": "Code for NL", "foaf:homepage": { "@id": "{{ base }}/" } },
+  "dct:license": { "@id": {{ site.data_license.url | jsonify }} },
+  "foaf:homepage": { "@id": "{{ base }}/data/" },
+  "dct:conformsTo": { "@id": "{{ base }}/data/model/" },
+  "dcat:dataset": [
+    {%- for d in dpage.datasets %}
+    {
+      "@id": "{{ base }}{{ d.json }}",
+      "@type": "dcat:Dataset",
+      "dct:title": { "@value": {{ d.name | jsonify }}, "@language": "nl" },
+      "dct:description": { "@value": {{ d.text | jsonify }}, "@language": "nl" },
+      "dct:publisher": { "@id": "{{ base }}/" },
+      "dct:license": { "@id": {{ site.data_license.url | jsonify }} },
+      "dct:conformsTo": { "@id": "{{ base }}{{ d.schema }}" },
+      "dcat:landingPage": { "@id": "{{ base }}{{ d.page | default: '/data/' }}" },
+      "dcat:distribution": [{
+        "@id": "{{ base }}{{ d.json }}#distribution",
+        "@type": "dcat:Distribution",
+        "dcat:downloadURL": { "@id": "{{ base }}{{ d.json }}" },
+        "dcat:mediaType": { "@id": "https://www.iana.org/assignments/media-types/application/ld+json" },
+        "dct:license": { "@id": {{ site.data_license.url | jsonify }} },
+        "dct:conformsTo": { "@id": "{{ base }}{{ d.schema }}" }
+      }]
+    },
+    {%- endfor %}
+    {
+      "@id": "{{ base }}/data/all.jsonld",
+      "@type": "dcat:Dataset",
+      "dct:title": { "@value": "Alle data", "@language": "nl" },
+      "dct:description": { "@value": "Alle datasets van het datamodel in één JSON-LD-graph.", "@language": "nl" },
+      "dct:publisher": { "@id": "{{ base }}/" },
+      "dct:license": { "@id": {{ site.data_license.url | jsonify }} },
+      "dcat:landingPage": { "@id": "{{ base }}/data/" },
+      "dcat:distribution": [{
+        "@id": "{{ base }}/data/all.jsonld#distribution",
+        "@type": "dcat:Distribution",
+        "dcat:downloadURL": { "@id": "{{ base }}/data/all.jsonld" },
+        "dcat:mediaType": { "@id": "https://www.iana.org/assignments/media-types/application/ld+json" }
+      }]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{% comment %}
+  Organism: data-questions = "vraag het de data": een paar vragen aan de open data, elk met het antwoord
+  (bij het bouwen berekend uit _data/, dus altijd actueel en zonder JavaScript), de vraag in SPARQL en
+  een knop om hem zelf te stellen in de Comunica-webclient (SPARQL in de browser, op /data/all.jsonld).
+
+    {% include ds/organisms/data-questions.html title="Vraag het de data" items=page.questions %}
+
+  title, intro  kop en tekst (optioneel)
+  items         lijst vragen: question, answer (naam van een include in _includes/data/answers/), sparql
+{% endcomment %}
+{%- assign dq_source = "https://codefor.nl/data/all.jsonld" -%}
+{%- capture dq_prefixes %}PREFIX schema: <https://schema.org/>
+PREFIX cfnl: <https://codefor.nl/data/model/#>
+{% endcapture -%}
+<section class="ds-data-questions">
+  <div class="ds-container">
+    <h2>{{ include.title | default: "Vraag het de data" }}</h2>
+    {%- if include.intro %}<p class="ds-data-questions__intro">{{ include.intro }}</p>{% endif %}
+    <ul class="ds-data-questions__items">
+      {%- for q in include.items %}
+      {%- capture dq_query %}{{ dq_prefixes }}{{ q.sparql | strip }}{% endcapture %}
+      {%- capture dq_href %}https://query.linkeddatafragments.org/#datasources={{ dq_source | url_encode }}&query={{ dq_query | url_encode | replace: "+", "%20" }}{% endcapture %}
+      <li class="ds-data-questions__item">
+        <h3 class="ds-data-questions__question">{{ q.question }}</h3>
+        {% include data/answers/{{ q.answer }}.html %}
+        <details class="ds-data-questions__sparql">
+          <summary>Bekijk de vraag in SPARQL</summary>
+          <pre><code>{{ dq_query | escape }}</code></pre>
+        </details>
+        <p class="ds-data-questions__try">{% include ds/atoms/button.html label="Probeer zelf" href=dq_href variant="secondary" small="true" external="true" %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

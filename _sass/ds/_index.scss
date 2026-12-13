@@ -2,9 +2,9 @@
  * Code for NL design system — atomic design
  *   tokens     → _sass/_tokens.scss (CSS custom properties --cfnl-*)
  *   atoms      → kleinste bouwstenen (knop, badge, portret lid + hero, tekststijlen)
- *   molecules  → combinaties van atoms (kaart, callout, hero, stat, principe, logo-tegel, persoon, chat)
+ *   molecules  → combinaties van atoms (kaart, callout, hero, stat, principe, logo-tegel, persoon, chat, irc, data-link)
  *   organisms  → zelfstandige secties (banner, kaartenraster, eregalerij, nummers,
- *                 manifest, logowand, mensen, communities, nieuwsbrief, footer)
+ *                 manifest, logowand, mensen, communities, data-catalog, data-questions, data-graph, nieuwsbrief, footer)
  *   templates  → layout-hulpklassen voor paginaopbouw
  * Regels: geen ronde hoeken (--cfnl-radius: 0) en geen CSS-animaties of
  *         transities; interactie is alleen een directe state (:hover, :focus-visible, :active).
@@ -27,6 +27,8 @@
 @import "molecules/logo-tile";
 @import "molecules/person";
 @import "molecules/chat";
+@import "molecules/irc";
+@import "molecules/data-link";
 @import "organisms/banner";
 @import "organisms/intro";
 @import "organisms/card-grid";
@@ -38,6 +40,9 @@
 @import "organisms/showcase";
 @import "organisms/communities";
 @import "organisms/community-teams";
+@import "organisms/data-catalog";
+@import "organisms/data-questions";
+@import "organisms/data-graph";
 @import "organisms/newsletter";
 @import "organisms/footer";
 @import "templates/layout";

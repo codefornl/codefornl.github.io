@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/channels.schema.json",
+  "title": "Channels",
+  "description": "Places where a community talks, where you follow it, or where you work together: a Slack channel, a Mastodon account, a hashtag, a Signal group, a forum, a newsletter, a mail address, a code repository. Web pages of the community itself are not channels: they are url and links in communities.json. A channel lives on a platform (platforms.json), in a network (networks.json), or both. The export https://codefor.nl/data/channels.json; the list in it is _data/channels.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "channels"
+  ],
+  "properties": {
+    "channels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/channel"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "kind": {
+      "description": "What sort of place: where a community talks, where you follow it, or where you work together. Web pages of the community itself are not channels but url and links in communities.json.",
+      "enum": [
+        "workspace",
+        "channel",
+        "room",
+        "group",
+        "account",
+        "hashtag",
+        "page",
+        "discussions",
+        "code",
+        "forum",
+        "newsletter",
+        "calendar",
+        "video-call",
+        "feed",
+        "email"
+      ]
+    },
+    "channel": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "community",
+        "kind",
+        "name"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "platform"
+          ]
+        },
+        {
+          "required": [
+            "network"
+          ]
+        },
+        {
+          "required": [
+            "codebase"
+          ]
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "video-call"
+            }
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "community": {
+          "description": "The community this channel belongs to (id in communities.json).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "platform": {
+          "description": "The platform it lives on (id in platforms.json).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "network": {
+          "description": "The network it lives in (id in networks.json).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "codebase": {
+          "description": "Only when the platform is not (yet) known: the codebase it runs on (id in codebases.json).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "name": {
+          "description": "How the place is called there, e.g. the channel, account or group name (schema.org/name). For code: the address without https://, e.g. codeberg.org/GovForges, so the name shows the platform. Otherwise without the platform, which platform and network tell; if the name of the channel is not known, the name of the community.",
+          "type": "string"
+        },
+        "description": {
+          "description": "What you find there, e.g. code, minutes or documentation (schema.org/description).",
+          "type": "string"
+        },
+        "url": {
+          "description": "Where to go (schema.org/url). Left out when the link is not known yet.",
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "topics": {
+          "description": "Topics of this channel (ids in topics.json), e.g. a channel for developers of a design system.",
+          "$ref": "common.schema.json#/$defs/refs"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

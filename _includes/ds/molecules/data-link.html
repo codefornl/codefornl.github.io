@@ -1,0 +1,29 @@
+{% comment %}
+  Molecule: data-link = "dit overzicht als data": links naar de JSON-export(s), het JSON Schema (of bij
+  meer exports het datamodel; het schema leesbaar in de reader van het algoritmeregister), de licentie (site.data_license, CC0) en /data/.
+  Ontwerpprincipe: overal waar we een overzicht bijhouden, linken we duidelijk naar de data als
+  data, met een schema en een licentie. Zet op die pagina ook data_json in de front matter: dan komen
+  er <link rel="alternate"> en <link rel="describedby"> in de head.
+
+    {% include ds/molecules/data-link.html json="/data/communities.json,/data/channels.json" %}
+
+  json    pad naar de JSON-export (in /data/), of meer paden met komma's
+  label   optioneel, standaard "Dit overzicht als open data"
+{% endcomment %}
+{%- assign ds_jsons = include.json | split: "," -%}
+<aside class="ds-data-link">
+  <p class="ds-data-link__label">{{ include.label | default: "Dit overzicht als open data" }}</p>
+  <ul class="ds-data-link__links">
+    {%- for ds_j in ds_jsons %}
+    <li><a href="{{ ds_j }}" type="application/json"><code>{{ ds_j | split: "/" | last }}</code></a></li>
+    {%- endfor %}
+    {%- if ds_jsons.size == 1 %}
+    {%- assign ds_schema = ds_jsons.first | replace: ".json", ".schema.json" %}
+    <li><a href="{% include data/schema-reader.html path=ds_schema %}">JSON Schema</a></li>
+    {%- else %}
+    <li><a href="/data/model/">Datamodel en schema's</a></li>
+    {%- endif %}
+    <li><a href="{{ site.data_license.url }}" rel="license">{{ site.data_license.name }}</a></li>
+    <li><a href="/data/">Alle open data</a></li>
+  </ul>
+</aside>

@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/events.schema.json",
+  "title": "Events",
+  "description": "Meetups, community calls, AMAs, hackathons and other events (schema.org/Event): the heart of a community. Organised by communities, about projects, digital commons, communities, organisations or topics, part of a series, online via a channel and/or at a location. The export https://codefor.nl/data/events.json; the list in it is _data/events.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "events"
+  ],
+  "properties": {
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "event": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "description": "What sort of event.",
+          "enum": [
+            "meetup",
+            "community-call",
+            "office-hours",
+            "ama",
+            "hackathon",
+            "workshop",
+            "conference",
+            "webinar",
+            "other"
+          ]
+        },
+        "participation": {
+          "description": "How you take part: watching (meekijken), thinking (meedenken, meepraten), doing (meedoen, meebouwen) or learning (meeleren).",
+          "enum": [
+            "watching",
+            "thinking",
+            "doing",
+            "learning"
+          ]
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "description": {
+          "type": "string"
+        },
+        "start": {
+          "description": "schema.org/startDate, ISO 8601.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "end": {
+          "description": "schema.org/endDate, ISO 8601.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "schedule": {
+          "description": "schema.org/eventSchedule: the usual pattern of a recurring event (a series), instead of start. Without frequency, the series has no fixed pattern: now and then.",
+          "type": "object",
+          "properties": {
+            "frequency": {
+              "description": "schema.org/repeatFrequency, ISO 8601 duration: P1M is monthly, P1W weekly.",
+              "type": "string",
+              "pattern": "^P[0-9]+[DWMY]$"
+            },
+            "by_day": {
+              "description": "schema.org/byDay, as BYDAY in iCalendar: -1TH is the last Thursday, 1MO the first Monday.",
+              "type": "string",
+              "pattern": "^(-?[1-5])?(MO|TU|WE|TH|FR|SA|SU)$"
+            },
+            "start_time": {
+              "description": "schema.org/startTime, local time (HH:MM).",
+              "type": "string",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+            },
+            "timezone": {
+              "description": "schema.org/scheduleTimezone, IANA time zone, e.g. Europe/Amsterdam.",
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "organisers": {
+          "description": "schema.org/organizer: communities that organise it (ids in communities.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "about": {
+          "description": "schema.org/about: what the event is about, as references like project:coronamelder, commons:standard-for-public-code, community:digilab, or topic:digital-autonomy.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(project|commons|community|organisation|topic):[a-z0-9]+(-[a-z0-9]+)*$"
+          }
+        },
+        "channel": {
+          "description": "Where it takes place online (id in channels.json).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "location": {
+          "description": "schema.org/location: where it takes place physically.",
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "address": {
+              "type": "string"
+            },
+            "url": {
+              "$ref": "common.schema.json#/$defs/url"
+            }
+          },
+          "additionalProperties": false
+        },
+        "part_of": {
+          "description": "The series this event is part of (id of another event, e.g. the recurring community call).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "start"
+          ]
+        },
+        {
+          "required": [
+            "schedule"
+          ]
+        }
+      ]
+    }
+  }
+}

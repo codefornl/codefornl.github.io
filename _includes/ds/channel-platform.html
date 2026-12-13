@@ -1,0 +1,25 @@
+{%- comment -%}
+  Bepaalt hoe een kanaal (_data/channels.yml) wordt getoond: zet ds_platform op een sleutel uit
+  platforms in _data/communities_page.yml (icoon, kleur, naam). Volgorde: kind van het kanaal, platform,
+  network, codebase (van het platform, of van het kanaal zelf); anders "website". Bij een agenda
+  (kind calendar) gaat het platform voor, zoals Meetup; anders wordt het "calendar".
+    {% include ds/channel-platform.html channel=c %}{{ ds_platform }}
+{%- endcomment -%}
+{%- assign ds_cp_ch = include.channel -%}
+{%- assign ds_cp_all = site.data.communities_page.platforms -%}
+{%- assign ds_platform = "website" -%}
+{%- if ds_cp_all[ds_cp_ch.kind] and ds_cp_ch.kind != "calendar" -%}
+  {%- assign ds_platform = ds_cp_ch.kind -%}
+{%- elsif ds_cp_ch.platform and ds_cp_all[ds_cp_ch.platform] -%}
+  {%- assign ds_platform = ds_cp_ch.platform -%}
+{%- elsif ds_cp_ch.network and ds_cp_all[ds_cp_ch.network] -%}
+  {%- assign ds_platform = ds_cp_ch.network -%}
+{%- else -%}
+  {%- assign ds_cp_sw = ds_cp_ch.codebase -%}
+  {%- if ds_cp_ch.platform -%}
+    {%- assign ds_cp_svc = site.data.platforms | where: "id", ds_cp_ch.platform | first -%}
+    {%- assign ds_cp_sw = ds_cp_svc.codebase | default: ds_cp_sw -%}
+  {%- endif -%}
+  {%- if ds_cp_sw and ds_cp_all[ds_cp_sw] -%}{%- assign ds_platform = ds_cp_sw -%}
+  {%- elsif ds_cp_ch.kind == "calendar" -%}{%- assign ds_platform = "calendar" -%}{%- endif -%}
+{%- endif -%}

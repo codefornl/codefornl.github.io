@@ -1,0 +1,100 @@
+/*
+ * IRC: berichten van onze communities als IRC-room. Donker, monospace, haaks; topic bovenin, regels
+ * "[tijd] <nick> tekst" (helemaal, doorlopend), dagregels, nicklist rechts. Vaste hoogte
+ * (--ds-irc-height); chat.js typt de berichten en scrolt mee als het vol is.
+ * Code: /js/ds/chat.js
+ */
+.ds-irc {
+    background: var(--cfnl-color-black);
+    color: #e8e8e6;
+    font: 13px/1.5 var(--cfnl-font-mono);
+    text-align: left;
+}
+
+.ds-irc__topic {
+    margin: 0;
+    padding: var(--cfnl-space-2) var(--cfnl-space-3);
+    background: var(--cfnl-color-green-dark);
+    color: var(--cfnl-color-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    span { opacity: 0.85; }
+}
+
+.ds-irc__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* Begint bovenaan; is het vol, dan scrolt chat.js mee naar onder en vervaagt de bovenkant */
+.ds-irc__log {
+    height: var(--ds-irc-height, 360px);
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--cfnl-space-3);
+    overflow: hidden;
+    list-style: none;
+
+    .ds-irc--full & { mask-image: linear-gradient(transparent, #000 48px); }
+}
+
+.ds-irc__item--day { color: var(--cfnl-color-grey); }
+
+/* Doorlopende regels springen in, zoals in een IRC-client: onder de tekst, niet onder de tijd */
+.ds-irc .ds-irc__line {
+    display: block;
+    padding-left: 8ch;
+    text-indent: -8ch;
+    color: inherit;
+    text-decoration: none;
+    white-space: normal;  /* _blog.scss: "li a" op één regel */
+    overflow-wrap: anywhere;
+
+    &:focus-visible { outline: 2px solid var(--cfnl-color-highlight); outline-offset: 2px; }
+}
+
+.ds-irc__time { color: var(--cfnl-color-grey); }
+
+.ds-irc__nick { font-weight: 700; }
+@each $c in ("primary", "highlight", "secondary", "green") {
+    .ds-irc__nick--#{$c} { color: var(--cfnl-color-#{$c}); }
+}
+
+.ds-irc .ds-chat__tag,
+.ds-irc .ds-chat__mention { color: var(--cfnl-color-green); }
+
+.ds-irc__cw { color: var(--cfnl-color-grey); font-style: italic; }
+
+.ds-irc__nicks {
+    margin: 0;
+    padding: var(--cfnl-space-3);
+    border-left: 1px solid #333;
+    list-style: none;
+    white-space: nowrap;
+
+    @media (max-width: 600px) { display: none; }
+}
+
+/* Nicklist: de room en de communities (alleen namen) */
+.ds-irc__nicks-room {
+    margin-bottom: var(--cfnl-space-2);
+    padding: 0 var(--cfnl-space-1);
+    background: var(--cfnl-color-green-dark);
+    color: var(--cfnl-color-white);
+    font-weight: 700;
+}
+
+.ds-irc__nicks-name {
+    padding: 0 var(--cfnl-space-1);
+    color: var(--cfnl-color-green);
+
+    &::before { content: "@"; color: var(--cfnl-color-grey); }
+}
+
+.ds-irc__status {
+    margin: 0;
+    padding: 0 var(--cfnl-space-3) var(--cfnl-space-3);
+    color: var(--cfnl-color-grey);
+}

@@ -1,0 +1,39 @@
+# Digital commons: what a community makes and looks after together, and anyone may use, adapt and share:
+# often a codebase, or a standard, a design system, documentation, data. Projects can belong to one.
+# Schema: /data/commons.schema.json (items of "commons"). Export: /data/commons.json.
+# Model: /data/model/. Unknown values are left out, never guessed.
+#
+#   id, name, url, description
+#   kind            codebase | standard | design-system | documentation | data | other
+#   stewards        ids in communities.yml: the communities that look after it
+#   translation_of  id of the commons this one is a translation of (optional)
+#   based_on        ids of commons this one builds on, not as a translation (optional)
+#   language        of the text, BCP 47 (en, nl); not for a codebase
+#   status          in-development | active | archived
+#   license         URL of the open license (without an open license it is not a commons)
+#   repository      where the source lives
+#   wikidata        Wikidata item (optional, only when checked)
+
+# in-development: its README calls it a draft, on the way to version 1.0
+- id: standard-for-public-code
+  kind: standard
+  name: "Standard for Public Code"
+  url: https://www.standardforpubliccode.org
+  description: "Criteria voor publieke organisaties die samen software en beleid ontwikkelen en onderhouden."
+  stewards: [standard-for-public-code]
+  language: en
+  status: in-development
+  license: https://creativecommons.org/publicdomain/zero/1.0/
+  repository: https://github.com/standard-for-public-code/standard-for-public-code
+  wikidata: https://www.wikidata.org/wiki/Q68006929
+
+- id: standaard-voor-publieke-code
+  kind: standard
+  name: "Standaard voor Publieke Code"
+  url: https://codefor.nl/standaardvoorpubliekecode/nl/
+  description: "De Nederlandse vertaling van de Standard for Public Code."
+  stewards: [standaard-voor-publieke-code]
+  translation_of: standard-for-public-code
+  language: nl
+  license: https://creativecommons.org/publicdomain/zero/1.0/
+  repository: https://github.com/codefornl/standaardvoorpubliekecode

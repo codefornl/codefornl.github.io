@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/communities.schema.json",
+  "title": "Communities",
+  "description": "Communities in the Code for NL data model: people who work together, with or without a legal entity: a community, and also a team or working group (kind). For now without who organises them (a foundation, a core team): we describe the communities themselves. This is what Code for NL adds to EduXS: EduXS maps organisations and their collaborations, we are the people behind them. The export https://codefor.nl/data/communities.json; the list in it is _data/communities.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "communities"
+  ],
+  "properties": {
+    "communities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/community"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "kind": {
+      "description": "What sort of community. Temporary ones (project groups, committees) are a working-group or team.",
+      "enum": [
+        "community",
+        "team",
+        "working-group"
+      ]
+    },
+    "community": {
+      "description": "People who work together (a schema.org/Organization, but not necessarily a legal entity).",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "kind",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "name": {
+          "description": "schema.org/name",
+          "type": "string"
+        },
+        "url": {
+          "description": "Website (schema.org/url).",
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "description": {
+          "description": "schema.org/description",
+          "type": "string"
+        },
+        "logo": {
+          "description": "Square logo: path or URL to an image (schema.org/logo), or \"codefornl\" for the </ of the Code for NL logo (YAML only; the export gives a URL). The image itself is not covered by the license of the data.",
+          "$ref": "common.schema.json#/$defs/url-reference"
+        },
+        "links": {
+          "description": "Other web pages of the community (its main website is url; places where it talks are channels in channels.json).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "url"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "url": {
+                "$ref": "common.schema.json#/$defs/url"
+              },
+              "kind": {
+                "description": "What sort of page.",
+                "enum": [
+                  "website",
+                  "docs",
+                  "join",
+                  "news",
+                  "events",
+                  "contact"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "part_of": {
+          "description": "Communities this one is part of (ids), e.g. a team within a community.",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "member_of": {
+          "description": "schema.org/memberOf: communities this one is a member of, without being a part of them (ids in communities.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "follows": {
+          "description": "Communities whose work this one continues (ids), e.g. a project group that continues an earlier one.",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "about": {
+          "description": "What the community is around: platform:<id>, codebase:<id> or project:<id>. For digital commons, see stewards in commons.json.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(platform|codebase|project):[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "wikidata": {
+          "$ref": "common.schema.json#/$defs/wikidata"
+        },
+        "topics": {
+          "description": "Topics this community is about (ids in topics.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

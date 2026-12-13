@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/platforms.schema.json",
+  "title": "Platforms",
+  "description": "Platforms: where our channels are. A platform is an instance of a codebase (codebases.json). Who provides or hosts it, and under which jurisdiction, are properties, not relations. Unknown values are left out, never guessed. The export https://codefor.nl/data/platforms.json; the list in it is _data/platforms.yml. Model: https://codefor.nl/data/model/",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/dataset"
+    }
+  ],
+  "required": [
+    "platforms"
+  ],
+  "properties": {
+    "platforms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/platform"
+      }
+    }
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "category": {
+      "description": "What you use the platform for (task-oriented, like the categories of opendiensten.nl).",
+      "enum": [
+        "chat",
+        "video-calls",
+        "social-media",
+        "forum",
+        "newsletters",
+        "code-hosting",
+        "co-writing",
+        "spreadsheets",
+        "presentations",
+        "whiteboards",
+        "file-sharing",
+        "collaboration",
+        "office-suite",
+        "intranet",
+        "project-management",
+        "scheduling",
+        "forms",
+        "video-sharing",
+        "website-hosting",
+        "domain-names"
+      ]
+    },
+    "platform": {
+      "description": "An instance of a codebase, where channels are (schema.org/Service).",
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "common.schema.json#/$defs/node"
+        }
+      ],
+      "required": [
+        "id",
+        "name",
+        "url",
+        "category"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "description": "Usually the domain (schema.org/name).",
+          "type": "string"
+        },
+        "url": {
+          "description": "schema.org/url",
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "description": {
+          "description": "schema.org/description",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/category"
+        },
+        "role": {
+          "description": "What the platform is for in the model: collaboration (where communities work together) and/or domain (used by the public sector itself, like a Service in EduXS).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "collaboration",
+              "domain"
+            ]
+          }
+        },
+        "kind": {
+          "description": "service: people use it directly; infrastructure: organisations build on it. Default: service.",
+          "enum": [
+            "service",
+            "infrastructure"
+          ]
+        },
+        "status": {
+          "description": "Default: live.",
+          "enum": [
+            "live",
+            "disabled",
+            "discontinued"
+          ]
+        },
+        "codebase": {
+          "description": "The codebase it is an instance of (id in codebases.json).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "provider": {
+          "description": "Who offers the platform, whose terms apply, as text (schema.org/provider). For a government platform the team that runs it; who commissions it, such as a ministry, is left out.",
+          "type": "string"
+        },
+        "jurisdiction": {
+          "description": "Under whose law the platform is offered: ISO 3166-1 code of the country of the provider, or of whoever of us runs it.",
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "hosting": {
+          "description": "Who hosts it, as text, when that is someone else than the provider.",
+          "type": "string"
+        },
+        "network": {
+          "description": "The network it is part of, if any (id in networks.json).",
+          "$ref": "common.schema.json#/$defs/ref"
+        },
+        "member_of": {
+          "description": "schema.org/memberOf: communities the platform itself is a member of, like a government forge in GovForges (ids in communities.json).",
+          "$ref": "common.schema.json#/$defs/refs"
+        },
+        "eu_hosted": {
+          "description": "Hosted within the EU?",
+          "type": "boolean"
+        },
+        "wikidata": {
+          "description": "Wikidata item of this platform (schema.org/sameAs).",
+          "$ref": "common.schema.json#/$defs/wikidata"
+        },
+        "access": {
+          "type": "object",
+          "properties": {
+            "open": {
+              "description": "Anyone can sign up, without an invitation or belonging to a specific organisation.",
+              "type": "boolean"
+            },
+            "account_required": {
+              "description": "You need an account to take part (reading may still be possible without).",
+              "type": "boolean"
+            },
+            "free": {
+              "description": "Free to use (possibly a free tier).",
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "same_as": {
+          "$ref": "common.schema.json#/$defs/same_as"
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  }
+}

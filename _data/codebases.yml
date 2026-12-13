@@ -1,0 +1,23 @@
+# Codebases: what platforms are an instance of, open source or not. An open source codebase is a
+# digital commons.
+# Schema: /data/codebases.schema.json (items of "codebases"). Export: /data/codebases.json.
+# Model: /data/model/. Unknown values are left out, never guessed.
+#
+#   id, name, url
+#   open_source  true/false
+#   repository   where the source code lives (optional)
+#   wikidata     Wikidata item (optional, only when checked)
+
+- { id: forgejo, name: Forgejo, url: "https://forgejo.org", open_source: true, wikidata: "https://www.wikidata.org/wiki/Q115962387" }
+- { id: github, name: GitHub, url: "https://github.com", open_source: false }
+- { id: gitlab, name: GitLab, url: "https://about.gitlab.com", open_source: true }
+- { id: jitsi-meet, name: Jitsi Meet, url: "https://jitsi.org", open_source: true, wikidata: "https://www.wikidata.org/wiki/Q87849488" }
+- { id: laposta, name: Laposta, url: "https://www.laposta.nl", open_source: false }
+- { id: linkedin, name: LinkedIn, url: "https://www.linkedin.com", open_source: false }
+- { id: mastodon, name: Mastodon, url: "https://joinmastodon.org", open_source: true, wikidata: "https://www.wikidata.org/wiki/Q27986619" }
+- { id: mattermost, name: Mattermost, url: "https://mattermost.com", open_source: true, wikidata: "https://www.wikidata.org/wiki/Q55478510" }
+- { id: meetup, name: Meetup, url: "https://www.meetup.com", open_source: false, wikidata: "https://www.wikidata.org/wiki/Q1625371" }
+- { id: nextcloud, name: Nextcloud, url: "https://nextcloud.com", open_source: true, wikidata: "https://www.wikidata.org/wiki/Q25874683" }
+- { id: pleio, name: Pleio, url: "https://pleio.nl", open_source: true }
+- { id: signal, name: Signal, url: "https://signal.org", open_source: true, wikidata: "https://www.wikidata.org/wiki/Q19718090" }
+- { id: slack, name: Slack, url: "https://slack.com", open_source: false, wikidata: "https://www.wikidata.org/wiki/Q17130715" }

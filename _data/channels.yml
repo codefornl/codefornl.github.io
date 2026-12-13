@@ -1,0 +1,123 @@
+# Channels: places where a community talks, where you follow it, or where you work together: a Slack
+# channel, Mastodon account, hashtag, Signal group, forum, newsletter, mail address or code repository.
+# Web pages of a community itself (its website, docs, news, events page) are not channels: they are the
+# url and links of the community in communities.yml.
+# One place is one channel: a single repository or page within it is a link of the community.
+# A channel lives on a platform (platforms.yml), in a network (networks.yml), or both.
+# Schema: /data/channels.schema.json (items of "channels"). Export: /data/channels.json.
+# Model: /data/model/.
+#
+#   id            stable identifier
+#   community     id in communities.yml (whose channel it is)
+#   kind          workspace | channel | room | group | account | hashtag | page | discussions | code |
+#                 forum | newsletter | calendar | video-call | feed | email
+#                 (calendar: an agenda where we announce our events, like a group on Meetup)
+#   platform      id in platforms.yml
+#   network       id in networks.yml
+#   codebase      only when the platform is not known yet: id in codebases.yml
+#   name          how it is called there (account, channel, group). For code: the address without https://,
+#                 so you see which platform it is on: codeberg.org/GovForges, not "GovForges"
+#                 Otherwise without the platform (platform and network say that): the name of the channel
+#                 (#nl-design-system, DAWO Algemeen), or of the community if we do not know it (Voxit);
+#                 never just "Signal-groep" or "Forum"
+#   description   what you find there (code, minutes, documentation); optional, only what we checked
+#   url           where to go; left out when we do not have the link yet (TODO)
+#
+# Order = order on /communities/.
+
+# developer.overheid.nl
+- { id: "developer-overheid-nl-slack", community: "developer-overheid-nl", kind: "channel", platform: "code-for-nl-slack", name: "#developer-overheid-nl", url: "https://codefornl.slack.com/archives/CFV4B3XE2" }
+- { id: "developer-overheid-nl-digilab-mattermost", community: "developer-overheid-nl", kind: "workspace", platform: "digilab-mattermost", name: "developer.overheid.nl", url: "https://digilab.overheid.nl/chat/" }
+- { id: "developer-overheid-nl-social-overheid-nl", community: "developer-overheid-nl", kind: "account", platform: "social-overheid-nl", network: "fediverse", name: "@developer@social.overheid.nl", url: "https://social.overheid.nl/@developer" }
+- { id: "developer-overheid-nl-github-1", community: "developer-overheid-nl", kind: "discussions", platform: "github", name: "Discussies op github.com/developer-overheid-nl", url: "https://github.com/orgs/developer-overheid-nl/discussions" }
+- { id: "developer-overheid-nl-github-2", community: "developer-overheid-nl", kind: "code", platform: "github", name: "github.com/developer-overheid-nl", description: "Code van het portaal en de registers (OSS-register, API-register), plugins voor AI-assistenten en meer.", url: "https://github.com/developer-overheid-nl" }
+- { id: "developer-overheid-nl-code-overheid-nl", community: "developer-overheid-nl", kind: "code", platform: "code-overheid-nl", name: "code.overheid.nl/developer-overheid-nl", description: "Code van het portaal, het OSS-register en het API-register.", url: "https://code.overheid.nl/developer-overheid-nl" }
+- { id: "developer-overheid-nl-linkedin", community: "developer-overheid-nl", kind: "page", platform: "linkedin", name: "developer.overheid.nl", url: "https://nl.linkedin.com/company/developer-overheid-nl" }
+- { id: "developer-overheid-nl-laposta", community: "developer-overheid-nl", kind: "newsletter", platform: "laposta", name: "Nieuwsbrief Kennisplatform API's", url: "https://laposta.nl/f/sszgbp9vquln" }
+- { id: "developer-overheid-nl-web-4", community: "developer-overheid-nl", kind: "feed", network: "web", name: "developer.overheid.nl Blog", url: "https://developer.overheid.nl/blog/rss.xml" }
+- { id: "developer-overheid-nl-email", community: "developer-overheid-nl", kind: "email", network: "email", name: "developer.overheid@geonovum.nl", url: "mailto:developer.overheid@geonovum.nl" }
+
+# code.overheid.nl
+- { id: "code-overheid-nl-digilab-mattermost", community: "code-overheid-nl", kind: "channel", platform: "digilab-mattermost", name: "code.overheid.nl", url: "https://digilab.overheid.nl/chat/code/" }
+- { id: "code-overheid-nl-social-overheid-nl", community: "code-overheid-nl", kind: "account", platform: "social-overheid-nl", network: "fediverse", name: "@codeplatform@social.overheid.nl", url: "https://social.overheid.nl/@codeplatform" }
+- { id: "code-overheid-nl-slack", community: "code-overheid-nl", kind: "workspace", platform: "code-for-nl-slack", name: "code.overheid.nl", url: "https://praatmee.codefor.nl" }
+- { id: "code-overheid-nl-signal", community: "code-overheid-nl", kind: "group", platform: "signal", name: "code.overheid.nl" }  # TODO: real name of the group, (invite) link
+- { id: "code-overheid-nl-code-overheid-nl", community: "code-overheid-nl", kind: "code", platform: "code-overheid-nl", name: "code.overheid.nl/code", description: "Documentatie en roadmap van het codeplatform, en de styling.", url: "https://code.overheid.nl/code" }
+- { id: "code-overheid-nl-email", community: "code-overheid-nl", kind: "email", network: "email", name: "codeplatform@rijksoverheid.nl", url: "mailto:codeplatform@rijksoverheid.nl" }
+
+# NL Design System
+- { id: "nl-design-system-slack-1", community: "nl-design-system", kind: "channel", platform: "code-for-nl-slack", name: "#nl-design-system", url: "https://codefornl.slack.com/archives/C7KDQRXMZ" }
+- { id: "nl-design-system-slack-2", community: "nl-design-system", kind: "channel", platform: "code-for-nl-slack", name: "#nl-design-system-developers", url: "https://codefornl.slack.com/archives/C01DAT4TRPF" }
+- { id: "nl-design-system-slack-3", community: "nl-design-system", kind: "channel", platform: "code-for-nl-slack", name: "#nl-design-system-designers", url: "https://codefornl.slack.com/archives/C01D78C2E4E" }
+- { id: "nl-design-system-slack-4", community: "nl-design-system", kind: "channel", platform: "code-for-nl-slack", name: "#nl-design-system-content", url: "https://codefornl.slack.com/archives/C01E0C94QG4" }
+- { id: "nl-design-system-slack-5", community: "nl-design-system", kind: "channel", platform: "code-for-nl-slack", name: "#rijkshuisstijl-community", url: "https://codefornl.slack.com/archives/C05AQK9R41G" }
+- { id: "nl-design-system-github", community: "nl-design-system", kind: "code", platform: "github", name: "github.com/nl-design-system", description: "Code van componenten, thema's, de documentatie en de design systems van organisaties.", url: "https://github.com/nl-design-system" }
+- { id: "nl-design-system-code-overheid-nl", community: "nl-design-system", kind: "code", platform: "code-overheid-nl", name: "code.overheid.nl/nl-design-system", url: "https://code.overheid.nl/nl-design-system" }
+- { id: "nl-design-system-linkedin", community: "nl-design-system", kind: "page", platform: "linkedin", name: "NL Design System", url: "https://www.linkedin.com/company/nl-design-system/" }
+- { id: "nl-design-system-email-1", community: "nl-design-system", kind: "newsletter", network: "email", name: "Nieuwsbrief van NL Design System", url: "https://nldesignsystem.nl/introductie/blijf-op-de-hoogte/#nieuwsbrief" }
+- { id: "nl-design-system-email-2", community: "nl-design-system", kind: "email", network: "email", name: "info@nldesignsystem.nl", url: "mailto:info@nldesignsystem.nl" }
+
+# Standaard voor Publieke Code
+- { id: "standaard-voor-publieke-code-jitsi-meet", community: "standaard-voor-publieke-code", kind: "video-call", platform: "videobellen-opensourcewerken", name: "werkenaanpubliekecode", description: "Het maandelijkse inloopuur.", url: "https://videobellen.opensourcewerken.nl/werkenaanpubliekecode" }
+- { id: "standaard-voor-publieke-code-signal", community: "standaard-voor-publieke-code", kind: "group", platform: "signal", name: "Standaard voor Publieke Code", url: "https://signal.group/#CjQKIGB2VqmxPJt_BmytCosdcJtntbb-V5np1-GlLGvC0aq3EhAZ_DP4MRb8IIgf3PPXbO_p" }  # TODO: real name of the group
+- { id: "standaard-voor-publieke-code-laposta", community: "standaard-voor-publieke-code", kind: "newsletter", platform: "laposta", name: "Mailinglist Werken aan Publieke Code", url: "https://laposta.nl/f/ssrvoxylwznt" }
+- { id: "standaard-voor-publieke-code-fediverse", community: "standaard-voor-publieke-code", kind: "hashtag", network: "fediverse", name: "#StandardforPublicCode", url: "https://social.codefor.nl/tags/StandardforPublicCode" }
+- { id: "standaard-voor-publieke-code-slack", community: "standaard-voor-publieke-code", kind: "channel", platform: "code-for-nl-slack", name: "#standard-for-public-code", url: "https://praatmee.codefor.nl" }
+
+# Standard for Public Code (international, upstream)
+- { id: "standard-for-public-code-jitsi-meet", community: "standard-for-public-code", kind: "video-call", platform: "jitsi-meet", name: "standard-for-public-code", description: "De community calls: meestal de laatste donderdag van de maand om 15:00 uur, in het Engels.", url: "https://meet.jit.si/standard-for-public-code" }
+- { id: "standard-for-public-code-github-1", community: "standard-for-public-code", kind: "discussions", platform: "github", name: "Discussies op github.com/standard-for-public-code", description: "De agenda van de community calls.", url: "https://github.com/standard-for-public-code/standard-for-public-code/discussions/categories/community-calls" }
+- { id: "standard-for-public-code-github-2", community: "standard-for-public-code", kind: "code", platform: "github", name: "github.com/standard-for-public-code", description: "De standaard zelf, vertalingen en de implementatiegids.", url: "https://github.com/standard-for-public-code" }
+
+# DAWO
+- { id: "dawo-web-3", community: "dawo", kind: "workspace", network: "web", name: "DAWO op Mosa Hub", url: "https://hub.cloud.dawo.community/login" }
+- { id: "dawo-signal", community: "dawo", kind: "group", platform: "signal", name: "DAWO Algemeen", url: "https://signal.group/#CjQKID0aLLykjiQF6BsnHzcZtsqMIh4yhD7vTr9Ye6HXOSy0EhB6P7Tn6qGfrPB7pmnv2nph" }
+- { id: "dawo-mijn-bureau", community: "dawo", kind: "room", platform: "mijn-bureau", network: "matrix", name: "#DAWO", url: "https://chat.icbr.prd1.gn2.quattro.rijksapps.nl/#/room/%23DAWO:matrix.icbr.prd1.gn2.quattro.rijksapps.nl" }
+- { id: "dawo-web-4", community: "dawo", kind: "forum", network: "web", name: "Forum van DAWO", url: "https://members.dawo.community/forum" }
+- { id: "dawo-code-overheid-nl-1", community: "dawo", kind: "code", platform: "code-overheid-nl", name: "code.overheid.nl/DAWO", description: "DAWO-Core, en mirrors van software die DAWO gebruikt.", url: "https://code.overheid.nl/DAWO" }
+- { id: "dawo-code-overheid-nl-2", community: "dawo", kind: "code", platform: "code-overheid-nl", name: "code.overheid.nl/MinBZK", description: "De officiële bron: de DAWO-repositories van het Ministerie van BZK.", url: "https://code.overheid.nl/MinBZK?q=dawo&sort=alphabetically" }
+- { id: "dawo-codeberg", community: "dawo", kind: "code", platform: "codeberg", name: "codeberg.org/DAWO", description: "Communityontwikkeling: DAWO-Core, DAWO-Sextant en de website.", url: "https://codeberg.org/DAWO" }
+- { id: "dawo-linkedin", community: "dawo", kind: "page", platform: "linkedin", name: "DAWO.community", url: "https://www.linkedin.com/company/dawo-community/" }
+- { id: "dawo-email-1", community: "dawo", kind: "email", network: "email", name: "community@dawo.community", url: "mailto:community@dawo.community" }
+- { id: "dawo-email-2", community: "dawo", kind: "email", network: "email", name: "info@dawo.community", url: "mailto:info@dawo.community" }
+
+# GovForges
+- { id: "govforges-codeberg", community: "govforges", kind: "code", platform: "codeberg", name: "codeberg.org/GovForges", description: "Onderzoek en architectuur (forges, federatie, IAM, soevereiniteit), en presentaties en notulen van de meetings.", url: "https://codeberg.org/GovForges" }
+- { id: "govforges-matrix", community: "govforges", kind: "room", network: "matrix", name: "GovForges" }  # TODO: room, e.g. https://matrix.to/#/#room:server
+
+# Voxit
+- { id: "voxit-signal", community: "voxit", kind: "group", platform: "signal", name: "Voxit" }  # TODO: real name of the group, (invite) link
+- { id: "voxit-nextcloud", community: "voxit", kind: "workspace", codebase: "nextcloud", name: "Voxit" }  # TODO: link and platform
+- { id: "voxit-gitlab-com", community: "voxit", kind: "code", platform: "gitlab-com", name: "gitlab.com/voxit/voxit", url: "https://gitlab.com/voxit/voxit" }
+- { id: "voxit-email", community: "voxit", kind: "email", network: "email", name: "community@voxit.org", url: "mailto:community@voxit.org" }
+
+# OpenKAT
+- { id: "openkat-signal", community: "openkat", kind: "group", platform: "signal", name: "OpenKAT Community", url: "https://signal.group/#CjQKIIS4T1mDK1RcTqelkv-vDvnzrsU4b2qGj3xIPPrqWO8HEhDISi92dF_m4g7tXEB_QwN_" }
+- { id: "openkat-libera-chat", community: "openkat", kind: "channel", platform: "libera-chat", network: "irc", name: "#openkat", url: "https://web.libera.chat/#openkat" }
+- { id: "openkat-github", community: "openkat", kind: "code", platform: "github", name: "github.com/SSC-ICT-Innovatie/nl-kat-coordination", description: "De code van OpenKAT.", url: "https://github.com/SSC-ICT-Innovatie/nl-kat-coordination" }
+- { id: "openkat-linkedin", community: "openkat", kind: "group", platform: "linkedin", name: "OpenKAT", url: "https://www.linkedin.com/groups/12594016/" }
+- { id: "openkat-email", community: "openkat", kind: "email", network: "email", name: "meedoen@openkat.nl", url: "mailto:meedoen@openkat.nl" }
+
+# Opensourcewerken
+- { id: "opensourcewerken-pleio", community: "opensourcewerken", kind: "workspace", platform: "pleio", name: "opensourcewerken.nl", url: "https://opensourcewerken.nl" }
+- { id: "opensourcewerken-signal", community: "opensourcewerken", kind: "group", platform: "signal", name: "Opensourcewerken" }  # TODO: real name of the group, (invite) link
+- { id: "opensourcewerken-social-overheid-nl", community: "opensourcewerken", kind: "account", platform: "social-overheid-nl", network: "fediverse", name: "@opensource@social.overheid.nl", url: "https://social.overheid.nl/@opensource" }
+- { id: "opensourcewerken-linkedin", community: "opensourcewerken", kind: "page", platform: "linkedin", name: "Opensourcewerken", url: "https://www.linkedin.com/company/opensourcewerken" }
+- { id: "opensourcewerken-laposta", community: "opensourcewerken", kind: "newsletter", platform: "laposta", name: "Nieuwsbrief van Opensourcewerken" }  # TODO: real name, signup link (laposta.nl/f/…)
+- { id: "opensourcewerken-email",community: "opensourcewerken", kind: "email", network: "email", name: "opensourcewerken@digitaleoverheid.nl", url: "mailto:opensourcewerken@digitaleoverheid.nl" }
+
+# Digilab
+- { id: "digilab-digilab-mattermost", community: "digilab", kind: "workspace", platform: "digilab-mattermost", name: "Digilab Mattermost", url: "https://digilab.overheid.nl/chat/" }
+- { id: "digilab-social-overheid-nl", community: "digilab", kind: "account", platform: "social-overheid-nl", network: "fediverse", name: "@digilab@social.overheid.nl", url: "https://social.overheid.nl/@digilab" }
+- { id: "digilab-code-overheid-nl", community: "digilab", kind: "code", platform: "code-overheid-nl", name: "code.overheid.nl/Digilab", description: "Fieldlab Soevereine Basis.", url: "https://code.overheid.nl/Digilab" }
+- { id: "digilab-gitlab-com", community: "digilab", kind: "code", platform: "gitlab-com", name: "gitlab.com/digilab.overheid.nl", url: "https://gitlab.com/digilab.overheid.nl" }
+
+# Code for NL
+- { id: "code-for-nl-hashtag", community: "code-for-nl", kind: "hashtag", network: "fediverse", name: "#CodeForNL", url: "https://social.codefor.nl/tags/CodeForNL" }
+- { id: "code-for-nl-social-codefor-nl", community: "code-for-nl", kind: "account", platform: "social-codefor-nl", network: "fediverse", name: "@codefornl@social.codefor.nl", url: "https://social.codefor.nl/@codefornl" }
+- { id: "code-for-nl-slack", community: "code-for-nl", kind: "channel", platform: "code-for-nl-slack", name: "#algemeen", url: "https://praatmee.codefor.nl" }  # TODO: link to the channel itself (https://codefornl.slack.com/archives/…); now the sign-up page
+- { id: "code-for-nl-meetup", community: "code-for-nl", kind: "calendar", platform: "code-for-nl-meetup", name: "Code for NL meetups", description: "Aankondigingen van en aanmelden voor onze meetups.", url: "https://www.meetup.com/code-for-nl/" }
+- { id: "code-for-nl-github", community: "code-for-nl", kind: "code", platform: "github", name: "github.com/codefornl", description: "Code van de website en van projecten van de community.", url: "https://github.com/codefornl" }
+- { id: "code-for-nl-linkedin", community: "code-for-nl", kind: "page", platform: "linkedin", name: "Code for NL", url: "https://www.linkedin.com/company/codefornl" }
+- { id: "code-for-nl-laposta", community: "code-for-nl", kind: "newsletter", platform: "laposta", name: "Updates en events van Code for NL", url: "https://codefor.nl/#updates" }
+- { id: "code-for-nl-email", community: "code-for-nl", kind: "email", network: "email", name: "info@codefor.nl", url: "mailto:info@codefor.nl" }

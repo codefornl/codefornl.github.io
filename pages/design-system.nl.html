@@ -100,12 +100,31 @@ demo_cards:
   </div>
   <p>Het logo staat bij de <a href="#logo">atoms</a>.</p>
 
+  <h3 id="we-en-ons">We en ons</h3>
+  <p>We hebben het over <strong>we</strong> en <strong>ons</strong>. Code for NL is geen buitenstaander die over communities vertelt: wij zijn die communities. Dus niet "Waar praten ze?", maar "Waar praten we?".</p>
+  <ul>
+    <li>We schrijven onze teksten, koppen en knoppen vanuit we en ons, ook als het over één team of community gaat.</li>
+    <li>De lezer is je: "Hier vind je waar we te vinden zijn."</li>
+    <li>Definities en beschrijvingen in de <a href="/data/">open data</a> zijn neutraal, want die gebruiken anderen ook op hun eigen plek.</li>
+  </ul>
+
+  <h3 id="open-data">Open data bij elk overzicht</h3>
+  <p>Open is ook: wat we bijhouden, delen we als data. Overal waar we een echt overzicht bijhouden, zoals de communities, zetten we duidelijk een link naar de data als data, met een schema en een licentie erbij. Zo kan iedereen er zelf mee verder.</p>
+  <ul>
+    <li>De data volgt het <a href="/data/model/">datamodel van Code for NL</a>: communities, digital commons, kanalen, platforms, codebases en netwerken, met organisaties, projecten en events, met verwijzingen via <code>id</code>.</li>
+    <li>De bron staat in <code>_data/</code>; de site en de export gebruiken dezelfde data.</li>
+    <li>De export staat in <code>/data/&lt;naam&gt;.json</code>, met een <a href="https://json-schema.org">JSON Schema</a> in <code>/data/&lt;naam&gt;.schema.json</code>, en staat in het overzicht op <a href="/data/">/data/</a>.</li>
+    <li>Veldnamen volgen waar het kan <a href="https://schema.org">schema.org</a> (<code>name</code>, <code>url</code>, <code>description</code>, <code>logo</code>). Op <a href="/data/">/data/</a> staat per dataset een JSON-LD-blok (<code>schema.org/Dataset</code>, met <code>dct:conformsTo</code> naar het schema), en <code>rel="describedby"</code> verwijst van de pagina naar het schema. De export zelf is JSON-LD: een <code>@context</code> koppelt de velden aan schema.org, en eigen velden vallen onder het schema als vocabulaire.</li>
+    <li>De data staat onder CC0 1.0 (<code>data_license</code> in <code>_config.yml</code>): in de export als veld <code>license</code>, op de pagina als link met <code>rel="license"</code>. Afbeeldingen waarnaar de data verwijst, zoals logo's van anderen, vallen daar niet onder.</li>
+    <li>Op de pagina met het overzicht staat de molecule <a href="#data-link">data-link</a>, en <code>data_json</code> in de front matter zet een <code>&lt;link rel="alternate" type="application/json"&gt;</code> in de head.</li>
+  </ul>
+
   <h2>Opbouw</h2>
   <div class="ds-doc-levels">
     <div class="ds-doc-level"><strong>Tokens</strong><p>Kleur, type, ruimte als <code>--cfnl-*</code><br><code>_sass/_tokens.scss</code></p></div>
     <div class="ds-doc-level"><strong>Atoms</strong><p>Logo, knop, badge, eyebrow, portret (lid), portret (hero), wegwijzer, netwerk, platform-icoon<br><code>_includes/ds/atoms/</code></p></div>
-    <div class="ds-doc-level"><strong>Molecules</strong><p>Kaart, callout, hero-kaart, hero-kaart voor en achter, stat, principe, logo-tegel, persoon, chat<br><code>_includes/ds/molecules/</code></p></div>
-    <div class="ds-doc-level"><strong>Organisms</strong><p>Banner, kaartenraster, eregalerij, nummers, manifest, logowand, mensen, communities, communityteams, nieuwsbrief, footer<br><code>_includes/ds/organisms/</code></p></div>
+    <div class="ds-doc-level"><strong>Molecules</strong><p>Kaart, callout, hero-kaart, hero-kaart voor en achter, stat, principe, logo-tegel, persoon, chat, irc, data-link<br><code>_includes/ds/molecules/</code></p></div>
+    <div class="ds-doc-level"><strong>Organisms</strong><p>Banner, kaartenraster, eregalerij, nummers, manifest, logowand, mensen, communities, communityteams, data-catalogus, nieuwsbrief, footer<br><code>_includes/ds/organisms/</code></p></div>
     <div class="ds-doc-level"><strong>Templates</strong><p>Layouts + layoutklassen<br><code>_layouts/</code></p></div>
     <div class="ds-doc-level"><strong>Pages</strong><p>Pagina's in <code>pages/</code> en de root</p></div>
   </div>
@@ -304,10 +323,10 @@ demo_cards:
   </div>
 
   <h3 id="wegwijzer">Wegwijzer</h3>
-  <p>Een illustratie: een paal met bordjes in de merkkleuren, om en om naar links en rechts, elk een tikje scheef, zoals een zelfgemaakte wegwijzer. Platte kleuren, haaks, witte koptekstletters. Per bordje <code>sign</code> (de tekst; <code>false</code> = geen bordje) en <code>color</code> (<code>primary</code>, <code>highlight</code>, <code>secondary</code>, <code>green-dark</code>, <code>grey</code> of <code>text</code>). Neemt een lijst of de <code>platforms</code> uit <code>_data/communities.yml</code>. Decoratief: de links staan er altijd in gewone tekst naast. Wordt gebruikt bij de communities.</p>
-  {% capture code %}{% raw %}{% include ds/atoms/signpost.html items=site.data.communities.platforms %}{% endraw %}{% endcapture %}
+  <p>Een illustratie: een paal met bordjes in de merkkleuren, om en om naar links en rechts, elk een tikje scheef, zoals een zelfgemaakte wegwijzer. Platte kleuren, haaks, witte koptekstletters. Per bordje <code>sign</code> (de tekst; <code>false</code> = geen bordje) en <code>color</code> (<code>primary</code>, <code>highlight</code>, <code>secondary</code>, <code>green-dark</code>, <code>grey</code> of <code>text</code>). Neemt een lijst of de <code>platforms</code> uit <code>_data/communities_page.yml</code>. Decoratief: de links staan er altijd in gewone tekst naast. Wordt gebruikt bij de communities.</p>
+  {% capture code %}{% raw %}{% include ds/atoms/signpost.html items=site.data.communities_page.platforms %}{% endraw %}{% endcapture %}
   <div class="ds-doc-example">
-    <div class="ds-doc-example__demo"><div style="max-width: 320px">{% include ds/atoms/signpost.html items=site.data.communities.platforms %}</div></div>
+    <div class="ds-doc-example__demo"><div style="max-width: 320px">{% include ds/atoms/signpost.html items=site.data.communities_page.platforms %}</div></div>
     <pre><code>{{ code | escape }}</code></pre>
   </div>
 
@@ -320,12 +339,12 @@ demo_cards:
   </div>
 
   <h3 id="platform-icoon">Platform-icoon</h3>
-  <p>Een icoon voor een omgeving waar teams uithangen: een vierkant vlak in de kleur van het platform met een wit, zelf getekend pictogram (geen merklogo's), haaks. Decoratief: zet de naam er altijd in tekst bij. Kleuren uit <code>platforms</code> in <code>_data/communities.yml</code>; <code>px</code> is de grootte (standaard 32).</p>
-  {% capture code %}{% raw %}{% include ds/atoms/platform-icon.html platform="mastodon" %}
+  <p>Een icoon voor een omgeving waar teams uithangen: een vierkant vlak in de kleur van het platform met een wit, zelf getekend pictogram (geen merklogo's), haaks. Decoratief: zet de naam er altijd in tekst bij. Kleuren uit <code>platforms</code> in <code>_data/communities_page.yml</code>; <code>px</code> is de grootte (standaard 32).</p>
+  {% capture code %}{% raw %}{% include ds/atoms/platform-icon.html platform="fediverse" %}
 {% include ds/atoms/platform-icon.html platform="slack" px=40 %}{% endraw %}{% endcapture %}
   <div class="ds-doc-example">
     <div class="ds-doc-example__demo ds-row" style="gap: 24px; flex-wrap: wrap">
-      {%- for pair in site.data.communities.platforms %}{% assign ds_key = pair[0] %}
+      {%- for pair in site.data.communities_page.platforms %}{% assign ds_key = pair[0] %}
       <span style="display: inline-flex; align-items: center; gap: 8px">{% include ds/atoms/platform-icon.html platform=ds_key px=40 %}<code>{{ ds_key }}</code></span>
       {%- endfor %}
     </div>
@@ -449,6 +468,23 @@ demo_cards:
     <pre><code>{{ code | escape }}</code></pre>
   </div>
 
+  <h3 id="irc">IRC</h3>
+  <p>De berichten van een lijst Mastodon-accounts en -hashtags samen, vormgegeven als een IRC-room: zwart, monospace, haaks. Bovenin een groene balk met de naam van de room en het topic; per bericht <code>[14:05] &lt;nick&gt; tekst</code>, het hele bericht, en doorlopende regels springen in zoals in een IRC-client. De nick heeft een vaste merkkleur per persoon, hashtags en @namen zijn groen, en als de dag verandert staat er <code>-!- Dag veranderd: …</code>. Rechts de nicklist: de room en de communities, alleen als namen (op een smal scherm weg). Per community de nieuwste paar (<code>per_community</code>, standaard 3), zodat niet één community de rest wegdrukt. Alleen tekst; klik op een regel en je gaat naar het bericht op Mastodon. Zodra de room in beeld komt, "streamt" hij: bericht voor bericht helemaal getypt, bovenaan beginnend, en pas als hij vol is scrolt hij mee, zodat het nieuwste in beeld blijft. Wie minder beweging wil (<code>prefers-reduced-motion</code>), ziet alles meteen. Vaste hoogte (<code>--ds-irc-height</code>). De berichten worden één keer opgehaald; accounts bij hun eigen server (eigen berichten, zonder antwoorden en boosts), zonder login. Op de homepage over de volle breedte, met het bordje "Specifieke communities" er zwevend overheen: de accounts en hashtags van onze communities in de Fediverse, uit <code>_data/channels.yml</code>. Code: <code>/js/ds/chat.js</code>, gedeeld met de <a href="#chat">chat</a>.</p>
+  {% capture code %}{% raw %}{% include ds/molecules/irc.html feeds='[{"url": "https://social.overheid.nl/@developer", "community": "developer-overheid-nl", "name": "developer.overheid.nl"}, {"url": "https://social.codefor.nl/tags/StandardforPublicCode", "community": "standaard-voor-publieke-code", "name": "Standaard voor Publieke Code"}]' topic="Wat onze communities posten op Mastodon" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
+  <h3 id="data-link">Data-link</h3>
+  <p>"Dit overzicht als open data": links naar de JSON-export, het JSON Schema, de licentie (CC0 1.0) en <a href="/data/">/data/</a>. Hoort bij elk overzicht dat we bijhouden (zie <a href="#open-data">open data bij elk overzicht</a>). <code>json</code> mag één pad zijn (dan met een link naar het schema) of meer paden met komma's (dan met een link naar het <a href="/data/model/">datamodel</a>); <code>label</code> vervangt de tekst.</p>
+  {% capture code %}{% raw %}{% include ds/molecules/data-link.html json="/data/communities.json,/data/channels.json" %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example">
+    <div class="ds-doc-example__demo">
+      {% include ds/molecules/data-link.html json="/data/communities.json,/data/channels.json" %}
+    </div>
+    <pre><code>{{ code | escape }}</code></pre>
+  </div>
+
   <!-- ============ ORGANISMS ============ -->
   <h2 id="organisms">Organisms</h2>
 
@@ -541,7 +577,7 @@ demo_cards:
   </div>
 
   <h3>Communities</h3>
-  <p>Waar praat je mee? Een <strong>telefoon</strong> (zwart toestel, haaks, met statusbalk en home-balk) met daarin de <a href="#chat">chat</a> met #CodeForNL, zodat het een app lijkt. Op een breed scherm licht ingedraaid, zoals een productfoto, en een stukje over het <strong>reclameblok</strong> ernaast, in donkergroen: "Praat mee op Mastodon", de hashtag groot, en links om een invite te vragen (voor communityleden) of een account te maken op mastodon.nl. Op een smal scherm staat het blok boven de telefoon, zonder overlap. Daaronder, als aside: <strong>"Specifieke communities"</strong>, met de <a href="#wegwijzer">wegwijzer</a> en een knop naar de pagina <a href="/communities/">/communities/</a>. Alles uit <code>_data/communities.yml</code>.</p>
+  <p>Onze communities en waar je meepraat, in twee delen. Eerst <strong>"Communities"</strong>: over de volle breedte de <a href="#irc">IRC-room</a> met wat onze communities posten, en daaroverheen rechtsonder, zwevend en een stukje uitstekend met een schaduw, het bordje <strong>"Specifieke communities"</strong> met de <a href="#wegwijzer">wegwijzer</a> en een knop naar de pagina <a href="/communities/">/communities/</a>. Dan <strong>"Praat mee"</strong>: een <strong>telefoon</strong> (zwart toestel, haaks, met statusbalk en home-balk) met daarin de <a href="#chat">chat</a> met #CodeForNL, zodat het een app lijkt. Op een breed scherm licht ingedraaid, zoals een productfoto, en een stukje over het <strong>reclameblok</strong> ernaast, in donkergroen: "Praat mee op Mastodon", de hashtag groot, en links om een invite te vragen (voor communityleden) of een account te maken op mastodon.nl. Op een smal scherm staan het bordje boven de room en het blok boven de telefoon, zonder overlap. Alles uit <code>_data/communities_page.yml</code>.</p>
   {% capture code %}{% raw %}{% include ds/organisms/communities.html %}{% endraw %}{% endcapture %}
   <div class="ds-doc-example">
     <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/communities.html %}</div>
@@ -549,13 +585,18 @@ demo_cards:
   </div>
 
   <h3 id="communityteams">Communityteams</h3>
-  <p>Waar hangen de development teams en communities uit? Voor de pagina <a href="/communities/">/communities/</a>. Bovenaan de titel en intro met de <a href="#wegwijzer">wegwijzer</a> ernaast (smal: eronder). Daaronder een raster van teams: de naam (link naar de website), een korte tekst en per plek een <a href="#platform-icoon">platform-icoon</a> met het account of de organisatie. Daaronder per platform hoe je meedoet, en met <code>outro</code> (en <code>outro_title</code>) een afsluitend blok met tekst en de <a href="#netwerk">netwerk-illustratie</a> ernaast. Alles uit <code>_data/communities.yml</code> (<code>teams</code>, <code>platforms</code>).</p>
+  <p>Waar hangen de development teams en communities uit? Voor de pagina <a href="/communities/">/communities/</a>. Bovenaan de titel en intro met de <a href="#wegwijzer">wegwijzer</a> ernaast (smal: eronder). Daaronder een raster van teams: de naam (link naar de website), een korte tekst en per plek een <a href="#platform-icoon">platform-icoon</a> met het account of de organisatie. Daaronder per platform hoe je meedoet, en met <code>outro</code> (en <code>outro_title</code>) een afsluitend blok met tekst en de <a href="#netwerk">netwerk-illustratie</a> ernaast. Alles uit <code>_data/communities_page.yml</code> (<code>teams</code>, <code>platforms</code>).</p>
   {% capture code %}{% raw %}{% capture intro %}<p>…</p>{% endcapture %}
 {% include ds/organisms/community-teams.html title="Specifieke communities" intro=intro %}{% endraw %}{% endcapture %}
   <div class="ds-doc-example">
     <div class="ds-doc-example__demo ds-doc-example__demo--flush">{% include ds/organisms/community-teams.html intro="<p>Een korte intro.</p>" %}</div>
     <pre><code>{{ code | escape }}</code></pre>
   </div>
+
+  <h3 id="data-catalog">Data-catalogus</h3>
+  <p>Het overzicht van de open data op <a href="/data/">/data/</a>: kop en intro met een JSON-fragment ernaast, daaronder per dataset een kaart met links naar de data, het JSON Schema, de bron op GitHub en de pagina op de site. Datasets komen uit de front matter van <code>data/index.html</code>.</p>
+  {% capture code %}{% raw %}{% include ds/organisms/data-catalog.html title="Open data" intro=intro items=page.datasets %}{% endraw %}{% endcapture %}
+  <div class="ds-doc-example"><pre><code>{{ code | escape }}</code></pre></div>
 
   <h3>Nieuwsbrief</h3>
   <p>Aanmelden voor updates: kop, korte tekst en een formulier (e-mailadres verplicht, voor- en achternaam optioneel) dat naar de mailprovider post. Adres, lijst-id's, veldnamen en teksten (nl/en) staan in <code>_data/nieuwsbrief.yml</code>. Het onzichtbare veld <code>email</code> is een honeypot tegen spambots. Let op: dit voorbeeld is echt, wie het invult wordt aangemeld.</p>

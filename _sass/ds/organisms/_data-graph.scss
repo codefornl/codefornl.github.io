@@ -1,0 +1,257 @@
+/*
+ * Data-graph: de open data als graaf (zie _includes/ds/organisms/data-graph.html), in de stijl van de
+ * netwerk-illustratie: platte bolletjes in de merkkleuren, grijze staafjes, witte rand.
+ */
+.ds-data-graph {
+    padding: var(--cfnl-space-6) 0;
+}
+
+.ds-data-graph__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cfnl-space-3);
+    align-items: center;
+    justify-content: space-between;
+    margin: var(--cfnl-space-4) 0 var(--cfnl-space-3);
+    font-size: var(--cfnl-font-size-s);
+
+    select { margin-left: var(--cfnl-space-2); padding: var(--cfnl-space-1) var(--cfnl-space-2); font: inherit; max-width: 22rem; }
+}
+
+.ds-data-graph__zoom button,
+.ds-data-graph__find button {
+    min-width: 2.25rem;
+    padding: var(--cfnl-space-1) var(--cfnl-space-2);
+    border: 1px solid var(--cfnl-color-border);
+    background: var(--cfnl-color-surface);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover, &:focus-visible { border-color: var(--cfnl-color-text); }
+}
+
+.ds-data-graph__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--cfnl-space-4);
+    align-items: start;
+
+    /* breder dan de tekstkolom: de twee ringen met namen hebben ruimte nodig */
+    width: min(100vw - 3rem, 1440px);
+    margin-left: 50%;
+    transform: translateX(-50%);
+
+    @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.ds-data-graph__stage {
+    background: var(--cfnl-color-surface-muted);
+    border-top: 6px solid var(--cfnl-color-primary);
+    height: clamp(26rem, 80vh, 56rem);
+
+    @media (max-width: 900px) { height: min(100vw, 80vh); }
+}
+
+.ds-data-graph__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+
+    &.is-dragging { cursor: grabbing; }
+}
+
+.ds-data-graph__stage:focus-visible { outline: 3px solid var(--cfnl-color-text); outline-offset: 2px; }
+
+/* de bol zelf: een vlakke schijf, zodat je ziet waar voor en achter is */
+.ds-data-graph__globe {
+    fill: var(--cfnl-color-white);
+    stroke: var(--cfnl-color-border);
+    stroke-width: 1.5;
+}
+
+/* de schil: verbergt wat achter op de bol ligt een beetje */
+.ds-data-graph__veil {
+    fill: var(--cfnl-color-white);
+    opacity: .8;
+    pointer-events: none;
+}
+
+.ds-data-graph__edge {
+    fill: none;
+    stroke: var(--cfnl-color-border);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    &.is-hot { stroke: var(--cfnl-color-text); stroke-width: 3.5; }
+    &.is-warm { stroke: var(--cfnl-color-grey); stroke-width: 2.5; }
+}
+
+.ds-data-graph__node {
+    cursor: pointer;
+
+    > circle {
+        fill: var(--ds-node-color);
+        stroke: var(--cfnl-color-white);
+        stroke-width: 2;
+    }
+    &.is-near > circle { stroke-width: 3; }
+    &.is-focus > circle { stroke-width: 5; }
+    &:hover > circle { stroke: var(--cfnl-color-text); }
+}
+
+/* iconen in plaats van een bolletje: kalender en envelop (zie iconOf() in data-graph.js) */
+.ds-data-graph__icon {
+    --ds-icon-color: var(--cfnl-color-primary);
+
+    > *, .ds-data-graph__icon-person > * { vector-effect: non-scaling-stroke; }
+    .ds-data-graph__node--highlight > & { --ds-icon-color: var(--cfnl-color-highlight); }
+    .ds-data-graph__node--secondary > & { --ds-icon-color: var(--cfnl-color-secondary); }
+    .ds-data-graph__node--open > & { --ds-icon-color: var(--cfnl-color-grey); }
+    .ds-data-graph__node--open-text > &, .ds-data-graph__node--text > & { --ds-icon-color: var(--cfnl-color-text); }
+    .ds-data-graph__node:hover & { --ds-icon-color: var(--cfnl-color-text); }
+}
+.ds-data-graph__icon-page { fill: var(--cfnl-color-white); stroke: var(--ds-icon-color); stroke-width: 2; }
+.ds-data-graph__icon-fill { fill: var(--ds-icon-color); }
+.ds-data-graph__icon-knob { fill: var(--cfnl-color-white); }
+/* </> schaalt mee met het icoon (geen non-scaling-stroke), zodat het ook groot stevig blijft */
+.ds-data-graph__icon > .ds-data-graph__icon-glyph { vector-effect: none; fill: none; stroke: var(--ds-icon-color); stroke-width: .17; stroke-linecap: round; stroke-linejoin: round; }
+.ds-data-graph__icon-person { fill: var(--ds-icon-color); stroke: var(--cfnl-color-white); stroke-width: 1.5; stroke-linejoin: round; }
+.ds-data-graph__icon-line { fill: none; stroke: var(--ds-icon-color); stroke-width: 2; stroke-linecap: round; }
+.ds-data-graph__icon-day {
+    font-family: var(--cfnl-font-heading);
+    font-size: 1px;
+    text-anchor: middle;
+    fill: var(--cfnl-color-text);
+    pointer-events: none;
+}
+.is-near .ds-data-graph__icon-page, .is-near .ds-data-graph__icon-line { stroke-width: 3; }
+.is-focus .ds-data-graph__icon-page, .is-focus .ds-data-graph__icon-line { stroke-width: 4; }
+
+.ds-data-graph__label {
+    display: none;
+    font-family: var(--cfnl-font-body);
+    font-size: 17px;
+    fill: var(--cfnl-color-text);
+    paint-order: stroke;
+    stroke: var(--cfnl-color-white);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    pointer-events: none;
+
+    .is-labelled > &, :hover > & { display: inline; }
+    .is-near > & { font-size: 17px; }
+    .is-far > & { font-size: 16px; fill: var(--cfnl-color-text-muted); }
+    .is-focus > & { font-family: var(--cfnl-font-heading); font-size: 32px; text-transform: uppercase; }
+    .ds-data-graph__node--highlight.is-focus > & { font-size: 26px; text-transform: none; }
+}
+
+.ds-data-graph__panel {
+    font-size: var(--cfnl-font-size-s);
+    max-height: 80vh;
+    overflow: auto;
+}
+
+.ds-data-graph__type {
+    margin: 0;
+    font-size: 12px;
+    color: var(--cfnl-color-text-muted);
+
+    &::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .4em; border-radius: 50%; background: var(--ds-node-color); }
+}
+
+.ds-data-graph__name {
+    margin: var(--cfnl-space-1) 0 var(--cfnl-space-2);
+    font-size: 2.5rem !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere;
+
+    /* kanaalnamen zijn vaak adressen: kleiner, en hoofdletters zoals ze geschreven zijn */
+    &--channel { font-size: 1.5rem !important; line-height: 1.25 !important; text-transform: none !important; }
+}
+.ds-data-graph__desc { color: var(--cfnl-color-text-muted); }
+.ds-data-graph__links a { margin-right: var(--cfnl-space-2); }
+
+.ds-data-graph__rel {
+    margin: var(--cfnl-space-4) 0 var(--cfnl-space-1);
+    font-size: 12px;
+    font-family: inherit;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--cfnl-color-text-muted);
+}
+
+.ds-data-graph__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ds-data-graph__item {
+    display: flex;
+    align-items: baseline;
+    gap: .5em;
+    width: 100%;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    color: var(--cfnl-color-text);
+    cursor: pointer;
+
+    &::before { content: ""; flex: none; width: .7em; height: .7em; border-radius: 50%; background: var(--ds-node-color); box-shadow: inset 0 0 0 2px var(--ds-node-ring, transparent); }
+    &:hover, &:focus-visible { text-decoration: underline; }
+    span { min-width: 0; overflow-wrap: anywhere; }
+    small { color: var(--cfnl-color-text-muted); }
+}
+
+.ds-data-graph__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cfnl-space-2) var(--cfnl-space-4);
+    list-style: none;
+    margin: var(--cfnl-space-3) 0 0;
+    padding: 0;
+    font-size: var(--cfnl-font-size-s);
+    color: var(--cfnl-color-text-muted);
+
+    li { display: flex; align-items: center; gap: .4em; }
+}
+
+.ds-data-graph__dot {
+    width: .8em;
+    height: .8em;
+    border-radius: 50%;
+    background: var(--ds-node-color);
+}
+
+@each $c in ("primary", "highlight", "secondary", "green-dark", "grey", "text") {
+    .ds-data-graph__node--#{$c},
+    .ds-data-graph__type--#{$c},
+    .ds-data-graph__item--#{$c},
+    .ds-data-graph__dot--#{$c} { --ds-node-color: var(--cfnl-color-#{$c}); }
+}
+
+/* open bolletjes: wit met een rand. Netwerk grijs (het heeft geen eigenaar), digital commons zwart, event rood */
+@each $c, $ring in ("open": "grey", "open-text": "text", "open-primary": "primary") {
+    .ds-data-graph__node--#{$c},
+    .ds-data-graph__type--#{$c},
+    .ds-data-graph__item--#{$c},
+    .ds-data-graph__dot--#{$c} { --ds-node-color: var(--cfnl-color-white); --ds-node-ring: var(--cfnl-color-#{$ring}); }
+
+    .ds-data-graph__node--#{$c} > circle { stroke: var(--ds-node-ring); }
+    .ds-data-graph__node--#{$c}:hover > circle { stroke: var(--cfnl-color-text); }
+    .ds-data-graph__type--#{$c}::before, .ds-data-graph__dot--#{$c} { box-shadow: inset 0 0 0 2px var(--ds-node-ring); }
+}
+
+/* event ook in de legenda en de lijst als kalenderblaadje: vierkant met een dikke rode kop */
+.ds-data-graph__type--open-primary::before,
+.ds-data-graph__item--open-primary::before,
+.ds-data-graph__dot--open-primary {
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1.5px var(--ds-node-ring), inset 0 .25em 0 var(--ds-node-ring);
+}

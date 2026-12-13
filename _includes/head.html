@@ -45,6 +45,19 @@
   <meta name="keywords"
     content="{{ site.defaulttags | join: ', ' }}{% if page.tags %},{{ page.tags | join: ', '}}{% endif %}">
   <link rel="alternate" type="application/rss+xml" href="{{ site.url }}/feed.xml">
+  {%- if page.data_json %}
+  {%- assign hd_jsons = page.data_json | split: "," %}
+  {%- for hd_j in hd_jsons %}
+  <link rel="alternate" type="application/json" href="{{ hd_j }}" title="{{ hd_j | split: "/" | last }}">
+  <link rel="describedby" type="application/schema+json" href="{{ hd_j | replace: ".json", ".schema.json" }}">
+  {%- endfor %}
+  {%- endif %}
+  {%- for hd_ld in page.data_ld %}
+  <link rel="alternate" type="application/ld+json" href="{{ hd_ld }}">
+  {%- endfor %}
+  {%- if page.data_json or page.datasets %}
+  <link rel="license" href="{{ site.data_license.url }}">
+  {%- endif %}
   <!-- style -->
   <link rel="stylesheet" href="/css/style.css" type="text/css" media="all">
 </head>

@@ -1,0 +1,42 @@
+{% comment %}
+  Organism: data-graph = de open data als graaf om te verkennen, in de stijl van de netwerk-illustratie
+  (atom network). Alle dingen en verbindingen op een bol; klik om een ding naar voren te draaien (zijn
+  buren trekken in een ring eromheen, en hun buren in een tweede), slepen of pijltjes om te draaien, scroll of knoppen om te zoomen. Ernaast een paneel met hetzelfde als tekst en een
+  keuzelijst om naar een ding te springen. Script: /js/ds/data-graph.js (haalt de exports op).
+  Adres van een ding: #<type>:<id>, bijvoorbeeld /data/graaf/#platform:code-for-nl-slack.
+  Met /data/graaf/?willekeurig opent hij elke keer bij een ander ding.
+
+    {% include ds/organisms/data-graph.html title="Graaf" intro=intro %}
+
+  title, intro  kop en HTML voor de intro (optioneel)
+  start         ding vooraan bij het openen (standaard community:code-for-nl)
+{% endcomment %}
+{%- assign ds_g_sets = "communities,channels,platforms,codebases,networks,commons,events" | split: "," -%}
+<section class="ds-data-graph" data-start="{{ include.start | default: 'community:code-for-nl' }}" data-sources="{% for s in ds_g_sets %}{{ '/data/' | append: s | append: '.json' | relative_url }}{% unless forloop.last %},{% endunless %}{% endfor %}">
+  <div class="ds-container">
+    {%- if include.title %}<h1>{{ include.title }}</h1>{% endif %}
+    {{ include.intro }}
+    <div class="ds-data-graph__tools">
+      <span class="ds-data-graph__find">
+        <label>Ga naar <select class="ds-data-graph__search"></select></label>
+        <button type="button" data-random>Willekeurig</button>
+      </span>
+      <span class="ds-data-graph__zoom">
+        <button type="button" data-zoom="in" aria-label="Inzoomen">+</button>
+        <button type="button" data-zoom="out" aria-label="Uitzoomen">−</button>
+        <button type="button" data-zoom="reset">Passend</button>
+      </span>
+    </div>
+    <div class="ds-data-graph__body">
+      <div class="ds-data-graph__stage"></div>
+      <div class="ds-data-graph__panel" aria-live="polite"><p class="ds-data-graph__desc">De data wordt geladen…</p></div>
+    </div>
+    <ul class="ds-data-graph__legend">
+      {%- assign ds_g_legend = "primary|Community,highlight|Kanaal,secondary|Platform,text|Codebase,open|Netwerk,open-text|Digital commons,open-primary|Event" | split: "," %}
+      {%- for l in ds_g_legend %}{% assign ds_l = l | split: "|" %}
+      <li><span class="ds-data-graph__dot ds-data-graph__dot--{{ ds_l[0] }}"></span>{{ ds_l[1] }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+<script src="{{ '/js/ds/data-graph.js' | relative_url }}" defer></script>

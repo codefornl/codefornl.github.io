@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /data/all.jsonld
+---
+{%- comment -%}
+  Alle datasets van het datamodel in één JSON-LD-graph, om in één keer in te laden (bijvoorbeeld in
+  een triple store). Elke dataset is een node met zijn items, zoals in de losse exports.
+{%- endcomment -%}
+{
+  "@context": "https://codefor.nl/data/context.jsonld",
+  "@graph": [
+{% include data/export.html name="communities" type="Community" %},
+{% include data/export.html name="channels" type="Channel" %},
+{% include data/export.html name="platforms" type="Platform" %},
+{% include data/export.html name="codebases" type="Codebase" %},
+{% include data/export.html name="networks" type="Network" %},
+{% include data/export.html name="commons" type="DigitalCommons" %},
+{% include data/export.html name="events" type="Event" %}
+  ]
+}

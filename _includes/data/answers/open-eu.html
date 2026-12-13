@@ -1,0 +1,10 @@
+{%- comment -%}Antwoord: welke platforms zijn open source én in de EU gehost? (eu_hosted van het platform, open_source van zijn codebase){%- endcomment -%}
+<ul class="ds-data-questions__answer">
+  {%- assign da_platforms = site.data.platforms | sort_natural: "name" %}
+  {%- for da_s in da_platforms %}
+  {%- if da_s.eu_hosted == true and da_s.codebase %}
+  {%- assign da_cb = site.data.codebases | where: "id", da_s.codebase | first %}
+  {%- if da_cb.open_source == true %}<li>{{ da_s.name }} <small>{{ da_cb.name }}</small></li>{% endif %}
+  {%- endif %}
+  {%- endfor %}
+</ul>

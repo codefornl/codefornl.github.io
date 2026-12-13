@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /data/platforms.json
+---
+{% include data/export.html name="platforms" type="Platform" %}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codefor.nl/data/common.schema.json",
+  "title": "Code for NL data model: common definitions",
+  "description": "Definitions shared by all datasets of the Code for NL data model (https://codefor.nl/data/model/).",
+  "$defs": {
+    "id": {
+      "description": "Stable identifier within a dataset: lowercase letters, digits and hyphens. The node's IRI is <dataset URL>#<id>.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "ref": {
+      "description": "Reference to the id of an item in another dataset.",
+      "$ref": "#/$defs/id"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      },
+      "uniqueItems": true
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "url-reference": {
+      "type": "string",
+      "format": "uri-reference"
+    },
+    "country": {
+      "description": "ISO 3166-1 alpha-2 country code, e.g. NL, DE, US.",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "wikidata": {
+      "description": "Wikidata item.",
+      "type": "string",
+      "pattern": "^https://www\\.wikidata\\.org/wiki/Q[0-9]+$"
+    },
+    "license": {
+      "description": "License of the data: CC0 1.0. Does not cover images (such as logos) the data refers to.",
+      "const": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "dataset": {
+      "description": "Properties every export adds at the top: JSON-LD, the schema and the license.",
+      "type": "object",
+      "properties": {
+        "@context": {
+          "description": "JSON-LD context: https://codefor.nl/data/context.jsonld",
+          "type": "string",
+          "format": "uri"
+        },
+        "@id": {
+          "description": "The URL of the export.",
+          "type": "string",
+          "format": "uri"
+        },
+        "@type": {
+          "const": "Dataset"
+        },
+        "$schema": {
+          "type": "string",
+          "format": "uri"
+        },
+        "license": {
+          "$ref": "#/$defs/license"
+        }
+      }
+    },
+    "node": {
+      "description": "Properties every item in an export adds: its JSON-LD IRI and type.",
+      "type": "object",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "@type": {
+          "type": "string"
+        }
+      }
+    },
+    "same_as": {
+      "description": "The same thing elsewhere (schema.org/sameAs): for example its page on EduXS (app.eduxs.eu) or Wikidata.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true
+    }
+  }
+}

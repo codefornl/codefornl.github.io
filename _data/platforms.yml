@@ -1,0 +1,231 @@
+# Platforms: where our channels are. A platform is an instance of a codebase (codebases.yml).
+# The instance, not the product: "Code for NL Slack" is a platform, Slack is its codebase.
+# Who provides or hosts a platform, and under which jurisdiction, are properties, not entities: also
+# when that is one of us, like Stichting Code for NL or Digilab.
+# Schema: /data/platforms.schema.json (items of "platforms"). Export: /data/platforms.json.
+# Model: /data/model/. Unknown values are left out, never guessed; "TODO" marks what is still to check.
+# Values marked (OD) come from opendiensten.nl/diensten.json.
+#
+#   id, name (usually the domain), url, description
+#   category   chat, video-calls, social-media, code-hosting, newsletters, collaboration, … (see schema)
+#   kind       service (default: people use it directly) | infrastructure
+#   status     live (default) | disabled | discontinued
+#   codebase   id in codebases.yml: what it is an instance of
+#   provider      text: who offers the platform, whose terms apply (Salesforce for Slack). For a
+#                 government platform the team that runs it: the ministry that commissions it is left out
+#   jurisdiction  ISO 3166-1 code: under whose law the provider operates
+#   hosting       text: who hosts it, when that is someone else than the provider (ProcoliX, Digilab)
+#   member_of  ids in communities.yml: communities the platform itself is a member of (code.overheid.nl
+#              of GovForges, the community of government forges)
+#   role       collaboration (where communities work together) and/or domain (used by the public sector, as in EduXS)
+#   network    id in networks.yml (optional)
+#   eu_hosted  true/false
+#   access     open (sign up without invitation), account_required, free
+
+# Code for NL
+- id: social-codefor-nl
+  name: social.codefor.nl
+  role: [collaboration]
+  url: https://social.codefor.nl
+  description: Mastodon server of the Code for NL community.
+  category: social-media
+  codebase: mastodon
+  provider: Stichting Code for NL
+  jurisdiction: NL
+  hosting: ProcoliX
+  eu_hosted: true   # ProcoliX hosts everything in the EU (procolix.eu)
+  network: fediverse
+  access: { open: false, account_required: true, free: true }
+
+- id: code-for-nl-slack
+  name: Code for NL Slack
+  role: [collaboration]
+  url: https://praatmee.codefor.nl
+  description: The Slack of the Code for NL community, where other communities have their channels too. You sign up with a form.
+  category: chat
+  codebase: slack
+  provider: Salesforce       # (OD)
+  jurisdiction: US
+  eu_hosted: false           # (OD)
+  access: { open: true, account_required: true, free: true }
+
+- id: code-for-nl-meetup
+  name: Code for NL Meetup
+  role: [collaboration]
+  url: https://www.meetup.com/code-for-nl/
+  description: The Meetup.com group of the Code for NL community, with its events and sign-up.
+  category: scheduling       # (OD)
+  codebase: meetup
+  provider: Bending Spoons   # owner of Meetup.com since January 2024
+  jurisdiction: IT
+  eu_hosted: false           # (OD)
+  access: { account_required: true }   # (OD)
+
+# Government
+- id: code-overheid-nl
+  name: code.overheid.nl
+  role: [domain, collaboration]
+  url: https://code.overheid.nl
+  description: The government-wide code platform of the Netherlands.
+  category: code-hosting
+  codebase: forgejo              # (OD)
+  provider: Kernteam code.overheid.nl
+  hosting: Digilab
+  jurisdiction: NL
+  member_of: [govforges]
+  eu_hosted: true                # (OD)
+
+- id: digilab-mattermost
+  name: Digilab Mattermost
+  role: [collaboration]
+  url: https://digilab.overheid.nl/chat/
+  description: The chat of Digilab. You log in with a Pleio account.
+  category: chat
+  codebase: mattermost
+  access: { account_required: true }
+  # TODO: provider (Digilab?), eu_hosted
+
+- id: social-overheid-nl
+  name: social.overheid.nl
+  role: [domain, collaboration]
+  url: https://social.overheid.nl
+  description: Mastodon server of the Dutch government.
+  category: social-media
+  codebase: mastodon
+  network: fediverse
+  # TODO: provider, eu_hosted, access
+
+- id: mijn-bureau
+  name: Mijn Bureau
+  role: [domain, collaboration]
+  url: https://chat.icbr.prd1.gn2.quattro.rijksapps.nl
+  description: Matrix chat of the Dutch government.
+  category: chat
+  network: matrix
+  # TODO: codebase, provider, eu_hosted, access
+
+# Open and public
+- id: mastodon-nl
+  name: mastodon.nl
+  role: [collaboration]
+  url: https://mastodon.nl
+  category: social-media
+  codebase: mastodon
+  provider: Stichting Activityclub   # (OD)
+  network: fediverse
+  eu_hosted: true                    # (OD)
+  access: { open: true, account_required: true, free: true }
+
+- id: codeberg
+  name: codeberg.org
+  role: [collaboration]
+  wikidata: https://www.wikidata.org/wiki/Q106102182
+  url: https://codeberg.org
+  description: A non-profit forge for open source projects.
+  category: code-hosting
+  codebase: forgejo          # (OD)
+  provider: Codeberg e.V.    # (OD)
+  jurisdiction: DE
+  eu_hosted: true            # (OD)
+  access: { open: true, account_required: true, free: true }
+
+- id: pleio
+  name: pleio.nl
+  role: [domain, collaboration]
+  url: https://pleio.nl
+  description: Collaboration environments for government, such as opensourcewerken.nl.
+  category: collaboration
+  kind: infrastructure       # (OD)
+  codebase: pleio            # (OD)
+  provider: Stichting Pleio  # (OD)
+  jurisdiction: NL
+  eu_hosted: true            # (OD)
+
+- id: libera-chat
+  name: Libera.Chat
+  role: [collaboration]
+  wikidata: https://www.wikidata.org/wiki/Q106908381
+  url: https://libera.chat
+  description: An IRC network for free and open source communities.
+  category: chat
+  network: irc
+  access: { open: true, free: true }
+  # TODO: provider, eu_hosted
+
+- id: jitsi-meet
+  name: meet.jit.si
+  role: [collaboration]
+  url: https://meet.jit.si
+  category: video-calls
+  codebase: jitsi-meet       # (OD)
+  eu_hosted: false           # (OD)
+  access: { open: true, account_required: false, free: true }
+  # TODO: provider
+
+- id: videobellen-opensourcewerken
+  name: videobellen.opensourcewerken.nl
+  role: [collaboration]
+  url: https://videobellen.opensourcewerken.nl
+  description: The Jitsi Meet of the Opensourcewerken community.
+  category: video-calls
+  codebase: jitsi-meet
+  hosting: BIT              # DNS: pleio-5.jitsi.bit.nl, an address of BIT in the Netherlands
+  eu_hosted: true
+  # TODO: provider (Stichting Pleio?), access
+
+- id: laposta
+  name: Laposta
+  role: [collaboration]
+  url: https://www.laposta.nl
+  category: newsletters
+  kind: infrastructure       # (OD)
+  codebase: laposta
+  provider: Laposta          # (OD)
+  jurisdiction: NL
+  eu_hosted: true            # (OD)
+
+# Closed platforms
+- id: signal
+  name: Signal
+  role: [collaboration]
+  url: https://signal.org
+  category: chat
+  codebase: signal
+  provider: Signal Foundation   # (OD)
+  jurisdiction: US
+  eu_hosted: false             # (OD)
+  access: { open: true, account_required: true, free: true }
+
+- id: github
+  name: GitHub
+  role: [collaboration]
+  wikidata: https://www.wikidata.org/wiki/Q364
+  url: https://github.com
+  category: code-hosting
+  codebase: github
+  provider: Microsoft        # (OD)
+  jurisdiction: US
+  eu_hosted: false           # (OD)
+  access: { open: true, account_required: true, free: true }
+
+- id: gitlab-com
+  name: gitlab.com
+  role: [collaboration]
+  wikidata: https://www.wikidata.org/wiki/Q16639197
+  url: https://gitlab.com
+  category: code-hosting
+  codebase: gitlab
+  access: { open: true, account_required: true, free: true }
+  # TODO: provider, eu_hosted
+
+- id: linkedin
+  name: LinkedIn
+  role: [collaboration]
+  wikidata: https://www.wikidata.org/wiki/Q213660
+  url: https://www.linkedin.com
+  category: social-media
+  codebase: linkedin
+  provider: Microsoft        # (OD)
+  jurisdiction: US
+  eu_hosted: false           # (OD)
+  access: { open: true, account_required: true, free: true }
